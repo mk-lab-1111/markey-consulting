@@ -768,6 +768,21 @@ def main():
     write(os.path.join(COL, "index.html"),
           index_page(arts, css, head_html, foot_html))
     print("  一覧: column/index.html　記事", len(arts), "本")
+    update_top_count(len([a for a in arts if not a["draft"]]))
+
+
+def update_top_count(n):
+    """登竜門トップの「公開コラム ○本」「公開記事 ○本」を、公開中の記事数に合わせる"""
+    top = os.path.join(ROOT, "index.html")
+    if not os.path.exists(top):
+        return
+    raw = open(top, "rb").read()
+    t = raw.decode("utf-8")
+    t2 = re.sub(r'(<span class="en"[^>]*>)\d+( 本</span>)', r"\g<1>%d\2" % n, t)
+    t2 = re.sub(r'(公開記事　<span class="en"[^>]*>)\d+(</span>　本)', r"\g<1>%d\2" % n, t2)
+    if t2 != t:
+        open(top, "wb").write(t2.encode("utf-8"))
+        print("  トップの記事数:", n, "本に更新")
 
 
 if __name__ == "__main__":
