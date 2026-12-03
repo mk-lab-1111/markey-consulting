@@ -247,7 +247,7 @@ def rail(arts, current=None):
             <p style="margin-top: 12px; font-size: 19px; font-weight: 900; line-height: 1.55; color: #FFFFFF;">営業が強くなる特別コラムを<br>メールでお届けします</p>
             <p style="margin-top: 12px; font-size: 13px; line-height: 1.85; color: #B8B8B8;">メルマガ限定にアレンジした特別コラムと住宅市場レポート、定期的な営業研修・イベントのお知らせをお送りします。登録は無料です。</p>
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXdA2M9X1K752HWGvotF7mZeCLgl6GpLEEfQO9IqVgEXFgvA/viewform" target="_blank" rel="noopener" style="display: block; margin-top: 16px; background: #C2273F; color: #FFFFFF; text-align: center; font-size: 15px; font-weight: 900; padding: 15px;">メルマガに登録して受け取る ›</a>
-            <p style="margin-top: 10px; font-size: 12px; line-height: 1.8; color: #B8B8B8;">登録特典：営業ツール5点セット（Excel）</p>
+            <p style="margin-top: 10px; font-size: 12px; line-height: 1.8; color: #B8B8B8;">登録特典：営業ツール6点セット（Excel 5点＋ヒアリングシート）</p>
           </div>
         </aside>
 """ % rows
@@ -487,16 +487,24 @@ def article_page(a, arts, css, head_html, foot_html):
     same = [x for x in others if x["framework"] == a["framework"]]
     rest = sorted((x for x in others if x not in same),
                   key=lambda x: -len(set(x["tags"]) & set(a["tags"])))
-    rel = (same + rest)[:3]
+    # 原稿の related: に書いた記事（slugをカンマ区切り）を先に出す
+    pick = [s.strip() for s in a.get("related", "").split(",") if s.strip()]
+    by_slug = {x["slug"]: x for x in others}
+    first = [by_slug[s] for s in pick if s in by_slug]
+    for s in pick:
+        if s not in by_slug:
+            print("  ※ related の記事が見つかりません: %s（%s）" % (s, a["slug"]))
+    rel = (first + [x for x in same + rest if x not in first])[:3]
+    rel_title = "あわせて読みたい記事" if first else "同じフレームワークの記事"
     rel_html = ""
     if rel:
         rel_html = """          <section style="margin-top: 48px;">
             <p class="en" style="font-size: 11px; font-weight: 600; letter-spacing: .22em; color: #8A8A8A;">RELATED</p>
-            <h2 style="margin-top: 8px; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #111111;">同じフレームワークの記事</h2>
+            <h2 style="margin-top: 8px; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #111111;">%s</h2>
             <ul>
 %s            </ul>
           </section>
-""" % "".join(card_row(x) for x in rel)
+""" % (rel_title, "".join(card_row(x) for x in rel))
 
     ld = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article",
