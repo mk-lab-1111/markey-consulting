@@ -43,6 +43,17 @@ CAT_KEY = {c[0]: "c%d" % (i + 1) for i, c in enumerate(CATS)}
 CAT_EN = {c[0]: c[1] for c in CATS}
 CAT_EN[CAT_INTRO] = "START HERE"
 
+# 記事の頭の写真（原稿に hero: が無いときに使う。sales-academy/img の写真）
+CAT_HERO = {
+    "はじめに": "study.jpg",
+    "ターゲットと行動量": "group-4.jpg",
+    "信頼とアプローチ": "chat.jpg",
+    "ヒアリングと課題発見": "spin.jpg",
+    "提案とプレゼン": "guest.jpg",
+    "クロージングとアフター": "closing.jpg",
+    "営業マネジメントと育成": "team-3.jpg",
+}
+
 # 記事の終わりの案内（月次定例勉強会）
 CTA_URL = "../study-group.html?utm_source=column&utm_medium=article&utm_campaign=%s"
 
@@ -146,6 +157,10 @@ def parse(path):
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["draft"] = meta.get("draft", "").lower() in ("true", "yes", "1")
     meta["body"] = body
+    meta["series"] = meta.get("series", "")
+    meta["no"] = int(meta.get("no", "0") or 0)          # シリーズ内の番号（まとめ記事は 0）
+    meta["process"] = meta.get("process", "")          # 例：1 狙いを定める
+    meta["short"] = meta.get("short", meta["title"])   # シリーズの地図に出す短い名前
     return meta
 
 
@@ -289,9 +304,21 @@ def card(a):
        draft_badge(a), E(a["title"]))
 
 
+def row(a, desc=True):
+    """一覧の1行：日付・カテゴリ・題名（＋説明）"""
+    return """      <li class="c-row">
+        <a href="%s.html">
+          <span class="c-row-m"><span class="c-date">%s</span>%s</span>
+          <span class="c-row-t">%s%s</span>%s
+        </a>
+      </li>
+""" % (a["slug"], a["published"].replace("-", "."), chip(a["category"]), draft_badge(a), E(a["title"]),
+       ('\n          <span class="c-row-d">%s</span>' % E(a["description"])) if desc else "")
+
+
 COL_CSS = """
 /* ===== コラム（column/ 専用）===== */
-.c-wrap{max-width:var(--maxw);margin:0 auto;padding:calc(76px + 28px) var(--gutter) 90px}
+.c-wrap{max-width:var(--maxw);margin:0 auto;padding:24px var(--gutter) 90px}
 .c-crumb{font-size:12px;color:var(--ink-2)}
 .c-crumb a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 .c-crumb a:hover{color:var(--accent)}
@@ -312,6 +339,7 @@ COL_CSS = """
 .c-sup img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .c-sup p{font-size:13px;line-height:1.7;color:var(--ink)}
 .c-sup small{display:block;font-size:12px;color:var(--ink-2)}
+.c-hero-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r-lg);margin-top:22px}
 .c-bar{height:4px;border-radius:2px;background:var(--grad);margin-top:26px}
 
 /* 目次 */
@@ -378,6 +406,14 @@ COL_CSS = """
 .art .mp-l{list-style:none;margin:0;padding:10px 16px;display:flex;flex-direction:column;justify-content:center}
 .art .mp-l li{margin:0;padding:4px 0;font-size:14.5px;line-height:1.6;font-weight:700}
 .art .mp-l li::marker{content:none}
+.art .mp-l a{color:var(--ink);text-decoration:none}
+.art .mp-l a:hover{color:var(--accent);text-decoration:underline}
+.art .mp-l li.now{background:var(--accent-tint);border-radius:6px;margin:0 -8px;padding:4px 8px}
+.art .mp-l li.now a{color:var(--accent)}
+.c-series{margin-top:56px}
+.c-series-all{text-align:right;font-size:14px;font-weight:700}
+.c-series-all a{color:var(--accent);text-decoration:underline}
+.c-series .c-sh a{color:inherit}
 .mp-n{display:inline-block;min-width:26px;font-family:var(--en);color:var(--accent);font-weight:700}
 @media (max-width:640px){.mp-r{grid-template-columns:1fr}}
 @media (max-width:600px){.art p,.art li{font-size:15px;line-height:1.95}.art th,.art td{padding:8px;font-size:13px}}
@@ -449,7 +485,8 @@ COL_CSS = """
 .c-side ul a{display:block;padding:11px 2px;font-size:13.5px;font-weight:700;line-height:1.6}
 .c-side ul a:hover{color:var(--accent)}
 .c-side ul small{display:block;font-family:var(--en);font-size:11px;font-weight:400;color:var(--ink-2)}
-.c-side-cta{display:block;border-radius:var(--r-md);background:var(--grad);color:#fff;padding:22px 22px 20px}
+.c-side-cta{display:flex;flex-direction:column;justify-content:center;min-height:190px;border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:22px 22px 20px}
+.c-side-cta span{align-self:flex-start}
 .c-side-cta p{font-size:12px;line-height:1.8}
 .c-side-cta b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
 .c-side-cta span{display:inline-block;margin-top:12px;background:#fff;color:var(--accent);font-weight:700;font-size:13px;padding:8px 18px;border-radius:var(--r-pill)}
@@ -457,10 +494,10 @@ COL_CSS = """
 .c-cat em{font-style:normal;font-family:var(--en);font-size:12px;color:var(--ink-2)}
 
 /* 一覧ページ */
-.c-hero{border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:clamp(28px,4vw,46px) clamp(22px,4vw,44px)}
+.c-hero{border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:24px 30px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
 .c-hero-en{font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.22em;opacity:.95}
-.c-hero h1{margin-top:8px;font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.45}
-.c-hero p{margin-top:12px;font-size:14.5px;line-height:1.9;max-width:640px}
+.c-hero h1{margin-top:4px;font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.4}
+.c-hero p{margin-top:8px;font-size:14px;line-height:1.8;max-width:640px}
 .c-start{display:block;margin-top:26px;border:2px solid var(--accent);border-radius:var(--r-md);padding:18px 22px}
 .c-start:hover{background:var(--accent-tint-2)}
 .c-start small{font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--accent)}
@@ -473,6 +510,17 @@ COL_CSS = """
 .c-catsec{margin-top:8px}
 .c-catsec p.c-catdesc{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 .c-none{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.c-rows{margin-top:8px}
+.c-row{border-bottom:1px solid var(--line)}
+.c-row a{display:block;padding:16px 4px}
+.c-row-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.c-row-t{display:block;margin-top:6px;font-size:16px;font-weight:700;line-height:1.6;color:var(--ink)}
+.c-row-d{display:block;margin-top:4px;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.c-row a:hover .c-row-t{color:var(--accent);text-decoration:underline}
+.c-jump{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.c-jump a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 14px}
+.c-jump a:hover{border-color:var(--accent);color:var(--accent)}
+.c-catsec{scroll-margin-top:90px}
 .art td.chk{white-space:nowrap}
 .art td.chk button{font:inherit;font-size:17px;font-weight:700;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink-2);cursor:pointer;margin-right:4px}
 .art td.chk button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -565,14 +613,51 @@ def side(arts, current=None):
 
 
 # ---------- 5. 記事ページ ----------
+def series_of(a, arts):
+    if not a["series"]:
+        return []
+    return sorted([x for x in arts if x["series"] == a["series"] and (not x["draft"] or a["draft"])],
+                  key=lambda x: x["no"])
+
+
+def series_block(a, arts):
+    """シリーズの地図。いま読んでいる記事を色で示し、ほかの記事へリンクする"""
+    ser = series_of(a, arts)
+    items = [x for x in ser if x["no"] > 0]
+    if not items:
+        return ""
+    top = [x for x in ser if x["no"] == 0]
+    groups = []
+    for x in items:
+        if not groups or groups[-1][0] != x["process"]:
+            groups.append((x["process"], []))
+        groups[-1][1].append(x)
+    rows = ""
+    for proc, xs in groups:
+        n, _, name = proc.partition(" ")
+        lis = "".join('<li%s><a href="%s.html"><span class="mp-n">%02d</span> %s</a></li>'
+                      % (' class="now"' if x["slug"] == a["slug"] else "", x["slug"], x["no"], E(x["short"])) for x in xs)
+        rows += ('<div class="mp-r"><div class="mp-h"><b>PROCESS %s</b><small>%s</small></div><ul class="mp-l">%s</ul></div>'
+                 % (E(n), E(name), lis))
+    head = E(a["series"])
+    if top and top[0]["slug"] != a["slug"]:
+        head = '<a href="%s.html">%s</a>' % (top[0]["slug"], E(a["series"]))
+    return """      <section class="c-series">
+        <div class="c-sh"><span class="c-sh-en">SERIES</span><h2>%s　全体マップ</h2></div>
+        <figure class="fig fig-map art" style="margin-top:18px">%s</figure>
+%s      </section>
+""" % (head, rows, ('        <p class="c-series-all"><a href="%s.html">15の秘密の全体像を読む ›</a></p>\n' % top[0]["slug"])
+       if top and top[0]["slug"] != a["slug"] else "")
+
+
 def article_page(a, arts, chromes):
     body, toc, faq = render_body(a["body"])
     url = SITE + "column/" + a["slug"] + ".html"
 
+    hsrc = a.get("hero") or ("../img/" + CAT_HERO[a["category"]] if a["category"] in CAT_HERO else "")
     hero = ""
-    if a.get("hero"):
-        hero = '      <img src="%s" alt="%s" style="margin-top:24px;border-radius:var(--r-lg);width:100%%">\n' % (
-            E(a["hero"]), E(a.get("heroAlt", "")))
+    if hsrc:
+        hero = ('      <img class="c-hero-img" src="%s" alt="" width="1200" height="514" loading="eager">\n' % E(hsrc))
 
     toc_html = ""
     if len(toc) >= 2:
@@ -606,8 +691,8 @@ def article_page(a, arts, chromes):
 """ % E(CTA_URL % a["slug"])
 
     # 前後の記事（公開日順。下書きは除く。自分が下書きなら全体から）
-    pool = [x for x in arts if not x["draft"] or a["draft"]]
-    pool = sorted(pool, key=lambda x: x["published"])
+    pool = series_of(a, arts) or sorted([x for x in arts if not x["draft"] or a["draft"]],
+                                        key=lambda x: x["published"])
     i = [x["slug"] for x in pool].index(a["slug"])
     prev = pool[i - 1] if i > 0 else None
     nxt = pool[i + 1] if i + 1 < len(pool) else None
@@ -622,17 +707,18 @@ def article_page(a, arts, chromes):
 
     # 関連記事: 同じカテゴリ → タグの重なりが多い順。最大3本
     others = [x for x in arts if x["slug"] != a["slug"] and (not x["draft"] or a["draft"])]
-    same = [x for x in others if x["category"] == a["category"]]
+    same = [x for x in others if a["process"] and x["process"] == a["process"] and x["series"] == a["series"]] + \
+           [x for x in others if x["category"] == a["category"] and not (a["process"] and x["process"] == a["process"])]
     rest = sorted((x for x in others if x not in same), key=lambda x: -len(set(x["tags"]) & set(a["tags"])))
     rel = (same + rest)[:3]
     rel_html = ""
     if rel:
         rel_html = """      <section>
         <div class="c-sh"><span class="c-sh-en">RELATED</span><h2>あわせて読みたい</h2></div>
-        <ul class="c-cards" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">
+        <ul class="c-rows">
 %s        </ul>
       </section>
-""" % "".join(card(x) for x in rel)
+""" % "".join(row(x, False) for x in rel)
 
     ld = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article",
@@ -677,7 +763,7 @@ def article_page(a, arts, chromes):
 %s      <div class="art">
 %s
       </div>
-%s%s      <section class="c-author">
+%s%s%s      <section class="c-author">
         <img src="../profile.jpg" alt="鶴田 槙人" width="84" height="84">
         <div>
           <p class="c-author-en">SUPERVISOR</p>
@@ -689,7 +775,7 @@ def article_page(a, arts, chromes):
 %s  </div>
 </main>""" % (E(a["title"]), draft_badge(a), chip(a["category"]), E(a["title"]), E(a["description"]),
               a["published"].replace("-", "."), upd, a["min"], E(a["audience"]),
-              hero, toc_html, body, faq_html, cta, pn, rel_html, side(arts, a["slug"]))
+              hero, toc_html, body, series_block(a, arts) if a["no"] > 0 else "", faq_html, cta, pn, rel_html, side(arts, a["slug"]))
 
     js = """<script>
 /* 表の「◎ ○ △」のセルを、押して選べるボタンにする */
@@ -728,22 +814,21 @@ def index_page(arts, chromes):
     </a>
 """ % (a["slug"], draft_badge(a), E(a["title"]))
 
-    btns = '      <button type="button" class="on" data-c="all">すべて</button>\n' + "".join(
-        '      <button type="button" data-c="%s">%s</button>\n' % (CAT_KEY[n], E(n)) for n, _, _ in CATS)
+    btns = "".join('      <a href="#%s">%s（%d）</a>\n' % (CAT_KEY[n], E(n), len([a for a in pub if a["category"] == n]))
+                   for n, _, _ in CATS)
 
-    latest = "".join('        ' + card(a).strip().replace('<li class="c-card">', '<li class="c-card" data-c="%s">' % CAT_KEY.get(a["category"], "intro")) + "\n"
-                     for a in arts[:12])
+    latest = "".join(row(a, False) for a in arts[:10])
     if not latest:
         latest = '        <li class="c-none">記事はまだありません。</li>\n'
 
     secs = ""
     for n, en, desc in CATS:
         items = [a for a in pub if a["category"] == n]
-        lis = "".join(card(a) for a in items) if items else '      <li class="c-none">準備中です。</li>\n'
+        lis = "".join(row(a) for a in items) if items else '      <li class="c-none">準備中です。</li>\n'
         secs += """    <section class="c-catsec" id="%s">
       <div class="c-sh"><span class="c-sh-en">%s</span><h2>%s</h2></div>
       <p class="c-catdesc">%s</p>
-      <ul class="c-cards">
+      <ul class="c-rows">
 %s      </ul>
     </section>
 """ % (CAT_KEY[n], en, E(n), E(desc), lis)
@@ -760,14 +845,17 @@ def index_page(arts, chromes):
 %s
     <section>
       <div class="c-sh"><span class="c-sh-en">LATEST</span><h2>新着コラム</h2></div>
-      <div class="c-filter" role="group" aria-label="カテゴリで絞り込む">
-%s      </div>
-      <ul class="c-cards" id="c-latest">
+      <ul class="c-rows">
 %s      </ul>
+    </section>
+    <section>
+      <div class="c-sh"><span class="c-sh-en">CATEGORY</span><h2>内容別に探す</h2></div>
+      <nav class="c-jump" aria-label="カテゴリへ移動">
+%s      </nav>
     </section>
 %s    </div>
 %s  </div>
-</main>""" % (intro_html, btns, latest, secs, side(arts))
+</main>""" % (intro_html, latest, btns, secs, side(arts))
 
     js = """<script>
 document.querySelectorAll('.c-filter button').forEach(function(b){
@@ -803,7 +891,7 @@ def main():
         a = parse(os.path.join(SRC, f))
         a["min"] = minutes(a["body"])
         arts.append(a)
-    arts.sort(key=lambda a: a["published"], reverse=True)
+    arts.sort(key=lambda a: (a["published"], -a["no"]), reverse=True)
 
     for a in arts:
         write(os.path.join(COL, a["slug"] + ".html"), article_page(a, arts, chromes))
