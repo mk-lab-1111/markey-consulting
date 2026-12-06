@@ -39,6 +39,18 @@ def main(root):
     if arts:
         urls.append((SITE + "toryumon/column/", today))
         urls += arts
+    # Sales Academy コラム（sales-academy/column/_src）
+    sas = []
+    for f in sorted((root / "sales-academy" / "column" / "_src").glob("*.md")):
+        if f.name.startswith("_"):
+            continue
+        d = front(f.read_text(encoding="utf-8"))
+        if d.get("draft", "").lower() == "true":
+            continue
+        sas.append((SITE + "sales-academy/column/" + f.stem + ".html", d.get("updated") or d.get("published") or today))
+    if sas:
+        urls.append((SITE + "sales-academy/column/", max(u[1] for u in sas)))
+        urls += sas
     reps = []
     for f in sorted((root / "toryumon" / "reports" / "_src").glob("*.md")):
         d = front(f.read_text(encoding="utf-8"))
