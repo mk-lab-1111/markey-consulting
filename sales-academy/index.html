@@ -1148,6 +1148,10 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .vc2-cta .cta-band{display:inline-flex;width:auto;max-width:none;padding:16px 40px}
 @media(max-width:900px){.vc2-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.vc2{grid-template-columns:1fr}.vc2-l{display:flex;align-items:center;gap:14px;text-align:left}.vc-av{margin:0}.vc2-cta .cta-band{display:flex}}
+/* メニュー：コラム追加後も1行に収める */
+.hdr-nav a{white-space:nowrap}
+@media (max-width:1240px){.hdr-nav{gap:16px}.hdr-nav a{font-size:13px}.hdr-cta{white-space:nowrap;padding-left:18px;padding-right:18px}}
+@media (max-width:1120px){.hdr-nav{gap:12px}.hdr-nav a{font-size:12.5px}.hdr-logo img{height:32px}}
 </style>
 </head>
 <body>
@@ -1181,11 +1185,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="hdr-nav" aria-label="メインメニュー">
       <a href="#next">月次定例勉強会</a>
       <a href="#courses">コース</a>
+      <a href="column/">売れる営業コラム</a>
       <a href="#features">選ばれる理由</a>
       <a href="#voices">参加者の声</a>
       <a href="#organizer">主催者・講師</a>
       <a href="#faq">よくある質問</a>
-      <a href="column/">コラム</a>
     </nav>
     <a href="study-group.html" class="hdr-cta">勉強会に参加</a>
     <button class="hdr-burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
@@ -1198,11 +1202,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
   <a href="#next">月次定例勉強会<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="#courses">コース<svg class="ico"><use href="#i-arrow"></use></svg></a>
+  <a href="column/">売れる営業コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="#features">選ばれる理由<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="#voices">参加者の声<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="#organizer">主催者・講師<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="#faq">よくある質問<svg class="ico"><use href="#i-arrow"></use></svg></a>
-  <a href="column/">コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="study-group.html" class="drawer-cta">月次定例勉強会に参加する</a>
 </nav>
 
@@ -1311,11 +1315,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <div class="next rv">
       <div class="next-when">
         <span class="next-badge">NEXT</span>
-        <div class="next-md">12<span>月</span>1<span>日</span></div>
+        <div class="next-md">1<span>月</span>19<span>日</span></div>
         <div class="next-dow">火曜日</div>
       </div>
       <div class="next-body">
-        <h3>第12回 月次定例勉強会</h3>
+        <h3>第13回 月次定例勉強会</h3>
         <ul class="next-meta">
           <li><svg class="ico"><use href="#i-calendar"></use></svg>19:00 〜 21:00</li>
           <li><svg class="ico"><use href="#i-monitor"></use></svg>オンライン開催</li>
@@ -1633,19 +1637,19 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
           <p class="org-en">TSURUTA MAKITO</p>
           <ul class="org-titles">
             <li>MARKEY CONSULTING 代表</li>
-            <li>元 大手ハウスメーカー エリアマネージャー</li>
+            <li>元 上場企業 エリアマネージャー</li>
             <li>元 LiB CONSULTING アソシエイトマネージャー</li>
           </ul>
         </div>
       </div>
 
-      <p class="org-bio">住宅営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。</p>
+      <p class="org-bio">上場企業の営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。</p>
       <p class="org-bio">独立後、海外へ移住。現地で目の当たりにした交渉の激しさに衝撃を受け、日本ではほとんど紹介されていない海外のセールス文献を独学で読み込んだ。個人向け・法人向け・自社プロダクトのソリューション営業と、売る相手も売り方も違う現場を横断してきた。<strong>「営業は鍛えることができる」</strong>をモットーに、より体系的な営業メソッドの普及を目指してSales Academyを設立。</p>
 
       <div class="org-stats">
         <div class="org-stat">
           <div class="org-stat-n">10<span>位</span></div>
-          <div class="org-stat-l">住宅営業 全国順位<br>（1,500人中）</div>
+          <div class="org-stat-l">営業 全国順位<br>（1,500人中）</div>
         </div>
         <div class="org-stat">
           <div class="org-stat-n">複数<span>回</span></div>
@@ -1936,6 +1940,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="ftr-nav" aria-label="フッターメニュー">
       <a href="#next">月次定例勉強会</a>
       <a href="#courses">コース</a>
+      <a href="column/">売れる営業コラム</a>
       <a href="#features">選ばれる理由</a>
       <a href="#about">アカデミーについて</a>
       <a href="#voices">参加者の声</a>
@@ -1943,7 +1948,6 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <a href="#schedule">扱ったテーマ</a>
       <a href="#faq">よくある質問</a>
       <a href="#contact">お問い合わせ</a>
-      <a href="column/">コラム</a>
       <a href="privacy.html">プライバシーポリシー</a>
     </nav>
   </div>

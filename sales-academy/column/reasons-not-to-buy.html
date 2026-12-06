@@ -11,10 +11,10 @@
   gtag('config', 'G-46Y18YF9H5');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
 <title>最後に断られる理由を先に消す：「買わない理由」の書き出し方｜Sales Academy コラム</title>
 <meta name="description" content="最後に断られる理由は、事前に想定してなくしておけます。買わない人・買わないタイミング・伝え忘れ・していないことなど5つの問いで書き出し、買う理由に置き換える方法を解説します。">
 <link rel="canonical" href="https://markey-consulting.com/sales-academy/column/reasons-not-to-buy.html">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sales Academy">
 <meta property="og:title" content="最後に断られる理由を先に消す：「買わない理由」の書き出し方｜Sales Academy コラム">
@@ -1165,6 +1165,10 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .vc2-cta .cta-band{display:inline-flex;width:auto;max-width:none;padding:16px 40px}
 @media(max-width:900px){.vc2-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.vc2{grid-template-columns:1fr}.vc2-l{display:flex;align-items:center;gap:14px;text-align:left}.vc-av{margin:0}.vc2-cta .cta-band{display:flex}}
+/* メニュー：コラム追加後も1行に収める */
+.hdr-nav a{white-space:nowrap}
+@media (max-width:1240px){.hdr-nav{gap:16px}.hdr-nav a{font-size:13px}.hdr-cta{white-space:nowrap;padding-left:18px;padding-right:18px}}
+@media (max-width:1120px){.hdr-nav{gap:12px}.hdr-nav a{font-size:12.5px}.hdr-logo img{height:32px}}
 
 /* ===== コラム（column/ 専用）===== */
 .c-wrap{max-width:var(--maxw);margin:0 auto;padding:24px var(--gutter) 90px}
@@ -1283,7 +1287,9 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-cta-t{margin-top:6px;font-size:clamp(18px,2.3vw,22px);font-weight:700;line-height:1.55}
 .c-cta-p{margin-top:8px;font-size:14px;line-height:1.85}
 .c-cta-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:var(--r-pill);box-shadow:0 8px 22px rgba(140,82,255,.25)}
-.c-cta-in:hover .c-cta-btn{transform:translateY(-2px)}
+.c-cta-btn:hover{transform:translateY(-2px)}
+.c-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.c-cta-btn--sub{background:var(--white);color:var(--accent);border:2px solid var(--accent);box-shadow:none}
 .c-cta-sub{display:block;margin-top:10px;font-size:13px;color:var(--ink-2)}
 .c-cta-sub a{color:var(--accent);text-decoration:underline}
 
@@ -1337,6 +1343,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-side-cta{display:flex;flex-direction:column;justify-content:center;min-height:190px;border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:22px 22px 20px}
 .c-side-cta span{align-self:flex-start}
 .c-side-cta p{font-size:12px;line-height:1.8}
+.c-side-course{display:block;border:2px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px;background:var(--white)}
+.c-side-course p{font-size:12px;color:var(--ink-2)}
+.c-side-course b{display:block;margin-top:4px;font-size:17px;color:var(--accent)}
+.c-side-course span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.c-side-course:hover{background:var(--accent-tint-2)}
 .c-side-cta b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
 .c-side-cta span{display:inline-block;margin-top:12px;background:#fff;color:var(--accent);font-weight:700;font-size:13px;padding:8px 18px;border-radius:var(--r-pill)}
 .c-side .c-cat ul a{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1359,6 +1370,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-catsec{margin-top:8px}
 .c-catsec p.c-catdesc{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 .c-none{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.c-copy{margin-top:28px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--gray-1);font-size:12.5px;line-height:1.85;color:var(--ink)}
 .c-rows{margin-top:8px}
 .c-row{border-bottom:1px solid var(--line)}
 .c-row a{display:block;padding:16px 4px}
@@ -1407,11 +1419,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="hdr-nav" aria-label="メインメニュー">
       <a href="../#next">月次定例勉強会</a>
       <a href="../#courses">コース</a>
+      <a href="./">売れる営業コラム</a>
       <a href="../#features">選ばれる理由</a>
       <a href="../#voices">参加者の声</a>
       <a href="../#organizer">主催者・講師</a>
       <a href="../#faq">よくある質問</a>
-      <a href="./">コラム</a>
     </nav>
     <a href="../study-group.html" class="hdr-cta">勉強会に参加</a>
     <button class="hdr-burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
@@ -1424,11 +1436,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
   <a href="../#next">月次定例勉強会<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#courses">コース<svg class="ico"><use href="#i-arrow"></use></svg></a>
+  <a href="./">売れる営業コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#features">選ばれる理由<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#voices">参加者の声<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#organizer">主催者・講師<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#faq">よくある質問<svg class="ico"><use href="#i-arrow"></use></svg></a>
-  <a href="./">コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../study-group.html" class="drawer-cta">月次定例勉強会に参加する</a>
 </nav>
 
@@ -1436,7 +1448,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
   <nav class="c-crumb" aria-label="パンくず"><a href="../">Sales Academy</a> › <a href="./">コラム</a> › <span>最後に断られる理由を先に消す：「買わない理由」の書き出し方</span></nav>
   <div class="c-grid">
     <article style="min-width:0">
-      <span class="c-draft">下書き</span><span class="c-chip">クロージングとアフター</span>
+      <span class="c-chip">クロージングとアフター</span>
       <h1 class="c-h1">最後に断られる理由を先に消す：「買わない理由」の書き出し方</h1>
       <p class="c-lead">最後に断られる理由は、事前に想定してなくしておけます。買わない人・買わないタイミング・伝え忘れ・していないことなど5つの問いで書き出し、買う理由に置き換える方法を解説します。</p>
       <p class="c-info"><span>公開 <b>2026.12.06</b></span><span>約<b>3</b>分で読めます</span><span>対象 <b>法人営業・個人営業の担当者、営業マネージャー</b></span></p>
@@ -1451,7 +1463,8 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
         <ol>
           <li><a href="#s1">買わない理由を見つける5つの問い</a></li>
           <li><a href="#s2">買わない理由を、買う理由に置き換える</a></li>
-          <li><a href="#s3">まとめ</a></li>
+          <li><a href="#s3">事例で見る「買わない理由」の書き出し</a></li>
+          <li><a href="#s4">まとめ</a></li>
         </ol>
       </nav>
       <div class="art">
@@ -1514,10 +1527,47 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 <p><mark class="mk">買う理由が増え、買わない理由がなくなる</mark>ほど、最後に断られにくくなります。</p>
 <figure class="fig fig-flow"><figcaption>買わない理由をなくす手順</figcaption><ol class="fl fl-3"><li><span class="fl-n">1</span><b>書き出す</b><small>5つの問いで</small></li><li><span class="fl-n">2</span><b>置き換える</b><small>買う理由に</small></li><li><span class="fl-n">3</span><b>商談で先に伝える</b><small>断られる前に</small></li></ol></figure>
 
+<h2 id="s3">事例で見る「買わない理由」の書き出し</h2>
+<p>（会話は説明のための例です）</p>
+<h3>例：法人向けの研修サービス</h3>
+<table>
+<thead>
+<tr>
+<th>5つの問い</th>
+<th>書き出した答え</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>買わない人は？</td>
+<td>研修を受けても現場が変わらなかった経験がある会社</td>
+</tr>
+<tr>
+<td>買わないタイミングは？</td>
+<td>繁忙期の直前</td>
+</tr>
+<tr>
+<td>伝え忘れていることは？</td>
+<td>研修のあとに、現場での実践を見てもらえること</td>
+</tr>
+<tr>
+<td>していないことは？</td>
+<td>研修の効果をどう測るかを、事前に話していない</td>
+</tr>
+<tr>
+<td>なぜ買わなかったのか？</td>
+<td>「受けっぱなしになりそうだったから」</td>
+</tr>
+</tbody>
+</table>
+<p>書き出してみると、断られる理由の多くが「受けっぱなしになる不安」だとわかります。<strong>それなら、研修後のフォローを最初から提案に入れておけばいい</strong>、と打ち手が決まります。</p>
+<h3>例：断られた理由を、次の商談で先回りした営業</h3>
+<p>ある営業は、失注した顧客に、あとから「差し支えなければ、決めなかった理由を教えていただけますか」と聞きました。返ってきたのは「導入しても、現場が使いこなせるか不安だった」という答えでした。</p>
+<p>次の商談からは、提案の中に「最初の1か月は、現場の方と一緒に使い方を確認します」という一文を入れるようにしました。同じ理由で断られることが減っていきました。<strong>断られた理由は、次の提案を良くするための材料</strong>です。</p>
 <div class="cbox cbox--ask"><p class="cbox-h">ASK</p>
 <p>いまの商談で、先方が「買わない理由」にしそうなことは何ですか？</p>
 </div>
-<h2 id="s3">まとめ</h2>
+<h2 id="s4">まとめ</h2>
 <p>買わない理由は、<strong>5つの問いで書き出し、買う理由に置き換えて、先に伝える</strong>ことでなくせます。</p>
       </div>
       <section class="c-faq">
@@ -1527,25 +1577,28 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
           <div class="c-faq-a"><span>A</span><div><p>はい。断られた商談の理由を集めると、5つの問いの答えがより具体的になります。理由を一つずつつぶしていくことが、成約を安定させます（<a href="lost-deal-reasons.html">失注の振り返り方</a>）。</p></div></div>
         </div>
       </section>
-      <aside class="c-cta" aria-label="月次定例勉強会のご案内">
-        <a class="c-cta-in" href="../study-group.html?utm_source=column&amp;utm_medium=article&amp;utm_campaign=reasons-not-to-buy">
-          <p class="c-cta-en">STUDY GROUP</p>
+      <aside class="c-cta" aria-label="勉強会とコースのご案内">
+        <div class="c-cta-in">
+          <p class="c-cta-en">LEARN WITH US</p>
           <p class="c-cta-t">記事で読んだ「型」を、実際の商談に当てはめてみませんか。</p>
-          <p class="c-cta-p">Sales Academyの月次定例勉強会では、毎月1つのテーマを講師が解説し、参加者どうしで自分の商談に当てはめて考えます。オンライン開催・1回3,300円（税込）です。</p>
-          <span class="c-cta-btn">月次定例勉強会の詳細を見る ›</span>
-        </a>
-        <span class="c-cta-in" style="padding-top:0"><span class="c-cta-sub">体系的に学びたい方は <a href="../courses.html">コース一覧</a> へ</span></span>
+          <p class="c-cta-p">Sales Academyでは、毎月の<b>月次定例勉強会</b>で1つのテーマを講師が解説し、参加者どうしで自分の商談に当てはめて考えます。じっくり身につけたい方には、テーマ別の<b>コース</b>もご用意しています。どちらもオンライン開催です。</p>
+          <div class="c-cta-btns">
+            <a class="c-cta-btn" href="../study-group.html?utm_source=column&amp;utm_medium=article&amp;utm_campaign=reasons-not-to-buy">月次定例勉強会の詳細を見る ›</a>
+            <a class="c-cta-btn c-cta-btn--sub" href="../courses.html?utm_source=column&amp;utm_medium=article&amp;utm_campaign=reasons-not-to-buy">コース一覧を見る ›</a>
+          </div>
+        </div>
       </aside>
       <section class="c-author">
         <img src="../profile.jpg" alt="鶴田 槙人" width="84" height="84">
         <div>
           <p class="c-author-en">SUPERVISOR</p>
           <p class="c-author-n">鶴田 槙人<small>MARKEY CONSULTING 代表</small></p>
-          <p class="c-author-p">住宅営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。指導したセールスパーソンは1,000名超。「営業は鍛えることができる」をモットーに、Sales Academyを主催。</p>
+          <p class="c-author-p">上場企業の営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。指導したセールスパーソンは1,000名超。「営業は鍛えることができる」をモットーに、Sales Academyを主催。</p>
         </div>
       </section>
+      <p class="c-copy">本コラムの文章・図表の著作権は、MARKEY CONSULTINGに帰属します。無断での転載・複製・転用、生成AIへの入力・学習への利用、生成AIを使った書き換えや再配布は、お断りします。これらの行為を確認した場合は、法的措置を含めて対応します。</p>
       <nav class="c-pn" aria-label="前後の記事">
-        <a href="question-structure.html"><small>‹ PREV</small>質問の構造「横・縦・斜め」：拡散・深掘り・収束で課題をまとめる</a>
+        <a href="question-structure.html"><small>‹ PREV</small>質問は「テーマ・理由・合意」の3つで組み立てる：話を散らかさず課題までたどり着く方法</a>
         <a class="nx" href="roi-proposal.html"><small>NEXT ›</small>ROIで提案する：「なんとなく役立ちそう」を数字にして1枚にまとめる</a>
       </nav>
       <section>
@@ -1554,19 +1607,19 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="decision-maker.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</span>
+          <span class="c-row-t">決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</span>
         </a>
       </li>
       <li class="c-row">
         <a href="irresistible-offer.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>断れないオファーとは？「買う理由を増やし、買わない理由をなくす」提案</span>
+          <span class="c-row-t">絶対受けたくなる提案とは？「買う理由を増やし、買わない理由をなくす」考え方</span>
         </a>
       </li>
       <li class="c-row">
         <a href="no-decision.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>失注の最大の理由は「競合負け」ではない：ノーデシジョン（現状維持）の正体</span>
+          <span class="c-row-t">失注の最大の理由は「競合負け」ではない：顧客が「決めない」まま終わる理由</span>
         </a>
       </li>
         </ul>
@@ -1576,16 +1629,21 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <a class="c-side-cta" href="../study-group.html?utm_source=column&utm_medium=side">
         <p>営業の「型」を、仲間と学ぶ</p>
         <b>月次定例勉強会</b>
-        <p>オンライン開催・1回3,300円（税込）</p>
+        <p>毎月1テーマ・オンライン開催</p>
         <span>詳細・お申し込み ›</span>
+      </a>
+      <a class="c-side-course" href="../courses.html?utm_source=column&utm_medium=side">
+        <p>テーマ別にじっくり学ぶ</p>
+        <b>コース一覧</b>
+        <span>SPIN・クロージング・インサイドセールスなど ›</span>
       </a>
       <div class="c-side-box">
         <p class="c-side-h">新着コラム</p>
         <ul>
           <li><a href="btob-sales-process.html"><small>2026.12.06</small>BtoB営業のプロセス：決裁ルートを構築する6つのステップ</a></li>
-          <li><a href="chunk-up-down.html"><small>2026.12.06</small>チャンクアップとチャンクダウン：抽象と具体を行き来して真の課題を見つける</a></li>
+          <li><a href="chunk-up-down.html"><small>2026.12.06</small>「そもそも」で目的に上がる：具体と目的を行き来して真の課題を見つける質問</a></li>
           <li><a href="decision-maker.html"><small>2026.12.06</small>決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</a></li>
-          <li><a href="fact-finding.html"><small>2026.12.06</small>ファクトファインディングとは？ヒアリングとの違いと3つのメリット</a></li>
+          <li><a href="fact-finding.html"><small>2026.12.06</small>インサイト・ヒアリングとは？ふつうのヒアリングとの違いと3つのメリット</a></li>
           <li><a href="ideal-not-problems.html"><small>2026.12.06</small>「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</a></li>
         </ul>
       </div>
@@ -1614,6 +1672,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="ftr-nav" aria-label="フッターメニュー">
       <a href="../#next">月次定例勉強会</a>
       <a href="../#courses">コース</a>
+      <a href="./">売れる営業コラム</a>
       <a href="../#features">選ばれる理由</a>
       <a href="../#about">アカデミーについて</a>
       <a href="../#voices">参加者の声</a>
@@ -1621,7 +1680,6 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <a href="../#schedule">扱ったテーマ</a>
       <a href="../#faq">よくある質問</a>
       <a href="../#contact">お問い合わせ</a>
-      <a href="./">コラム</a>
       <a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>

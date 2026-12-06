@@ -1117,6 +1117,21 @@ a.cbn-btn:hover{background:var(--accent-deep)}
 .cp-main{gap:clamp(18px,2.2vw,26px)}
 .cp-price-box{border-color:var(--accent)}
 .sg-pt{border:2px solid #E3C3D6;border-top:4px solid var(--accent)}
+/* メニュー：コラム追加後も1行に収める */
+.hdr-nav a{white-space:nowrap}
+@media (max-width:1240px){.hdr-nav{gap:16px}.hdr-nav a{font-size:13px}.hdr-cta{white-space:nowrap;padding-left:18px;padding-right:18px}}
+@media (max-width:1120px){.hdr-nav{gap:12px}.hdr-nav a{font-size:12.5px}.hdr-logo img{height:32px}}
+/* 売れる営業コラムへの案内 */
+.colpr{padding:clamp(48px,6vw,80px) var(--gutter)}
+.colpr-box{max-width:960px;margin:0 auto;border-radius:var(--r-lg);background:var(--accent-tint-2);padding:clamp(26px,4vw,40px)}
+.colpr-en{font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--accent)}
+.colpr h2{margin-top:6px;font-size:clamp(20px,2.6vw,24px);font-weight:700;line-height:1.5;color:var(--ink)}
+.colpr p.lead{margin-top:8px;font-size:14.5px;line-height:1.85;color:var(--ink)}
+.colpr ul{margin-top:16px;border-top:1px solid var(--line)}
+.colpr li{border-bottom:1px solid var(--line)}
+.colpr li a{display:block;padding:13px 4px;font-size:15px;font-weight:700;line-height:1.6;color:var(--ink)}
+.colpr li a:hover{color:var(--accent);text-decoration:underline}
+.colpr .btn-ghost{margin-top:20px}
 </style></head>
 <body>
 
@@ -1148,6 +1163,7 @@ a.cbn-btn:hover{background:var(--accent-deep)}
     <nav class="hdr-nav" aria-label="メインメニュー">
       <a href="study-group.html">月次定例勉強会</a>
       <a href="index.html#courses">コース</a>
+      <a href="column/">売れる営業コラム</a>
       <a href="index.html#features">選ばれる理由</a>
       <a href="index.html#voices">参加者の声</a>
       <a href="index.html#organizer">主催者・講師</a>
@@ -1164,6 +1180,7 @@ a.cbn-btn:hover{background:var(--accent-deep)}
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
   <a href="study-group.html">月次定例勉強会<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="index.html#courses">コース<svg class="ico"><use href="#i-arrow"></use></svg></a>
+  <a href="column/">売れる営業コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="index.html#features">選ばれる理由<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="index.html#voices">参加者の声<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="index.html#organizer">主催者・講師<svg class="ico"><use href="#i-arrow"></use></svg></a>
@@ -1210,11 +1227,11 @@ a.cbn-btn:hover{background:var(--accent-deep)}
     <div class="next rv">
       <div class="next-when">
         <span class="next-badge">NEXT</span>
-        <div class="next-md">12<span>月</span>1<span>日</span></div>
+        <div class="next-md">1<span>月</span>19<span>日</span></div>
         <div class="next-dow">火曜日</div>
       </div>
       <div class="next-body">
-        <h3>第12回 月次定例勉強会</h3>
+        <h3>第13回 月次定例勉強会</h3>
         <ul class="next-meta">
           <li><svg class="ico"><use href="#i-calendar"></use></svg>19:00 〜 21:00</li>
           <li><svg class="ico"><use href="#i-monitor"></use></svg>オンライン開催</li>
@@ -1262,6 +1279,24 @@ a.cbn-btn:hover{background:var(--accent-deep)}
   </div>
 </section>
 
+<!-- ══════════ COLUMN（売れる営業コラムへの案内） ══════════ -->
+<section class="colpr">
+  <div class="colpr-box">
+    <p class="colpr-en">SALES ACADEMY COLUMN</p>
+    <h2>売れる営業コラム</h2>
+    <p class="lead">勉強会やコースで扱う営業の「型」を、つまずきやすい場面ごとにコラムで解説しています。全文無料・登録不要です。</p>
+    <ul>
+      <li><a href="column/top-sales-15-secrets.html">トップセールスが実行している15の秘密：営業の5つの基本プロセス</a></li>
+      <li><a href="column/spin-selling.html">SPIN営業とは？4つの質問（状況・問題・示唆・解決）をわかりやすく解説</a></li>
+      <li><a href="column/problem-vs-issue.html">問題と課題の違いとは？営業で混ぜやすい6つの言葉を具体例で整理</a></li>
+    </ul>
+    <a class="btn-ghost" href="column/">
+      コラムの一覧を見る
+      <span class="dot"><svg class="ico"><use href="#i-arrow"></use></svg></span>
+    </a>
+  </div>
+</section>
+
 <section class="final" id="contact">
   <div class="inner">
     <p class="final-en">Join Us</p>
@@ -1282,6 +1317,7 @@ a.cbn-btn:hover{background:var(--accent-deep)}
     <nav class="ftr-nav" aria-label="フッターメニュー">
       <a href="study-group.html">月次定例勉強会</a>
       <a href="index.html#courses">コース</a>
+      <a href="column/">売れる営業コラム</a>
       <a href="index.html#features">選ばれる理由</a>
       <a href="index.html#about">アカデミーについて</a>
       <a href="index.html#voices">参加者の声</a>

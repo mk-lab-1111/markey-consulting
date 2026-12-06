@@ -11,10 +11,10 @@
   gtag('config', 'G-46Y18YF9H5');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
 <title>「まあまあですね」を見逃さない：曖昧な反応と「過去の選択」の聞き直し方｜Sales Academy コラム</title>
 <meta name="description" content="「まあまあですね」「それなりです」は危険信号です。曖昧な反応を数字で確かめる聞き方と、「他社を使っているから不要」と言われたときに過去の選択を聞き直すリフレーミングを解説します。">
 <link rel="canonical" href="https://markey-consulting.com/sales-academy/column/vague-answers-reframe.html">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sales Academy">
 <meta property="og:title" content="「まあまあですね」を見逃さない：曖昧な反応と「過去の選択」の聞き直し方｜Sales Academy コラム">
@@ -1165,6 +1165,10 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .vc2-cta .cta-band{display:inline-flex;width:auto;max-width:none;padding:16px 40px}
 @media(max-width:900px){.vc2-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.vc2{grid-template-columns:1fr}.vc2-l{display:flex;align-items:center;gap:14px;text-align:left}.vc-av{margin:0}.vc2-cta .cta-band{display:flex}}
+/* メニュー：コラム追加後も1行に収める */
+.hdr-nav a{white-space:nowrap}
+@media (max-width:1240px){.hdr-nav{gap:16px}.hdr-nav a{font-size:13px}.hdr-cta{white-space:nowrap;padding-left:18px;padding-right:18px}}
+@media (max-width:1120px){.hdr-nav{gap:12px}.hdr-nav a{font-size:12.5px}.hdr-logo img{height:32px}}
 
 /* ===== コラム（column/ 専用）===== */
 .c-wrap{max-width:var(--maxw);margin:0 auto;padding:24px var(--gutter) 90px}
@@ -1283,7 +1287,9 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-cta-t{margin-top:6px;font-size:clamp(18px,2.3vw,22px);font-weight:700;line-height:1.55}
 .c-cta-p{margin-top:8px;font-size:14px;line-height:1.85}
 .c-cta-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:var(--r-pill);box-shadow:0 8px 22px rgba(140,82,255,.25)}
-.c-cta-in:hover .c-cta-btn{transform:translateY(-2px)}
+.c-cta-btn:hover{transform:translateY(-2px)}
+.c-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.c-cta-btn--sub{background:var(--white);color:var(--accent);border:2px solid var(--accent);box-shadow:none}
 .c-cta-sub{display:block;margin-top:10px;font-size:13px;color:var(--ink-2)}
 .c-cta-sub a{color:var(--accent);text-decoration:underline}
 
@@ -1337,6 +1343,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-side-cta{display:flex;flex-direction:column;justify-content:center;min-height:190px;border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:22px 22px 20px}
 .c-side-cta span{align-self:flex-start}
 .c-side-cta p{font-size:12px;line-height:1.8}
+.c-side-course{display:block;border:2px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px;background:var(--white)}
+.c-side-course p{font-size:12px;color:var(--ink-2)}
+.c-side-course b{display:block;margin-top:4px;font-size:17px;color:var(--accent)}
+.c-side-course span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.c-side-course:hover{background:var(--accent-tint-2)}
 .c-side-cta b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
 .c-side-cta span{display:inline-block;margin-top:12px;background:#fff;color:var(--accent);font-weight:700;font-size:13px;padding:8px 18px;border-radius:var(--r-pill)}
 .c-side .c-cat ul a{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1359,6 +1370,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-catsec{margin-top:8px}
 .c-catsec p.c-catdesc{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 .c-none{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.c-copy{margin-top:28px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--gray-1);font-size:12.5px;line-height:1.85;color:var(--ink)}
 .c-rows{margin-top:8px}
 .c-row{border-bottom:1px solid var(--line)}
 .c-row a{display:block;padding:16px 4px}
@@ -1407,11 +1419,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="hdr-nav" aria-label="メインメニュー">
       <a href="../#next">月次定例勉強会</a>
       <a href="../#courses">コース</a>
+      <a href="./">売れる営業コラム</a>
       <a href="../#features">選ばれる理由</a>
       <a href="../#voices">参加者の声</a>
       <a href="../#organizer">主催者・講師</a>
       <a href="../#faq">よくある質問</a>
-      <a href="./">コラム</a>
     </nav>
     <a href="../study-group.html" class="hdr-cta">勉強会に参加</a>
     <button class="hdr-burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
@@ -1424,11 +1436,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
   <a href="../#next">月次定例勉強会<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#courses">コース<svg class="ico"><use href="#i-arrow"></use></svg></a>
+  <a href="./">売れる営業コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#features">選ばれる理由<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#voices">参加者の声<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#organizer">主催者・講師<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#faq">よくある質問<svg class="ico"><use href="#i-arrow"></use></svg></a>
-  <a href="./">コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../study-group.html" class="drawer-cta">月次定例勉強会に参加する</a>
 </nav>
 
@@ -1436,7 +1448,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
   <nav class="c-crumb" aria-label="パンくず"><a href="../">Sales Academy</a> › <a href="./">コラム</a> › <span>「まあまあですね」を見逃さない：曖昧な反応と「過去の選択」の聞き直し方</span></nav>
   <div class="c-grid">
     <article style="min-width:0">
-      <span class="c-draft">下書き</span><span class="c-chip">ヒアリングと課題発見</span>
+      <span class="c-chip">ヒアリングと課題発見</span>
       <h1 class="c-h1">「まあまあですね」を見逃さない：曖昧な反応と「過去の選択」の聞き直し方</h1>
       <p class="c-lead">「まあまあですね」「それなりです」は危険信号です。曖昧な反応を数字で確かめる聞き方と、「他社を使っているから不要」と言われたときに過去の選択を聞き直すリフレーミングを解説します。</p>
       <p class="c-info"><span>公開 <b>2026.12.06</b></span><span>約<b>3</b>分で読めます</span><span>対象 <b>法人営業・個人営業の担当者、営業マネージャー</b></span></p>
@@ -1450,24 +1462,25 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
         <p class="c-toc-h">CONTENTS　目次</p>
         <ol>
           <li><a href="#s1">実践テクニック①：曖昧な反応を見逃さない</a></li>
-          <li><a href="#s2">51:49のスタンス</a></li>
+          <li><a href="#s2">半歩踏み込むスタンス</a></li>
           <li><a href="#s3">実践テクニック②：「過去の選択」をリフレーミングする</a></li>
-          <li><a href="#s4">まとめ</a></li>
+          <li><a href="#s4">事例で見る聞き直し方</a></li>
+          <li><a href="#s5">まとめ</a></li>
         </ol>
       </nav>
       <div class="art">
 <p>ヒアリングで、聞き流してはいけない反応があります。「まあまあですね」「それなりです」。これは<strong>危険信号</strong>です。</p>
 <h2 id="s1">実践テクニック①：曖昧な反応を見逃さない</h2>
 <p>曖昧な反応を鵜呑みにして提案に進むと、<span class="ac">必ず空振りします</span>。課題モドキ・事実モドキに騙されてはいけません。</p>
-<p>曖昧にされたら、「これ以上は聞けない」と引き下がるのは、ファクトファインディングの敗北です。</p>
+<p>曖昧にされたら、「これ以上は聞けない」と引き下がるのは、インサイト・ヒアリングの失敗です。</p>
 <div class="cbox cbox--point"><p class="cbox-h">曖昧な反応を、数字で確かめる</p>
 <ul>
 <li>「それなりというのは、100%に近い領域ですか？50%を超えている程度ですか？」</li>
 <li>「数字が言えない場合、満足度でいうと何点くらいですか？」</li>
 </ul>
 </div>
-<h2 id="s2">51:49のスタンス</h2>
-<p>ここで大切なのが、<mark class="mk">51:49のスタンス</mark>です。「あなたの役に立ちたいから聞く」という気持ちが51、遠慮が49。このスタンスを崩さず、ストレスをかけない範囲で角度を変えて探ります。</p>
+<h2 id="s2">半歩踏み込むスタンス</h2>
+<p>ここで大切なのが、<mark class="mk">半歩踏み込むスタンス</mark>です。遠慮して引き下がるのでも、問い詰めるのでもなく、「あなたの役に立ちたいから聞く」という気持ちを、遠慮より半歩だけ前に出します。このスタンスを崩さず、ストレスをかけない範囲で角度を変えて探ります。</p>
 <h2 id="s3">実践テクニック②：「過去の選択」をリフレーミングする</h2>
 <p>「すでに他社を利用しているから必要ない」と言われたら、どうするでしょうか。自社の機能や価格の違いで切り返すのは、<span class="ac">NG</span>です。</p>
 <p>時計の針を戻し、他社を選んだ当時の「タイムカプセル」を開けにいきます。</p>
@@ -1475,10 +1488,41 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 
 <figure class="fig fig-vs"><figcaption>「他社を使っている」への向き合い方</figcaption><div class="vs"><div class="vs-c vs-ng"><span class="vs-k">NG</span><p class="vs-t">機能や価格の違いで切り返す（説得）</p><p class="vs-d">顧客は自分の過去の選択を否定されたと感じる</p></div><span class="vs-arrow" aria-hidden="true">→</span><div class="vs-c vs-ok"><span class="vs-k">OK</span><p class="vs-t">問いかけで、今の状況を見直してもらう（納得）</p><p class="vs-d">顧客自身が、見直す理由に気づく</p></div></div></figure>
 
+<h2 id="s4">事例で見る聞き直し方</h2>
+<p>（会話は説明のための例です）</p>
+<h3>例1：「まあまあですね」を数字で確かめる</h3>
+<table>
+<thead>
+<tr>
+<th>流れ</th>
+<th>会話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>曖昧な反応</td>
+<td>顧客「今の仕組みには、まあまあ満足していますよ」</td>
+</tr>
+<tr>
+<td>数字で確かめる</td>
+<td>営業「100点満点でいうと、何点くらいですか？」</td>
+</tr>
+<tr>
+<td>本音</td>
+<td>顧客「うーん、60点くらいかな。月末の集計だけは毎回大変で」</td>
+</tr>
+</tbody>
+</table>
+<p>「まあまあ」のままなら終わっていた話が、「60点」と「月末の集計」という事実に変わりました。</p>
+<h3>例2：「他社を使っているから」と言われたら</h3>
+<p>営業が「当時は、どんな課題を解決したくてそこを選ばれたんですか？」と聞くと、顧客は「入力の手間を減らしたかった」と答えました。続けて「今、あえて100%満足できていないところを挙げるとしたら？」と聞くと、「入力は楽になったけど、集計は結局手作業で」と、<strong>顧客のほうから見直す理由</strong>を話し始めました。</p>
+<h3>例：引き下がらずに、角度を変えた営業</h3>
+<p>顧客に「まあ、今のままで十分です」と言われたとき、ある営業はすぐに引き下がらず、「十分というのは、何かの基準と比べてですか？それとも、特に困っていないという意味ですか？」と聞きました。</p>
+<p>顧客は「比べたことはないけど、特に困ってはいない」と答えました。営業は「では、同じ業界の会社がよく気にされている点を一つだけお伝えしてもいいですか」と情報を添えました。顧客は「それはうちも気になっていた」と話し始めました。<strong>半歩踏み込むと、「十分」の奥にある本音が見えてきます</strong>。</p>
 <div class="cbox cbox--ask"><p class="cbox-h">ASK</p>
 <p>最近、「まあまあですね」を聞き流してしまった商談はありませんか？</p>
 </div>
-<h2 id="s4">まとめ</h2>
+<h2 id="s5">まとめ</h2>
 <p>曖昧な反応は<strong>数字で確かめ</strong>、「他社を使っている」には<strong>過去の選択を問いかけで見直してもらう</strong>。説得ではなく、納得を引き出しましょう。</p>
       </div>
       <section class="c-faq">
@@ -1488,23 +1532,26 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
           <div class="c-faq-a"><span>A</span><div><p>数字を聞く目的は、追い込むことではなく、一緒に状況を確かめることです。「正確でなくてかまいません」と添えると、答えてもらいやすくなります。</p></div></div>
         </div>
       </section>
-      <aside class="c-cta" aria-label="月次定例勉強会のご案内">
-        <a class="c-cta-in" href="../study-group.html?utm_source=column&amp;utm_medium=article&amp;utm_campaign=vague-answers-reframe">
-          <p class="c-cta-en">STUDY GROUP</p>
+      <aside class="c-cta" aria-label="勉強会とコースのご案内">
+        <div class="c-cta-in">
+          <p class="c-cta-en">LEARN WITH US</p>
           <p class="c-cta-t">記事で読んだ「型」を、実際の商談に当てはめてみませんか。</p>
-          <p class="c-cta-p">Sales Academyの月次定例勉強会では、毎月1つのテーマを講師が解説し、参加者どうしで自分の商談に当てはめて考えます。オンライン開催・1回3,300円（税込）です。</p>
-          <span class="c-cta-btn">月次定例勉強会の詳細を見る ›</span>
-        </a>
-        <span class="c-cta-in" style="padding-top:0"><span class="c-cta-sub">体系的に学びたい方は <a href="../courses.html">コース一覧</a> へ</span></span>
+          <p class="c-cta-p">Sales Academyでは、毎月の<b>月次定例勉強会</b>で1つのテーマを講師が解説し、参加者どうしで自分の商談に当てはめて考えます。じっくり身につけたい方には、テーマ別の<b>コース</b>もご用意しています。どちらもオンライン開催です。</p>
+          <div class="c-cta-btns">
+            <a class="c-cta-btn" href="../study-group.html?utm_source=column&amp;utm_medium=article&amp;utm_campaign=vague-answers-reframe">月次定例勉強会の詳細を見る ›</a>
+            <a class="c-cta-btn c-cta-btn--sub" href="../courses.html?utm_source=column&amp;utm_medium=article&amp;utm_campaign=vague-answers-reframe">コース一覧を見る ›</a>
+          </div>
+        </div>
       </aside>
       <section class="c-author">
         <img src="../profile.jpg" alt="鶴田 槙人" width="84" height="84">
         <div>
           <p class="c-author-en">SUPERVISOR</p>
           <p class="c-author-n">鶴田 槙人<small>MARKEY CONSULTING 代表</small></p>
-          <p class="c-author-p">住宅営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。指導したセールスパーソンは1,000名超。「営業は鍛えることができる」をモットーに、Sales Academyを主催。</p>
+          <p class="c-author-p">上場企業の営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。指導したセールスパーソンは1,000名超。「営業は鍛えることができる」をモットーに、Sales Academyを主催。</p>
         </div>
       </section>
+      <p class="c-copy">本コラムの文章・図表の著作権は、MARKEY CONSULTINGに帰属します。無断での転載・複製・転用、生成AIへの入力・学習への利用、生成AIを使った書き換えや再配布は、お断りします。これらの行為を確認した場合は、法的措置を含めて対応します。</p>
       <nav class="c-pn" aria-label="前後の記事">
         <a href="usp-wtp.html"><small>‹ PREV</small>価格比較から抜け出す：USPで「買いたい金額（WTP）」を上げる考え方</a>
         <a class="nx" href="why-needs-not-created.html"><small>NEXT ›</small>営業でニーズを引き出せない6つの理由：営業側の問題と顧客側の問題</a>
@@ -1515,19 +1562,19 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="chunk-up-down.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>チャンクアップとチャンクダウン：抽象と具体を行き来して真の課題を見つける</span>
+          <span class="c-row-t">「そもそも」で目的に上がる：具体と目的を行き来して真の課題を見つける質問</span>
         </a>
       </li>
       <li class="c-row">
         <a href="fact-finding.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>ファクトファインディングとは？ヒアリングとの違いと3つのメリット</span>
+          <span class="c-row-t">インサイト・ヒアリングとは？ふつうのヒアリングとの違いと3つのメリット</span>
         </a>
       </li>
       <li class="c-row">
         <a href="ideal-not-problems.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</span>
+          <span class="c-row-t">「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</span>
         </a>
       </li>
         </ul>
@@ -1537,16 +1584,21 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <a class="c-side-cta" href="../study-group.html?utm_source=column&utm_medium=side">
         <p>営業の「型」を、仲間と学ぶ</p>
         <b>月次定例勉強会</b>
-        <p>オンライン開催・1回3,300円（税込）</p>
+        <p>毎月1テーマ・オンライン開催</p>
         <span>詳細・お申し込み ›</span>
+      </a>
+      <a class="c-side-course" href="../courses.html?utm_source=column&utm_medium=side">
+        <p>テーマ別にじっくり学ぶ</p>
+        <b>コース一覧</b>
+        <span>SPIN・クロージング・インサイドセールスなど ›</span>
       </a>
       <div class="c-side-box">
         <p class="c-side-h">新着コラム</p>
         <ul>
           <li><a href="btob-sales-process.html"><small>2026.12.06</small>BtoB営業のプロセス：決裁ルートを構築する6つのステップ</a></li>
-          <li><a href="chunk-up-down.html"><small>2026.12.06</small>チャンクアップとチャンクダウン：抽象と具体を行き来して真の課題を見つける</a></li>
+          <li><a href="chunk-up-down.html"><small>2026.12.06</small>「そもそも」で目的に上がる：具体と目的を行き来して真の課題を見つける質問</a></li>
           <li><a href="decision-maker.html"><small>2026.12.06</small>決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</a></li>
-          <li><a href="fact-finding.html"><small>2026.12.06</small>ファクトファインディングとは？ヒアリングとの違いと3つのメリット</a></li>
+          <li><a href="fact-finding.html"><small>2026.12.06</small>インサイト・ヒアリングとは？ふつうのヒアリングとの違いと3つのメリット</a></li>
           <li><a href="ideal-not-problems.html"><small>2026.12.06</small>「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</a></li>
         </ul>
       </div>
@@ -1575,6 +1627,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="ftr-nav" aria-label="フッターメニュー">
       <a href="../#next">月次定例勉強会</a>
       <a href="../#courses">コース</a>
+      <a href="./">売れる営業コラム</a>
       <a href="../#features">選ばれる理由</a>
       <a href="../#about">アカデミーについて</a>
       <a href="../#voices">参加者の声</a>
@@ -1582,7 +1635,6 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <a href="../#schedule">扱ったテーマ</a>
       <a href="../#faq">よくある質問</a>
       <a href="../#contact">お問い合わせ</a>
-      <a href="./">コラム</a>
       <a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>

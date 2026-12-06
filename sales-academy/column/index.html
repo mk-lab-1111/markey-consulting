@@ -11,6 +11,7 @@
   gtag('config', 'G-46Y18YF9H5');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
 <title>コラム｜Sales Academy by MARKEY CONSULTING</title>
 <meta name="description" content="営業の「型」を、つまずきやすい場面ごとに解説するSales Academyのコラム。ターゲット選び、信頼づくり、ヒアリング、提案、クロージングまで、業種を問わず使える営業の考え方をまとめています。">
 <link rel="canonical" href="https://markey-consulting.com/sales-academy/column/">
@@ -1152,6 +1153,10 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .vc2-cta .cta-band{display:inline-flex;width:auto;max-width:none;padding:16px 40px}
 @media(max-width:900px){.vc2-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.vc2{grid-template-columns:1fr}.vc2-l{display:flex;align-items:center;gap:14px;text-align:left}.vc-av{margin:0}.vc2-cta .cta-band{display:flex}}
+/* メニュー：コラム追加後も1行に収める */
+.hdr-nav a{white-space:nowrap}
+@media (max-width:1240px){.hdr-nav{gap:16px}.hdr-nav a{font-size:13px}.hdr-cta{white-space:nowrap;padding-left:18px;padding-right:18px}}
+@media (max-width:1120px){.hdr-nav{gap:12px}.hdr-nav a{font-size:12.5px}.hdr-logo img{height:32px}}
 
 /* ===== コラム（column/ 専用）===== */
 .c-wrap{max-width:var(--maxw);margin:0 auto;padding:24px var(--gutter) 90px}
@@ -1270,7 +1275,9 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-cta-t{margin-top:6px;font-size:clamp(18px,2.3vw,22px);font-weight:700;line-height:1.55}
 .c-cta-p{margin-top:8px;font-size:14px;line-height:1.85}
 .c-cta-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:var(--r-pill);box-shadow:0 8px 22px rgba(140,82,255,.25)}
-.c-cta-in:hover .c-cta-btn{transform:translateY(-2px)}
+.c-cta-btn:hover{transform:translateY(-2px)}
+.c-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.c-cta-btn--sub{background:var(--white);color:var(--accent);border:2px solid var(--accent);box-shadow:none}
 .c-cta-sub{display:block;margin-top:10px;font-size:13px;color:var(--ink-2)}
 .c-cta-sub a{color:var(--accent);text-decoration:underline}
 
@@ -1324,6 +1331,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-side-cta{display:flex;flex-direction:column;justify-content:center;min-height:190px;border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:22px 22px 20px}
 .c-side-cta span{align-self:flex-start}
 .c-side-cta p{font-size:12px;line-height:1.8}
+.c-side-course{display:block;border:2px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px;background:var(--white)}
+.c-side-course p{font-size:12px;color:var(--ink-2)}
+.c-side-course b{display:block;margin-top:4px;font-size:17px;color:var(--accent)}
+.c-side-course span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.c-side-course:hover{background:var(--accent-tint-2)}
 .c-side-cta b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
 .c-side-cta span{display:inline-block;margin-top:12px;background:#fff;color:var(--accent);font-weight:700;font-size:13px;padding:8px 18px;border-radius:var(--r-pill)}
 .c-side .c-cat ul a{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1346,6 +1358,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 .c-catsec{margin-top:8px}
 .c-catsec p.c-catdesc{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 .c-none{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.c-copy{margin-top:28px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--gray-1);font-size:12.5px;line-height:1.85;color:var(--ink)}
 .c-rows{margin-top:8px}
 .c-row{border-bottom:1px solid var(--line)}
 .c-row a{display:block;padding:16px 4px}
@@ -1394,11 +1407,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="hdr-nav" aria-label="メインメニュー">
       <a href="../#next">月次定例勉強会</a>
       <a href="../#courses">コース</a>
+      <a href="./">売れる営業コラム</a>
       <a href="../#features">選ばれる理由</a>
       <a href="../#voices">参加者の声</a>
       <a href="../#organizer">主催者・講師</a>
       <a href="../#faq">よくある質問</a>
-      <a href="./">コラム</a>
     </nav>
     <a href="../study-group.html" class="hdr-cta">勉強会に参加</a>
     <button class="hdr-burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
@@ -1411,11 +1424,11 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
   <a href="../#next">月次定例勉強会<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#courses">コース<svg class="ico"><use href="#i-arrow"></use></svg></a>
+  <a href="./">売れる営業コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#features">選ばれる理由<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#voices">参加者の声<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#organizer">主催者・講師<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../#faq">よくある質問<svg class="ico"><use href="#i-arrow"></use></svg></a>
-  <a href="./">コラム<svg class="ico"><use href="#i-arrow"></use></svg></a>
   <a href="../study-group.html" class="drawer-cta">月次定例勉強会に参加する</a>
 </nav>
 
@@ -1430,7 +1443,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     </div>
     <a class="c-start" href="top-sales-15-secrets.html">
       <small>START HERE</small>
-      <b><span class="c-draft">下書き</span>トップセールスが実行している15の秘密：営業の5つの基本プロセス</b>
+      <b>トップセールスが実行している15の秘密：営業の5つの基本プロセス</b>
       <span>コラムは、営業の流れに沿って分けています。最初にこの記事を読むと、全体がつかめます。 ›</span>
     </a>
 
@@ -1440,61 +1453,61 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="btob-sales-process.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>BtoB営業のプロセス：決裁ルートを構築する6つのステップ</span>
+          <span class="c-row-t">BtoB営業のプロセス：決裁ルートを構築する6つのステップ</span>
         </a>
       </li>
       <li class="c-row">
         <a href="chunk-up-down.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>チャンクアップとチャンクダウン：抽象と具体を行き来して真の課題を見つける</span>
+          <span class="c-row-t">「そもそも」で目的に上がる：具体と目的を行き来して真の課題を見つける質問</span>
         </a>
       </li>
       <li class="c-row">
         <a href="decision-maker.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</span>
+          <span class="c-row-t">決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</span>
         </a>
       </li>
       <li class="c-row">
         <a href="fact-finding.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>ファクトファインディングとは？ヒアリングとの違いと3つのメリット</span>
+          <span class="c-row-t">インサイト・ヒアリングとは？ふつうのヒアリングとの違いと3つのメリット</span>
         </a>
       </li>
       <li class="c-row">
         <a href="ideal-not-problems.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</span>
+          <span class="c-row-t">「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</span>
         </a>
       </li>
       <li class="c-row">
         <a href="implication-questions.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>示唆質問とは？例文でわかる「放置したらどうなるか」の聞き方</span>
+          <span class="c-row-t">示唆質問とは？例文でわかる「放置したらどうなるか」の聞き方</span>
         </a>
       </li>
       <li class="c-row">
         <a href="irresistible-offer.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>断れないオファーとは？「買う理由を増やし、買わない理由をなくす」提案</span>
+          <span class="c-row-t">絶対受けたくなる提案とは？「買う理由を増やし、買わない理由をなくす」考え方</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-agreement-mistakes.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>課題合意でつまずく4つのパターン：「課題感の合意」を「課題の合意」と勘違いしていないか</span>
+          <span class="c-row-t">課題合意でつまずく4つのパターン：「課題感の合意」を「課題の合意」と勘違いしていないか</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-agreement-process.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>商談の課題合意プロセス：問題→事実→課題感→原因→真因→課題の6ステップ</span>
+          <span class="c-row-t">商談の課題合意プロセス：問題→事実→課題感→原因→真因→課題の6ステップ</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-agreement-talk.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>課題合意のトーク：「〜できるようにする」の一文で合意をとる</span>
+          <span class="c-row-t">課題合意のトーク：「〜できるようにする」の一文で合意をとる</span>
         </a>
       </li>
       </ul>
@@ -1517,21 +1530,21 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="lost-deal-reasons.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ターゲットと行動量</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>失注の振り返り方：トップセールスは「売れた理由」より「断られた理由」を見る</span>
+          <span class="c-row-t">失注の振り返り方：トップセールスは「売れた理由」より「断られた理由」を見る</span>
           <span class="c-row-d">成約を安定させるトップセールスは、受注・失注の結果ではなく「どの段階で引っかかったか」を振り返っています。失注を改善の材料に変える振り返り方を、4つの段階に分けて解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="meet-right-prospects.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ターゲットと行動量</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>営業のターゲット選び：トップセールスは「会える人」ではなく「会うべき人」に会う</span>
+          <span class="c-row-t">営業のターゲット選び：トップセールスは「会える人」ではなく「会うべき人」に会う</span>
           <span class="c-row-d">商談の質は、話し方の前に「誰に会うか」で決まります。会いやすい相手との商談を重ねても成果が出にくい理由と、会うべき相手の考え方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="activity-volume-from-goal.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ターゲットと行動量</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>営業の行動量は目標から逆算する：トップセールスは「根拠のある数」を打つ</span>
+          <span class="c-row-t">営業の行動量は目標から逆算する：トップセールスは「根拠のある数」を打つ</span>
           <span class="c-row-d">成果を出す営業ほど行動量にこだわっています。ただし、やみくもな量ではありません。目標から必要な件数を逆算し、試すことを決めて数を重ねる方法を解説します。</span>
         </a>
       </li>
@@ -1544,35 +1557,35 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="pre-call-hypothesis.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">信頼とアプローチ</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>商談前の準備：問題と原因の仮説を3つ持って臨む</span>
+          <span class="c-row-t">商談前の準備：問題と原因の仮説を3つ持って臨む</span>
           <span class="c-row-d">商談の質は、始まる前の準備で決まります。HP・求人・業界の動きから先方の状況をつかみ、起きていそうな問題と原因の仮説を3つ用意する準備の方法と、仮説の使い方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="why-needs-not-created.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">信頼とアプローチ</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>営業でニーズを引き出せない6つの理由：営業側の問題と顧客側の問題</span>
+          <span class="c-row-t">営業でニーズを引き出せない6つの理由：営業側の問題と顧客側の問題</span>
           <span class="c-row-d">初回の商談でニーズを深掘りできず、アポにつながらない。その理由を、営業側の3つ（好感・信頼・売り込み）と顧客側の3つ（熱感・課題認識・他の手法）に分けて解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="give-useful-info-first.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">信頼とアプローチ</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>信頼される営業は、聞く前に与える：先に役立つ情報を渡して信用を積む</span>
+          <span class="c-row-t">信頼される営業は、聞く前に与える：先に役立つ情報を渡して信用を積む</span>
           <span class="c-row-d">初対面でいきなり質問を重ねると、相手は身構えます。トップセールスは、業界の動きや調査データなど役立つ情報を先に渡し、信用を積んでから話を深めています。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="customer-as-subject.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">信頼とアプローチ</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>商品説明が響かない理由：トップセールスは主語を「商品」から「先方」に変える</span>
+          <span class="c-row-t">商品説明が響かない理由：トップセールスは主語を「商品」から「先方」に変える</span>
           <span class="c-row-d">「掲載社数No.1です」のような商品が主語の説明は、相手に届きにくいものです。商品の機能を、先方にとっての価値に言い換える方法を、NG例とOK例で解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="proposal-timing.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">信頼とアプローチ</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>提案のタイミングはいつ？トップセールスは先方が検討を始める時期に提案する</span>
+          <span class="c-row-t">提案のタイミングはいつ？トップセールスは先方が検討を始める時期に提案する</span>
           <span class="c-row-d">必要としていない時期の提案は、断られやすくなります。信用を積んで本音を聞き、先方が「いつ・なぜ」検討を始めるのかが分かってから提案するという考え方を解説します。</span>
         </a>
       </li>
@@ -1585,147 +1598,147 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="chunk-up-down.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>チャンクアップとチャンクダウン：抽象と具体を行き来して真の課題を見つける</span>
-          <span class="c-row-d">「営業職の採用を強化したい」と言われたとき、具体化（チャンクダウン）だけでは競合と同じ提案になります。抽象化（チャンクアップ）で目的に上がり、真の課題を見つける質問の技術を解説します。</span>
+          <span class="c-row-t">「そもそも」で目的に上がる：具体と目的を行き来して真の課題を見つける質問</span>
+          <span class="c-row-d">「営業職の採用を強化したい」と言われたとき、具体を聞くだけでは競合と同じ提案になります。「そもそも」で目的に上がる問いと、具体に下りる問いを行き来し、真の課題を見つける方法を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="fact-finding.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>ファクトファインディングとは？ヒアリングとの違いと3つのメリット</span>
-          <span class="c-row-d">ファクトファインディングは、聞き取るだけのヒアリングではなく、事実を掴むための質問メソッドです。ヒアリングとの違い（目的・手段・聞く範囲）と、受注・単価・選ばれ方が変わる3つのメリットを解説します。</span>
+          <span class="c-row-t">インサイト・ヒアリングとは？ふつうのヒアリングとの違いと3つのメリット</span>
+          <span class="c-row-d">インサイト・ヒアリングは、聞き取るだけのヒアリングではなく、事実と本質を掴むための質問の方法です。ふつうのヒアリングとの違い（目的・手段・聞く範囲）と、受注・単価・選ばれ方が変わる3つのメリットを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="ideal-not-problems.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</span>
-          <span class="c-row-d">「何かお困りですか？」というヒアリングは、価格や機能の勝負になりがちです。理想（目的）から逆算して聞き、困りごとの解決を手段として提案する、ファクトファインディングの考え方を例で解説します。</span>
+          <span class="c-row-t">「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</span>
+          <span class="c-row-d">「何かお困りですか？」というヒアリングは、価格や機能の勝負になりがちです。理想（目的）から逆算して聞き、困りごとの解決を手段として提案する、インサイト・ヒアリングの考え方を例で解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="implication-questions.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>示唆質問とは？例文でわかる「放置したらどうなるか」の聞き方</span>
+          <span class="c-row-t">示唆質問とは？例文でわかる「放置したらどうなるか」の聞き方</span>
           <span class="c-row-d">示唆質問は、問題を放置した場合に起こりうる悪い結果や影響を、顧客に考えてもらう質問です。潜在的な問題を緊急性の高い「深刻な痛み」に変える、SPINでもっとも重要な質問を例文で解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-agreement-mistakes.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>課題合意でつまずく4つのパターン：「課題感の合意」を「課題の合意」と勘違いしていないか</span>
+          <span class="c-row-t">課題合意でつまずく4つのパターン：「課題感の合意」を「課題の合意」と勘違いしていないか</span>
           <span class="c-row-d">課題合意の途中で言葉が混ざると、ステップが飛びます。問題をそのまま課題にする、事実を聞かない、課題感合意を課題合意と思う、最初の原因を真因と決める、の4つのパターンを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-agreement-process.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>商談の課題合意プロセス：問題→事実→課題感→原因→真因→課題の6ステップ</span>
+          <span class="c-row-t">商談の課題合意プロセス：問題→事実→課題感→原因→真因→課題の6ステップ</span>
           <span class="c-row-d">提案が刺さらない原因の多くは、課題の合意を飛ばしていることです。問題インタビューから課題合意まで、確認と合意を交互に積み上げる6つのステップ（＋事前準備）を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-agreement-talk.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>課題合意のトーク：「〜できるようにする」の一文で合意をとる</span>
+          <span class="c-row-t">課題合意のトーク：「〜できるようにする」の一文で合意をとる</span>
           <span class="c-row-d">真因に合意しただけでは、何を提案するかが決まりません。真因を「〜できるようにする」の一文に言い換えて課題に合意し、次へ進む許可をもらうトークを、事実確認・課題感合意の聞き方とあわせて解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="leave-risk.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>「不急」の壁を越える：放置リスクを顕在化させる質問</span>
+          <span class="c-row-t">「不急」の壁を越える：放置リスクを顕在化させる質問</span>
           <span class="c-row-d">顧客が買わない最大の壁は「なぜ今やらないといけないのか」という不急です。不信・不要・不適の先にある不急の壁を越えるために、放置した場合のリスクを顧客と共有する質問を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="need-payoff-questions.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>SPINの解決質問とは：解決策の価値を顧客自身の口から語ってもらう</span>
+          <span class="c-row-t">SPINの解決質問とは：解決策の価値を顧客自身の口から語ってもらう</span>
           <span class="c-row-d">解決質問（Need-payoff）は、解決策がもたらす価値やメリットを、顧客自身に語ってもらう質問です。解決策を押し付けるのではなく、ポジティブなイメージを顧客の言葉で描いてもらう聞き方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="problem-vs-issue.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>問題と課題の違いとは？営業で混ぜやすい6つの言葉を具体例で整理</span>
+          <span class="c-row-t">問題と課題の違いとは？営業で混ぜやすい6つの言葉を具体例で整理</span>
           <span class="c-row-d">問題・事実・課題感・原因候補・真因・課題。営業で混ぜやすい6つの言葉の違いを、ひとつの商談の具体例で整理します。それぞれを確かめる質問もそのまま使える形で紹介します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="question-structure.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>質問の構造「横・縦・斜め」：拡散・深掘り・収束で課題をまとめる</span>
-          <span class="c-row-d">ファクトファインディングの質問は、横（拡散）・縦（深掘り）・斜め（収束）の3つの方向で組み立てます。テーマを広げ、原因を掘り下げ、共有の課題としてまとめる質問の使い分けを解説します。</span>
+          <span class="c-row-t">質問は「テーマ・理由・合意」の3つで組み立てる：話を散らかさず課題までたどり着く方法</span>
+          <span class="c-row-d">ヒアリングの質問は、テーマを探す問い・理由を掘る問い・合意をつくる問いの3つで組み立てます。テーマを出し切り、理由を掘り下げ、顧客と共有の課題として合意する使い分けを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="root-cause.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>原因と真因の違い：原因候補を出し切ってから、一番効く根っこに絞る</span>
+          <span class="c-row-t">原因と真因の違い：原因候補を出し切ってから、一番効く根っこに絞る</span>
           <span class="c-row-d">原因は一つではありません。最初に出た原因や自社で解ける原因に飛びつかず、原因候補を出し切ってから事実で絞り、先方に「そこが本丸だ」と言ってもらう真因合意の進め方をトーク例で解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="spin-four-stages.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>商談の4つのステージと4つの結果：「前進（Advance）」を目指すSPINの考え方</span>
+          <span class="c-row-t">商談の4つのステージと4つの結果：「前進（Advance）」を目指すSPINの考え方</span>
           <span class="c-row-d">SPINでは、商談を予備段階・調査段階・解決能力の証明・約束の取り付けの4つのステージで捉えます。また商談の結果を受注・前進・継続・不成立に分け、「前進」を目指します。その考え方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="spin-problem-questions.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>SPINの問題質問とは：顧客の「不満」と「障壁」に焦点を当てる聞き方</span>
+          <span class="c-row-t">SPINの問題質問とは：顧客の「不満」と「障壁」に焦点を当てる聞き方</span>
           <span class="c-row-d">問題質問は、顧客が抱える不満・難点・課題を探り出し、顧客自身に現状の問題を認識してもらう質問です。表面的な事実ではなく、感情（不満）や障壁に焦点を当てる聞き方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="spin-selling.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>SPIN営業とは？4つの質問（状況・問題・示唆・解決）をわかりやすく解説</span>
+          <span class="c-row-t">SPIN営業とは？4つの質問（状況・問題・示唆・解決）をわかりやすく解説</span>
           <span class="c-row-d">SPIN営業は、状況質問・問題質問・示唆質問・解決質問の4つの順番で、顧客自身にニーズを気づかせる営業手法です。それぞれの目的と、使うときにいちばん大事な考え方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="spin-situation-questions.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>SPINの状況質問とは：聞きすぎると顧客を退屈させる理由と使い方</span>
+          <span class="c-row-t">SPINの状況質問とは：聞きすぎると顧客を退屈させる理由と使い方</span>
           <span class="c-row-d">状況質問は、顧客の現状・背景・事実を集めるための質問です。商談の初期に必要な一方で、聞きすぎると顧客を退屈させます。事前に調べられることは調べてから臨む使い方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="spin-talk-reverse.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>SPINトークの作り方：実は「解決質問から逆算」して組み立てる</span>
+          <span class="c-row-t">SPINトークの作り方：実は「解決質問から逆算」して組み立てる</span>
           <span class="c-row-d">SPINのトークは、状況質問から順に考えるより、解決後の姿（After）と放置した姿（Before）を先に決め、逆算して組み立てるほうがうまくいきます。具体的な作り方を手順で解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="vague-answers-reframe.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>「まあまあですね」を見逃さない：曖昧な反応と「過去の選択」の聞き直し方</span>
+          <span class="c-row-t">「まあまあですね」を見逃さない：曖昧な反応と「過去の選択」の聞き直し方</span>
           <span class="c-row-d">「まあまあですね」「それなりです」は危険信号です。曖昧な反応を数字で確かめる聞き方と、「他社を使っているから不要」と言われたときに過去の選択を聞き直すリフレーミングを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="find-issues-together.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>「御社の課題は？」と聞かない：トップセールスは課題を先方と一緒に見つける</span>
+          <span class="c-row-t">「御社の課題は？」と聞かない：トップセールスは課題を先方と一緒に見つける</span>
           <span class="c-row-d">先方が口にする悩みは、今すぐお金をかけて解決しなくてよいことが多いものです。課題を聞き出すのではなく、事実で確かめながら先方と一緒に見つける進め方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="issue-from-business.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>課題の見つけ方：トップセールスは事業の理解から4ステップで掘り下げる</span>
+          <span class="c-row-t">課題の見つけ方：トップセールスは事業の理解から4ステップで掘り下げる</span>
           <span class="c-row-d">課題を思いつきで決めず、事業の理解→理想と現状のギャップ→要因仮説→取り組む課題の4ステップで掘り下げる方法を、図で解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="keep-case-studies.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">ヒアリングと課題発見</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>営業で事例が強い理由：トップセールスは事例を手元にためている</span>
+          <span class="c-row-t">営業で事例が強い理由：トップセールスは事例を手元にためている</span>
           <span class="c-row-d">事例は、話のうまさに頼らずに伝えるための道具です。誰が話しても伝わる、先方を否定せずに済む、どんな説明より具体的という3つの理由を解説します。</span>
         </a>
       </li>
@@ -1738,84 +1751,84 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="btob-sales-process.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>BtoB営業のプロセス：決裁ルートを構築する6つのステップ</span>
+          <span class="c-row-t">BtoB営業のプロセス：決裁ルートを構築する6つのステップ</span>
           <span class="c-row-d">BtoB営業で最後まで白黒をつけるには「型」があります。課題の言語化・放置リスク・解決策の方向性・ROI・決裁構造・決裁までの6つのステップと、一般的な営業とトップ営業の行動の違いを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="roi-proposal.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>ROIで提案する：「なんとなく役立ちそう」を数字にして1枚にまとめる</span>
+          <span class="c-row-t">ROIで提案する：「なんとなく役立ちそう」を数字にして1枚にまとめる</span>
           <span class="c-row-d">BtoBでは社内説明が必須で、価格が高いか安いかはROI（投資対効果）の試算で決まります。投資額とリターンを数字にし、1枚の文書にまとめておく提案の方法を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="solution-direction.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>自社を売り込む前に「解決策の方向性」を握る：3つの選択肢で客観的に比べる</span>
+          <span class="c-row-t">自社を売り込む前に「解決策の方向性」を握る：3つの選択肢で客観的に比べる</span>
           <span class="c-row-d">課題と放置リスクを共有したら、いきなり自社を売り込まず、客観的な土俵で解決策の方向性に合意します。現状維持・代行・導入などの選択肢を比べて納得感をつくる方法を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="spin-proposal-document.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>SPINを提案書に落とし込む：ヒアリングの流れをそのまま提案書の構成にする</span>
+          <span class="c-row-t">SPINを提案書に落とし込む：ヒアリングの流れをそのまま提案書の構成にする</span>
           <span class="c-row-d">SPINで聞いた内容は、そのまま提案書の骨組みになります。状況・問題・示唆（放置リスク）・解決（ありたい姿）を、ご与件から見積もりまでの提案書の構成にどう置くかを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="usp-benefit-template.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>USPの伝え方：「〇〇の人に、□□できるベネフィットを提供する」の型</span>
+          <span class="c-row-t">USPの伝え方：「〇〇の人に、□□できるベネフィットを提供する」の型</span>
           <span class="c-row-d">USPは「どんな人に」「どんなベネフィットを提供するか」の2つで伝えます。花粉に悩む人向けの例を使って、USPを一文にまとめる型と、自社だけの表現を使うコツを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="usp-conditions-3c.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>USPの作り方：3つの条件と3C（お客様・競合・自社）で考える</span>
+          <span class="c-row-t">USPの作り方：3つの条件と3C（お客様・競合・自社）で考える</span>
           <span class="c-row-d">USPには「他社にない」「顧客が渇望している」「自社が得意でベネフィットを与えられる」の3つの条件があります。3C（お客様・競合・自社）の重なりで考え、お客様の感情から出発する作り方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="usp-meaning.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>USPとは？営業で使う「独自の強み」ではなく「独自の提案」という意味</span>
+          <span class="c-row-t">USPとは？営業で使う「独自の強み」ではなく「独自の提案」という意味</span>
           <span class="c-row-d">USP（Unique Selling Proposition）は「独自の強み」と訳されがちですが、本当の意味は「ユニークな売りの提案」です。強みではなく、相手が得られるベネフィットを提案するという考え方をわかりやすく解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="usp-strength-combination.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>強みは「掛け算」で独自にする：USPを作る強みの整理法</span>
+          <span class="c-row-t">強みは「掛け算」で独自にする：USPを作る強みの整理法</span>
           <span class="c-row-d">一つひとつの強みが他社と同じでも、掛け合わせると独自のポジションになります。キャッチーなメインの強み、ニッチな強み、独自の強みに分けて整理し、掛け算でUSPをつくる方法を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="usp-wtp.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>価格比較から抜け出す：USPで「買いたい金額（WTP）」を上げる考え方</span>
+          <span class="c-row-t">価格比較から抜け出す：USPで「買いたい金額（WTP）」を上げる考え方</span>
           <span class="c-row-d">他社と比べられると価格と仕様の勝負になりがちです。USPで自社固有の価値基準をつくり、顧客が喜んで支払う金額（WTP）を上げる考え方と、ファン化との関係を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="sell-the-solution-prospect.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>顧客が買うのは商品ではない：トップセールスは「解決できそう」という見込みを売る</span>
+          <span class="c-row-t">顧客が買うのは商品ではない：トップセールスは「解決できそう」という見込みを売る</span>
           <span class="c-row-d">先方がお金を払うのは、商品そのものではなく、それで課題を解決できそうだという見込みに対してです。導入後を先方が思い描けるように話す考え方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="align-before-proposal.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>提案書を作る前に：トップセールスは方向性と条件（予算・時期・決め方）をすり合わせる</span>
+          <span class="c-row-t">提案書を作る前に：トップセールスは方向性と条件（予算・時期・決め方）をすり合わせる</span>
           <span class="c-row-d">提案書を作り込む前に、方向性を先方の言葉で確かめ、予算・時期・比較の基準・決め方まで聞いておく。選ばれる見込みがなければ無理に提案しないという判断も含めて解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="logical-proposal-flow.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">提案とプレゼン</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>提案の話し方：トップセールスは「課題→解決策→プラン」を一本の流れでつなぐ</span>
+          <span class="c-row-t">提案の話し方：トップセールスは「課題→解決策→プラン」を一本の流れでつなぐ</span>
           <span class="c-row-d">先方は話を聞きながら、頭の中で導入するかどうかを判断しています。提案の中身より先に、課題・解決策・具体的なプランが一本の話としてつながっているかを整える方法を解説します。</span>
         </a>
       </li>
@@ -1828,56 +1841,56 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-row">
         <a href="decision-maker.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</span>
+          <span class="c-row-t">決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</span>
           <span class="c-row-d">担当者に上司への説得を丸投げすると、提案は伝言ゲームになります。決裁構造を握って本当のキーマンを特定し、決裁者に直接アプローチする方法を、決裁構造を確かめる質問とあわせて解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="irresistible-offer.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>断れないオファーとは？「買う理由を増やし、買わない理由をなくす」提案</span>
-          <span class="c-row-d">商談が進んでも最後で断られてしまう。その原因を減らす考え方が「断れないオファー（Irresistible Offer）」です。買う理由を増やし、買わない理由をなくす提案の基本と、その前提を解説します。</span>
+          <span class="c-row-t">絶対受けたくなる提案とは？「買う理由を増やし、買わない理由をなくす」考え方</span>
+          <span class="c-row-d">商談が進んでも最後で断られてしまう。その原因を減らす考え方が「絶対受けたくなる提案」です。買う理由を増やし、買わない理由をなくす提案の基本と、その前提を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="no-decision.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>失注の最大の理由は「競合負け」ではない：ノーデシジョン（現状維持）の正体</span>
-          <span class="c-row-d">BtoB営業で最も多い失注の理由は、競合に負けることではなく、顧客が何も決めない「ノーデシジョン（現状維持）」です。なぜ現状維持で止まるのか、トップ営業がどう白黒をつけるのかを解説します。</span>
+          <span class="c-row-t">失注の最大の理由は「競合負け」ではない：顧客が「決めない」まま終わる理由</span>
+          <span class="c-row-d">BtoB営業で最も多い失注の理由は、競合に負けることではなく、顧客が検討しない・決定しないまま終わる「決めない失注」です。なぜ決めないまま止まるのか、トップ営業がどう白黒をつけるのかを解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="offer-design.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>思わず申し込みたくなるオファーの作り方：「何を」と「いつ」提案するか</span>
-          <span class="c-row-d">思わず申し込みたくなるオファーは、「何を提案するか」と「いつ提案するか」の2つで設計します。価格・期限・特典・支払い・アフターフォローと、タイミング・流れ・最後の一言の考え方を解説します。</span>
+          <span class="c-row-t">思わず申し込みたくなる提案の作り方：「何を」と「いつ」提案するか</span>
+          <span class="c-row-d">思わず申し込みたくなる提案は、「何を提案するか」と「いつ提案するか」の2つで設計します。価格・期限・特典・支払い・アフターフォローと、タイミング・流れ・最後の一言の考え方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="reasons-not-to-buy.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>最後に断られる理由を先に消す：「買わない理由」の書き出し方</span>
+          <span class="c-row-t">最後に断られる理由を先に消す：「買わない理由」の書き出し方</span>
           <span class="c-row-d">最後に断られる理由は、事前に想定してなくしておけます。買わない人・買わないタイミング・伝え忘れ・していないことなど5つの問いで書き出し、買う理由に置き換える方法を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="proof-and-reason-to-choose.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>検討段階で選ばれる営業：トップセールスは「良くなる根拠」と「ここを選ぶ理由」を示す</span>
+          <span class="c-row-t">検討段階で選ばれる営業：トップセールスは「良くなる根拠」と「ここを選ぶ理由」を示す</span>
           <span class="c-row-d">検討の段階に入った先方が知りたいのは、「本当に良くなるのか」と「なぜここなのか」の2つです。実績や数字で根拠を示し、他社との違いを先方の課題に合わせて伝える方法を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="closing-make-decision-easy.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>クロージングは押さない：トップセールスは先方が決めやすいように支える</span>
+          <span class="c-row-t">クロージングは押さない：トップセールスは先方が決めやすいように支える</span>
           <span class="c-row-d">クロージングは「押す」ことではなく「決めやすくする」ことです。条件の調整や社内稟議の資料づくりまで手伝い、先方が社内で説明できる状態をつくる考え方を解説します。</span>
         </a>
       </li>
       <li class="c-row">
         <a href="after-sale-real-start.html">
           <span class="c-row-m"><span class="c-date">2026.12.06</span><span class="c-chip">クロージングとアフター</span></span>
-          <span class="c-row-t"><span class="c-draft">下書き</span>売ったあとが本番：トップセールスは先方の成果が出るまで付き合う</span>
+          <span class="c-row-t">売ったあとが本番：トップセールスは先方の成果が出るまで付き合う</span>
           <span class="c-row-d">契約はゴールではなくスタート地点です。先方の成果が出てはじめて売った意味があり、成果まで付き合うことで「まずこの人に相談しよう」と思ってもらえる理由を解説します。</span>
         </a>
       </li>
@@ -1890,21 +1903,27 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <li class="c-none">準備中です。</li>
       </ul>
     </section>
+    <p class="c-copy">当コラムの文章・図表の著作権は、MARKEY CONSULTINGに帰属します。無断での転載・複製・転用、生成AIへの入力・学習への利用、生成AIを使った書き換えや再配布は、お断りします。これらの行為を確認した場合は、法的措置を含めて対応します。</p>
     </div>
     <aside class="c-side" aria-label="サイドメニュー">
       <a class="c-side-cta" href="../study-group.html?utm_source=column&utm_medium=side">
         <p>営業の「型」を、仲間と学ぶ</p>
         <b>月次定例勉強会</b>
-        <p>オンライン開催・1回3,300円（税込）</p>
+        <p>毎月1テーマ・オンライン開催</p>
         <span>詳細・お申し込み ›</span>
+      </a>
+      <a class="c-side-course" href="../courses.html?utm_source=column&utm_medium=side">
+        <p>テーマ別にじっくり学ぶ</p>
+        <b>コース一覧</b>
+        <span>SPIN・クロージング・インサイドセールスなど ›</span>
       </a>
       <div class="c-side-box">
         <p class="c-side-h">新着コラム</p>
         <ul>
           <li><a href="btob-sales-process.html"><small>2026.12.06</small>BtoB営業のプロセス：決裁ルートを構築する6つのステップ</a></li>
-          <li><a href="chunk-up-down.html"><small>2026.12.06</small>チャンクアップとチャンクダウン：抽象と具体を行き来して真の課題を見つける</a></li>
+          <li><a href="chunk-up-down.html"><small>2026.12.06</small>「そもそも」で目的に上がる：具体と目的を行き来して真の課題を見つける質問</a></li>
           <li><a href="decision-maker.html"><small>2026.12.06</small>決裁者に会う：キーマンを特定し「伝言ゲーム」を避ける営業の進め方</a></li>
-          <li><a href="fact-finding.html"><small>2026.12.06</small>ファクトファインディングとは？ヒアリングとの違いと3つのメリット</a></li>
+          <li><a href="fact-finding.html"><small>2026.12.06</small>インサイト・ヒアリングとは？ふつうのヒアリングとの違いと3つのメリット</a></li>
           <li><a href="ideal-not-problems.html"><small>2026.12.06</small>「困りごと」ではなく「理想」から聞く：目的と手段を分けるヒアリング</a></li>
         </ul>
       </div>
@@ -1933,6 +1952,7 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
     <nav class="ftr-nav" aria-label="フッターメニュー">
       <a href="../#next">月次定例勉強会</a>
       <a href="../#courses">コース</a>
+      <a href="./">売れる営業コラム</a>
       <a href="../#features">選ばれる理由</a>
       <a href="../#about">アカデミーについて</a>
       <a href="../#voices">参加者の声</a>
@@ -1940,7 +1960,6 @@ a.cbn-btn:not(.cbn-btn--off) .ico{width:22px;height:22px;transition:transform .2
       <a href="../#schedule">扱ったテーマ</a>
       <a href="../#faq">よくある質問</a>
       <a href="../#contact">お問い合わせ</a>
-      <a href="./">コラム</a>
       <a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>

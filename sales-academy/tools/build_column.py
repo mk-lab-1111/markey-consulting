@@ -434,7 +434,9 @@ COL_CSS = """
 .c-cta-t{margin-top:6px;font-size:clamp(18px,2.3vw,22px);font-weight:700;line-height:1.55}
 .c-cta-p{margin-top:8px;font-size:14px;line-height:1.85}
 .c-cta-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:var(--r-pill);box-shadow:0 8px 22px rgba(140,82,255,.25)}
-.c-cta-in:hover .c-cta-btn{transform:translateY(-2px)}
+.c-cta-btn:hover{transform:translateY(-2px)}
+.c-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.c-cta-btn--sub{background:var(--white);color:var(--accent);border:2px solid var(--accent);box-shadow:none}
 .c-cta-sub{display:block;margin-top:10px;font-size:13px;color:var(--ink-2)}
 .c-cta-sub a{color:var(--accent);text-decoration:underline}
 
@@ -488,6 +490,11 @@ COL_CSS = """
 .c-side-cta{display:flex;flex-direction:column;justify-content:center;min-height:190px;border-radius:var(--r-lg);background:var(--grad);color:#fff;padding:22px 22px 20px}
 .c-side-cta span{align-self:flex-start}
 .c-side-cta p{font-size:12px;line-height:1.8}
+.c-side-course{display:block;border:2px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px;background:var(--white)}
+.c-side-course p{font-size:12px;color:var(--ink-2)}
+.c-side-course b{display:block;margin-top:4px;font-size:17px;color:var(--accent)}
+.c-side-course span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.c-side-course:hover{background:var(--accent-tint-2)}
 .c-side-cta b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
 .c-side-cta span{display:inline-block;margin-top:12px;background:#fff;color:var(--accent);font-weight:700;font-size:13px;padding:8px 18px;border-radius:var(--r-pill)}
 .c-side .c-cat ul a{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -510,6 +517,7 @@ COL_CSS = """
 .c-catsec{margin-top:8px}
 .c-catsec p.c-catdesc{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 .c-none{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.c-copy{margin-top:28px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--gray-1);font-size:12.5px;line-height:1.85;color:var(--ink)}
 .c-rows{margin-top:8px}
 .c-row{border-bottom:1px solid var(--line)}
 .c-row a{display:block;padding:16px 4px}
@@ -542,6 +550,7 @@ def page(title, desc, canon, chromes, main, noindex=False, ld="", og_type="artic
   gtag('config', 'G-46Y18YF9H5');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
 <title>%s</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s">%s
@@ -595,8 +604,13 @@ def side(arts, current=None):
       <a class="c-side-cta" href="../study-group.html?utm_source=column&utm_medium=side">
         <p>営業の「型」を、仲間と学ぶ</p>
         <b>月次定例勉強会</b>
-        <p>オンライン開催・1回3,300円（税込）</p>
+        <p>毎月1テーマ・オンライン開催</p>
         <span>詳細・お申し込み ›</span>
+      </a>
+      <a class="c-side-course" href="../courses.html?utm_source=column&utm_medium=side">
+        <p>テーマ別にじっくり学ぶ</p>
+        <b>コース一覧</b>
+        <span>SPIN・クロージング・インサイドセールスなど ›</span>
       </a>
       <div class="c-side-box">
         <p class="c-side-h">新着コラム</p>
@@ -679,16 +693,18 @@ def article_page(a, arts, chromes):
         </div>
 """ % (E(q), ans) for q, ans in faq)
 
-    cta = """      <aside class="c-cta" aria-label="月次定例勉強会のご案内">
-        <a class="c-cta-in" href="%s">
-          <p class="c-cta-en">STUDY GROUP</p>
+    cta = """      <aside class="c-cta" aria-label="勉強会とコースのご案内">
+        <div class="c-cta-in">
+          <p class="c-cta-en">LEARN WITH US</p>
           <p class="c-cta-t">記事で読んだ「型」を、実際の商談に当てはめてみませんか。</p>
-          <p class="c-cta-p">Sales Academyの月次定例勉強会では、毎月1つのテーマを講師が解説し、参加者どうしで自分の商談に当てはめて考えます。オンライン開催・1回3,300円（税込）です。</p>
-          <span class="c-cta-btn">月次定例勉強会の詳細を見る ›</span>
-        </a>
-        <span class="c-cta-in" style="padding-top:0"><span class="c-cta-sub">体系的に学びたい方は <a href="../courses.html">コース一覧</a> へ</span></span>
+          <p class="c-cta-p">Sales Academyでは、毎月の<b>月次定例勉強会</b>で1つのテーマを講師が解説し、参加者どうしで自分の商談に当てはめて考えます。じっくり身につけたい方には、テーマ別の<b>コース</b>もご用意しています。どちらもオンライン開催です。</p>
+          <div class="c-cta-btns">
+            <a class="c-cta-btn" href="%s">月次定例勉強会の詳細を見る ›</a>
+            <a class="c-cta-btn c-cta-btn--sub" href="%s">コース一覧を見る ›</a>
+          </div>
+        </div>
       </aside>
-""" % E(CTA_URL % a["slug"])
+""" % (E(CTA_URL % a["slug"]), E("../courses.html?utm_source=column&utm_medium=article&utm_campaign=" + a["slug"]))
 
     # 前後の記事（公開日順。下書きは除く。自分が下書きなら全体から）
     pool = series_of(a, arts) or sorted([x for x in arts if not x["draft"] or a["draft"]],
@@ -768,9 +784,10 @@ def article_page(a, arts, chromes):
         <div>
           <p class="c-author-en">SUPERVISOR</p>
           <p class="c-author-n">鶴田 槙人<small>MARKEY CONSULTING 代表</small></p>
-          <p class="c-author-p">住宅営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。指導したセールスパーソンは1,000名超。「営業は鍛えることができる」をモットーに、Sales Academyを主催。</p>
+          <p class="c-author-p">上場企業の営業として全国10位（1,500人中）。エリアマネージャーを経て経営コンサルティングファームへ移り、法人向けのコンサルティングセールスで複数回の表彰を受ける。指導したセールスパーソンは1,000名超。「営業は鍛えることができる」をモットーに、Sales Academyを主催。</p>
         </div>
       </section>
+      <p class="c-copy">本コラムの文章・図表の著作権は、MARKEY CONSULTINGに帰属します。無断での転載・複製・転用、生成AIへの入力・学習への利用、生成AIを使った書き換えや再配布は、お断りします。これらの行為を確認した場合は、法的措置を含めて対応します。</p>
 %s%s    </article>
 %s  </div>
 </main>""" % (E(a["title"]), draft_badge(a), chip(a["category"]), E(a["title"]), E(a["description"]),
@@ -853,7 +870,8 @@ def index_page(arts, chromes):
       <nav class="c-jump" aria-label="カテゴリへ移動">
 %s      </nav>
     </section>
-%s    </div>
+%s    <p class="c-copy">当コラムの文章・図表の著作権は、MARKEY CONSULTINGに帰属します。無断での転載・複製・転用、生成AIへの入力・学習への利用、生成AIを使った書き換えや再配布は、お断りします。これらの行為を確認した場合は、法的措置を含めて対応します。</p>
+    </div>
 %s  </div>
 </main>""" % (intro_html, latest, btns, secs, side(arts))
 
