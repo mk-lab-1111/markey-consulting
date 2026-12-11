@@ -6,6 +6,8 @@
   - 出力: <ルート>/sitemap.xml, <ルート>/robots.txt
 """
 import datetime
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -27,10 +29,41 @@ def front(md):
     return d
 
 
+DATES = "toryumon/tools/sitemap_dates.json"  # 固定ページの「中身が最後に変わった日」の控え
+
+
+def page_file(root, p):
+    f = root / p
+    return f / "index.html" if (p == "" or p.endswith("/")) else f
+
+
+def fixed_dates(root, today):
+    """固定ページの lastmod。中身（ファイルの内容）が変わったときだけ今日の日付にする。
+    作り直すたびに全ページ「今日更新」と申告しないため（2026-12-11）。"""
+    path = root / DATES
+    try:
+        store = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        store = {}
+    out = []
+    for p in ROOT_PAGES:
+        f = page_file(root, p)
+        if not f.exists():
+            continue
+        h = hashlib.sha1(f.read_bytes()).hexdigest()
+        rec = store.get(p)
+        if not rec or rec.get("hash") != h:
+            rec = {"hash": h, "date": today}
+            store[p] = rec
+        out.append((SITE + p, rec["date"]))
+    path.write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+
 def main(root):
     root = Path(root)
-    today = datetime.date.today().isoformat()
-    urls = [(SITE + p, today) for p in ROOT_PAGES]
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+    urls = fixed_dates(root, today)
     arts = []
     for f in sorted((root / "toryumon" / "column" / "_src").glob("*.md")):
         d = front(f.read_text(encoding="utf-8"))
@@ -38,7 +71,7 @@ def main(root):
             continue
         arts.append((SITE + "toryumon/column/" + f.stem + ".html", d.get("updated") or d.get("published") or today))
     if arts:
-        urls.append((SITE + "toryumon/column/", today))
+        urls.append((SITE + "toryumon/column/", max(u[1] for u in arts)))
         urls += arts
     # Sales Academy コラム（sales-academy/column/_src）
     sas = []
