@@ -10,10 +10,10 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 URL = "https://markey-consulting.com/profile.html"
-TITLE = "鶴田 槙人（つるた まきと）プロフィール｜住宅営業のトップセールスから、セールスのトップコンサルタントへ｜MARKEY CONSULTING"
+TITLE = "鶴田 槙人（つるた まきと）代表プロフィール｜MARKEY CONSULTING"
 DESC = ("MARKEY CONSULTING代表・住宅営業登竜門 監修者、鶴田 槙人のプロフィール。住宅営業で6年間累計102棟、全国256店舗中 年間受注伸長率1位、"
         "エリアマネージャーとして支店年間196棟。経営コンサルティング会社では法人営業で複数回表彰。1回100名以上・延べ1,000名超の営業研修合宿を企画・運営。"
-        "50社以上の企業を支援するセールスのトップコンサルタント。")
+        "独立前後で50社以上の企業を支援。")
 
 LD = {
     "@context": "https://schema.org",
@@ -45,62 +45,60 @@ MAIN = """
 <div id="pf-back" class="pf-back" hidden><a href="#" id="pf-back-a">← 戻る</a></div>
 <main class="pf">
   <section class="pf-lead">
-    <div class="pf-photo"><img src="assets/profile_ai.jpg" alt="鶴田 槙人" width="600" height="600"><p><span>MARKEY CONSULTING 代表<br>住宅営業登竜門 監修</span>鶴田 槙人</p></div>
+    <div class="pf-photo"><img src="assets/profile_ai.jpg" alt="鶴田 槙人" width="600" height="600"><p><span>MARKEY CONSULTING 代表</span>鶴田 槙人</p></div>
     <div class="pf-tx">
       <p class="pf-en">PROFILE</p>
-      <h2>現場で売り、組織を勝たせ、<br>人を育ててきた。</h2>
-      <p>住宅営業のトップセールスとして現場で結果を出し、店長・エリアマネージャーとして組織を勝たせ、経営コンサルタントとして法人営業でも表彰を重ねてきました。営業研修では、全国から集まる延べ1,000名超の営業を育ててきました。</p>
-      <p>住宅だけではありません。法人営業、研修、セミナー、経営支援。<b>売る現場と、売れる組織の両方を知っている</b>ことが、私の強みです。</p>
+      <h2>現場を知り、経営を理解し、<br>成長の道筋を描く。</h2>
+      <p class="pf-sub">住宅営業の現場から店舗経営、エリアマネジメント、<br>そして経営コンサルティングへ。</p>
+      <p>住宅業界の最前線で営業・組織運営に携わり、その後、経営コンサルタントとしてさまざまな企業の成長を支援してきました。</p>
+      <p>現場で何が起きているのか。お客様は何を求めているのか。事業を成長させるために、何を変えるべきなのか。現場と経営の両方を知る立場から、課題の本質を見極め、戦略の立案から実行まで一貫して取り組んでいます。</p>
     </div>
   </section>
 
   <section class="pf-nums">
-    <p class="pf-en">NUMBERS</p>
-    <h2>数字で見る実績</h2>
+    <h2><span class="pf-en2">CAREER</span>主な実績</h2>
     <ul>
       %s
     </ul>
     <p class="pf-note">※住宅会社での数字は在籍時のもの。支援社数は独立前後の合計です。</p>
   </section>
 
-  <section class="pf-sec">
-    <p class="pf-en">01　TOP SALES</p>
-    <h2>住宅営業のトップセールス</h2>
-    <p>大手住宅会社で、住宅営業としてキャリアをスタート。試行錯誤を重ねながら営業力を磨き、26カ月連続受注のトップ営業へ。住宅営業時代の6年間で、累計102棟を受注しました。</p>
-    <p>店舗責任者としては、年間受注棟数を13棟から45棟へ拡大し、<b>全国256店舗の中で年間受注伸長率1位</b>を達成。29歳でエリアマネージャーに就任し、5店舗・約50名の組織を統括。支店で年間196棟を受注しました。営業だけでなく、施工・設計・利益管理・人材育成まで、事業運営全体に携わっています。</p>
-  </section>
-
-  <section class="pf-sec">
-    <p class="pf-en">02　CORPORATE SALES &amp; CONSULTING</p>
-    <h2>法人営業・経営コンサルティング</h2>
-    <p>株式会社リブ・コンサルティングで約5年間、経営コンサルタント（Associate Manager）として、住宅・不動産業界を中心に、経営戦略、マーケティング、営業改革、組織づくりを支援。<b>法人営業では、複数回の表彰</b>を受けました。</p>
-    <p>業界を越えて、SaaS事業の商品開発や市場参入、営業拡大にも携わり、住宅に限らない幅広い営業・事業の課題に向き合ってきました。</p>
-  </section>
-
-  <section class="pf-sec">
-    <p class="pf-en">03　TRAINING</p>
-    <h2>営業研修・人材育成</h2>
-    <div class="pf-img"><img src="assets/boss_seminar.jpg" alt="研修・セミナーで登壇する鶴田 槙人" loading="lazy"></div>
-    <p>全国から<b>1回100名以上</b>の営業が集まる、3日間の営業研修合宿を、企画から運営まですべて担当。<b>延べ参加者は1,000名を超えます。</b></p>
-    <p>現在は、住宅営業の教育メディア「住宅営業登竜門」と動画講座を監修し、業界を問わず営業を学ぶ「SALES ACADEMY」では、売り込まずに売れるSPIN営業を伝えています。経営者向けのセミナーにも登壇しています。</p>
-  </section>
-
-  <section class="pf-sec">
-    <p class="pf-en">04　MARKEY CONSULTING</p>
-    <h2>独立後：経営と現場の両方から</h2>
-    <p>2024年5月にMARKEY CONSULTINGを設立。独立前後を合わせ、<b>50社以上の企業</b>を支援しています。課題の把握から戦略の設計、実行まで、代表自らがプロジェクト全体を統括し、直接関わります。</p>
-    <p>住宅営業登竜門、営業動画講座、住宅市場レポート、AI×経営の事業「NoBASE AI」も、自ら運営しています。</p>
+  <section class="pf-tl">
+    <div class="pf-item">
+      <h3>大手住宅会社</h3>
+      <p class="pf-role">住宅営業・店舗責任者・エリアマネージャー</p>
+      <p>住宅営業としてキャリアをスタート。26カ月連続受注を達成し、住宅営業時代の6年間で累計102棟を受注。</p>
+      <p>店舗責任者として、年間受注棟数を13棟から45棟へ拡大し、全国256店舗の中で年間受注伸長率1位を達成。29歳でエリアマネージャーに就任し、5店舗・約50名の組織を統括。支店で年間196棟を受注。営業だけでなく、施工・設計・利益管理・人材育成など、事業運営全体に携わる。</p>
+    </div>
+    <div class="pf-item">
+      <h3>株式会社リブ・コンサルティング</h3>
+      <p class="pf-role">Associate Manager</p>
+      <p>約5年間、経営コンサルタントとして住宅・不動産業界を中心に、経営戦略、マーケティング、営業改革、組織づくりなどを支援。法人営業で複数回の表彰を受ける。</p>
+      <p>業界を越えて、SaaS事業の商品開発や市場参入、営業拡大などにも携わる。</p>
+    </div>
+    <div class="pf-item">
+      <h3>営業研修・人材育成</h3>
+      <p class="pf-role">研修企画・運営／セミナー登壇</p>
+      <p>全国から1回100名以上の営業が集まる3日間の営業研修合宿を、企画から運営まで担当。延べ参加者は1,000名を超える。経営者向けのセミナーにも登壇。</p>
+      <div class="pf-img"><img src="assets/boss_seminar.jpg" alt="研修・セミナーで登壇する鶴田 槙人" loading="lazy"></div>
+    </div>
+    <div class="pf-item gold">
+      <h3>MARKEY CONSULTING</h3>
+      <p class="pf-role">代表</p>
+      <p>2024年5月に設立。独立前後を合わせ、50社以上の企業を支援。課題の把握から戦略の設計、実行まで、代表自らがプロジェクト全体を統括する。</p>
+      <p>住宅営業の教育メディア「住宅営業登竜門」と動画講座、業界を問わず営業を学ぶ「SALES ACADEMY」、住宅市場レポート、AI×経営の事業「NoBASE AI」を運営。</p>
+    </div>
   </section>
 
   <section class="pf-go">
     <p class="pf-en">NEXT</p>
     <h2>目的に合わせて、ご覧ください</h2>
     <div class="pf-cards">
-      <a href="toryumon/"><span class="k">住宅営業を学びたい方へ</span><span class="t">住宅営業登竜門</span><span class="d">トップセールスの「型」が学べるコラム80本と動画講座。</span><span class="b">登竜門を見る ›</span></a>
+      <a href="toryumon/"><span class="k">住宅営業を学びたい方へ</span><span class="t">住宅営業登竜門</span><span class="d">トップセールスの「型」が学べるコラムと動画講座。</span><span class="b">登竜門を見る ›</span></a>
       <a href="index.html#contact"><span class="k">住宅会社・工務店の経営者様へ</span><span class="t">MARKEY CONSULTING</span><span class="d">受注拡大、営業組織の改革、事業成長のご相談。</span><span class="b">経営の相談をする ›</span></a>
       <a href="sales-academy/"><span class="k">業界を問わず営業を学びたい方へ</span><span class="t">SALES ACADEMY</span><span class="d">売り込まずに売れるSPIN営業を、勉強会とコースで。</span><span class="b">SALES ACADEMYを見る ›</span></a>
     </div>
-    <p class="pf-x"><a href="https://x.com/makixx999" target="_blank" rel="noopener">X（@makixx999）で毎日発信中 ›</a></p>
+    <p class="pf-x"><a href="https://x.com/makixx999" target="_blank" rel="noopener">X（@makixx999） ›</a></p>
   </section>
 </main>
 <script>
@@ -114,11 +112,11 @@ MAIN = """
 </script>
 """ % "\n      ".join([
     num("102", "棟", "住宅営業時代<br>6年間の累計受注棟数"),
-    num("1", "位", "全国256店舗中<br>店舗の年間受注伸長率"),
-    num("196", "棟", "エリアマネージャー時代<br>支店の年間受注棟数"),
+    num("1", "位", "全国256店舗中<br>店舗年間受注伸長率"),
+    num("196", "棟", "エリアマネージャー時代<br>支店で年間196棟を受注"),
+    num("50", "社以上", "住宅経営コンサルティングの<br>支援実績（独立前後の合計）"),
     num("複数回", "", "経営コンサルティング会社で<br>法人営業の表彰"),
-    num("1,000", "名超", "1回100名以上の<br>営業研修合宿 延べ参加者"),
-    num("50", "社以上", "独立前後の<br>企業支援の実績"),
+    num("1,000", "名超", "営業研修合宿の<br>延べ参加者（1回100名以上）"),
 ])
 
 CSS = """<style>
@@ -127,7 +125,6 @@ CSS = """<style>
 .pf{max-width:1100px;margin:0 auto;padding:56px 24px 96px;color:#101F38}
 .pf h2{margin:8px 0 0;font-weight:900;font-size:clamp(24px,3vw,36px);line-height:1.45}
 .pf p{font-size:17px;line-height:2.05;font-weight:500}
-.pf b{background:linear-gradient(transparent 60%,rgba(201,168,106,.35) 60%)}
 .pf-en{margin:0;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:15px!important;letter-spacing:.14em;color:#C9A86A}
 .pf-lead{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 .pf-photo{position:relative;flex:0 0 360px;max-width:100%;border-bottom:4px solid #C9A86A}
@@ -137,13 +134,22 @@ CSS = """<style>
 .pf-tx{flex:1 1 420px;min-width:0}
 .pf-nums{margin-top:72px}
 .pf-nums ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.pf-n{background:#101F38;color:#FFF;padding:24px 24px 26px;border-top:3px solid #C9A86A}
+.pf-n{background:#101F38;color:#FFF;padding:24px 24px 26px}
 .pf-n .v{margin:0;line-height:1.1!important}
 .pf-n .v span{font-family:'Archivo',sans-serif;font-weight:800;font-size:46px}
 .pf-n .v small{margin-left:4px;font-size:18px;font-weight:900}
 .pf-n .l{margin:10px 0 0;font-size:14px!important;line-height:1.7!important;color:#DCE2EA}
 .pf-note{margin-top:10px;font-size:13px!important;color:#6B7280}
-.pf-sec{margin-top:72px;padding-top:28px;border-top:1px solid #DCE2EA}
+.pf-sub{margin-top:16px!important;font-size:19px!important;font-weight:900!important;line-height:1.8!important}
+.pf-en2{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;color:#145BCE;margin-right:14px}
+.pf-tl{margin-top:64px}
+.pf-item{position:relative;padding:0 0 36px 34px;border-left:2px solid #DCE2EA;margin-left:6px}
+.pf-item::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:#145BCE}
+.pf-item.gold::before{background:#C9A86A}
+.pf-item h3{margin:0;font-size:22px;font-weight:900;line-height:1.5}
+.pf-item .pf-role{margin:2px 0 6px;font-size:14px!important;font-weight:700;color:#145BCE;line-height:1.6!important}
+.pf-item.gold .pf-role{color:#A8853F}
+.pf-item p{margin:8px 0 0;font-size:16px}
 .pf-img{margin:20px 0 4px;max-width:460px}
 .pf-img img{display:block;width:100%;height:auto}
 .pf-go{margin-top:80px;background:#101F38;color:#FFF;padding:40px clamp(20px,4vw,48px) 44px;border-top:4px solid #C9A86A}
@@ -175,7 +181,7 @@ def main():
     t = re.sub(r'<script type="application/ld\+json">.*?</script>', "", t, flags=re.S)
     t = t.replace("</head>", '<script type="application/ld+json">%s</script>\n%s</head>' % (json.dumps(LD, ensure_ascii=False), CSS), 1)
     t = re.sub(r'(<p style="margin: 0; font-family: \'Archivo\'[^>]*>)ABOUT(</p>)', r"\1PROFILE\2", t, 1)
-    t = re.sub(r'(<h1 [^>]*>)運営者情報(</h1>)', r"\1セールスのトップコンサルタント<br><span style=\"font-size:.55em;\">鶴田 槙人</span>\2", t, 1)
+    t = re.sub(r'(<h1 [^>]*>)運営者情報(</h1>)', r"\1代表プロフィール\2", t, 1)
     t = re.sub(r"<main .*?</main>", lambda m: MAIN.strip(), t, 1, flags=re.S)
     if crlf:
         t = t.replace("\n", "\r\n")
