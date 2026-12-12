@@ -48,12 +48,16 @@
   "hash": "f36943322a6063fc13b2f9c0252a966e28a66a1d"
  },
  "toryumon/": {
-  "date": "2026-12-11",
-  "hash": "1de406248cdb260d09d1ee100bdafb4a4b4d04a8"
+  "date": "2026-12-12",
+  "hash": "8af3a58b4ed1bd2dd3f7d56aa6456d2b466fe59c"
  },
  "toryumon/corporate.html": {
   "date": "2026-11-21",
   "hash": "8ac6d296aa9769a45c4e391ae334d36c3815132a"
+ },
+ "toryumon/shindan/": {
+  "date": "2026-12-12",
+  "hash": "8c3e050f19cdbe9150505fd721dace7cc165de8a"
  },
  "training.html": {
   "date": "2026-12-11",

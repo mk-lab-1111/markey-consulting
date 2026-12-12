@@ -91,6 +91,7 @@ def chrome():
         t = t.replace('href="./"', 'href="../"')
         t = t.replace('href="column/#', 'href="./#').replace('href="column/"', 'href="./"')
         t = t.replace('href="corporate.html"', 'href="../corporate.html"')
+        t = t.replace('href="shindan/"', 'href="../shindan/"')
         # トップから column/xxx.html へのリンクは、同じフォルダ内のリンクに直す
         t = re.sub(r'href="column/([^"#?/]+\.html)"', r'href="\1"', t)
         t = re.sub(r'href="column/\?', 'href="./?', t)
@@ -242,6 +243,12 @@ def rail(arts, current=None):
             </a>
           </div>
 
+          <a href="../shindan/" style="display: block; margin-top: 26px; padding: 22px 22px 24px; background: #0B1B45; border-top: 4px solid #C9962E; color: #FFFFFF; text-decoration: none;">
+            <span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #F0CB6A;">約1分・登録不要</span>
+            <span style="display: block; margin-top: 8px; font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; color: #F0CB6A;">セールス診断</span>
+            <span style="display: block; margin-top: 8px; font-size: 14px; font-weight: 700; line-height: 1.7;">もっと売るために、足りないものは何か。</span>
+            <span style="display: block; margin-top: 14px; padding: 11px; text-align: center; font-size: 14px; font-weight: 900; color: #0B1B45; background: linear-gradient(90deg,#C9962E,#F0CB6A,#C9962E);">診断をはじめる ›</span>
+          </a>
           <div class="dk" style="margin-top: 26px; padding: 26px 24px; background: #111111; border-top: 4px solid #E8A33D;">
             <p class="en" style="font-size: 11px; font-weight: 600; letter-spacing: .22em; color: #E8A33D;">MAIL MAGAZINE</p>
             <p style="margin-top: 12px; font-size: 19px; font-weight: 900; line-height: 1.55; color: #FFFFFF;">営業が強くなる特別コラムを<br>メールでお届けします</p>
