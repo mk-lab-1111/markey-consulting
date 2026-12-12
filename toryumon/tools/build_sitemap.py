@@ -50,7 +50,7 @@ def fixed_dates(root, today):
         f = page_file(root, p)
         if not f.exists():
             continue
-        h = hashlib.sha1(f.read_bytes()).hexdigest()
+        h = hashlib.sha1(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()  # 改行コードの違い（Windows／GitHub）で日付が変わらないように
         rec = store.get(p)
         if not rec or rec.get("hash") != h:
             rec = {"hash": h, "date": today}
