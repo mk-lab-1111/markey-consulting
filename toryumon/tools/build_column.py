@@ -776,6 +776,32 @@ def main():
           index_page(arts, css, head_html, foot_html))
     print("  一覧: column/index.html　記事", len(arts), "本")
     update_top_count(len([a for a in arts if not a["draft"]]))
+    update_top_latest(arts)
+
+
+def update_top_latest(arts, n=3):
+    """登竜門トップの「最新コラム」を、更新日・公開日が新しい順に自動で入れ替える（日付は出さない）"""
+    top = os.path.join(ROOT, "index.html")
+    if not os.path.exists(top):
+        return
+    t = open(top, "rb").read().decode("utf-8")
+    m = re.search(r"<!-- LATEST-COLUMN:START -->.*?<!-- LATEST-COLUMN:END -->", t, re.S)
+    if not m:
+        return
+    pub = sorted((a for a in arts if not a["draft"]), key=lambda a: (a["updated"], a["published"]), reverse=True)[:n]
+    rows = "".join("""
+            <li style="border-bottom: 1px solid #D4D4D4;">
+              <a href="column/%s.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
+                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">%s</span>
+              </a>
+            </li>""" % (a["slug"], html.escape(a["title"])) for a in pub)
+    new = '<!-- LATEST-COLUMN:START --><ul style="margin-top: 18px;">%s\n          </ul><!-- LATEST-COLUMN:END -->' % rows
+    if "\r\n" in t:
+        new = new.replace("\r\n", "\n").replace("\n", "\r\n")
+    t2 = t[:m.start()] + new + t[m.end():]
+    if t2 != t:
+        open(top, "wb").write(t2.encode("utf-8"))
+        print("  トップの最新コラム:", ", ".join(a["slug"] for a in pub))
 
 
 def update_top_count(n):

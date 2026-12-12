@@ -431,6 +431,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
   /* セールス診断の入口 */
   .gn a.gn-sd { color: #B8862A; font-weight: 900; }
   .hero-btn .btn-sd { display: inline-flex; align-items: center; padding: 14px 22px; font-weight: 700; font-size: 15px; color: #0B1B45; background: linear-gradient(90deg,#C9962E,#F0CB6A,#C9962E); }
+  .hero-btn .btn-sd:hover { color: #0B1B45; filter: brightness(1.06); }
   .sdb { background: radial-gradient(120% 150% at 82% 0%, #1D469A 0%, #12306E 34%, #0B1B45 66%, #070F28 100%); border-top: 4px solid #C9962E; border-bottom: 4px solid #C9962E; }
   .sdb-in { max-width: 1100px; margin: 0 auto; padding: 0 28px; display: flex; align-items: flex-end; gap: 20px; color: #FFFFFF; text-decoration: none; }
   .sdb-tx { flex: 1 1 auto; padding: 36px 0; min-width: 0; }
@@ -444,6 +445,12 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
   .sdb-p { margin-top: 10px; font-size: 14px; line-height: 1.9; color: #DCE3F2; max-width: 640px; }
   .sdb-btn { display: inline-block; margin-top: 18px; padding: 16px 34px; font-size: 17px; font-weight: 900; color: #0B1B45; background: linear-gradient(90deg,#C9962E,#F0CB6A,#C9962E); letter-spacing: .06em; }
   .sdb-in:hover .sdb-btn { filter: brightness(1.08); }
+  .sdb a.sdb-in, .sdb a.sdb-in:hover, .sdb a.sdb-in:hover * { color: #FFFFFF !important; }
+  .sdb a.sdb-in:hover .sdb-k, .sdb a.sdb-in:hover .sdb-btn { color: #0B1B45 !important; }
+  .sdb a.sdb-in:hover .sdb-b, .sdb a.sdb-in:hover .sdb-h b { color: #F0CB6A !important; }
+  .sdb a.sdb-in:hover .sdb-b span { color: transparent !important; }
+  .sdb a.sdb-in:hover .sdb-c em { color: #FF4F5E !important; }
+  .sdb a.sdb-in:hover .sdb-p { color: #DCE3F2 !important; }
   .sdb-man { flex: 0 0 auto; width: 210px; align-self: flex-end; }
   .sdb-man img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) {
@@ -719,26 +726,23 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
         <!-- 右：最新 ＋ メルマガ -->
         <div style="flex: 2 1 300px; min-width: 0; padding: 30px 0 36px 32px; display: flex; flex-direction: column;">
           <h2 style="font-size: 21px; color: #C2273F;">最新コラム</h2>
-          <ul style="margin-top: 18px;">
+          <!-- LATEST-COLUMN:START --><ul style="margin-top: 18px;">
             <li style="border-bottom: 1px solid #D4D4D4;">
-              <a href="column/referral-ask.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
-                <span class="en" style="flex: 0 0 auto; width: 52px; font-size: 12px; color: #8A8A8A; padding-top: 3px;">11/09</span>
-                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">紹介が出る営業は、契約日から動いている：一言の依頼を「仕組み」にする</span>
+              <a href="column/contract-5-causes.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
+                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">住宅営業が売れない5つの原因：契約が取れない人の自己診断</span>
               </a>
             </li>
             <li style="border-bottom: 1px solid #D4D4D4;">
-              <a href="column/closing-not-final-push.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
-                <span class="en" style="flex: 0 0 auto; width: 52px; font-size: 12px; color: #8A8A8A; padding-top: 3px;">11/09</span>
-                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">クロージングは「最後に頑張るもの」ではない：小さなYESを重ねて、不安をゼロにする</span>
+              <a href="column/first-contact-talk.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
+                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">住宅営業の初回接客トーク例・台本：来場から次回アポまで、そのまま使える言い方</span>
               </a>
             </li>
             <li style="border-bottom: 1px solid #D4D4D4;">
-              <a href="column/competitor-response.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
-                <span class="en" style="flex: 0 0 auto; width: 52px; font-size: 12px; color: #8A8A8A; padding-top: 3px;">11/09</span>
-                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">他社の悪口は、自分の価値を下げる：事実と「想い」で差別化する</span>
+              <a href="column/next-appointment.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">
+                <span style="font-size: 15px; font-weight: 700; line-height: 1.65;">住宅営業で次回アポが取れない原因：接客中の「布石」とヒアリングの「伏線」</span>
               </a>
             </li>
-          </ul>
+          </ul><!-- LATEST-COLUMN:END -->
           <a href="column/" style="display: block; margin-top: 14px; text-align: right; font-size: 13px; font-weight: 700;">最新コラム一覧 ›</a>
 
           <!-- 広告・提携バナー枠 -->
@@ -840,7 +844,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
               </div>
               <h3 style="margin-top: 9px; font-size: 20px; line-height: 1.6;">「高い」と言われたときの考え方：価格は断りやすい&quot;建前&quot;にすぎない</h3>
               <p style="margin-top: 7px; font-size: 13px; line-height: 1.85; color: #5C5C5C;">住宅営業で「高い」と言われたとき、値引きの前に疑うべきは価格ではなく価値の伝え方です。失注理由の「価格」を信じてはいけない理由と、「高い」への返し方を、トーク例とともに解説します。</p>
-              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 6分　2026.10.21　#高いと言われたら #値引き #失注分析</p>
+              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 6分　#高いと言われたら #値引き #失注分析</p>
             </div>
           </a>
         </li>
@@ -854,7 +858,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
               </div>
               <h3 style="margin-top: 9px; font-size: 20px; line-height: 1.6;">お客様は、商品ではなく「営業の自信」を買っている：まず自分が惚れ込む</h3>
               <p style="margin-top: 7px; font-size: 13px; line-height: 1.85; color: #5C5C5C;">売れない原因が、スキルではなくマインドにあることがあります。自分が良いと思えない家は勧められない理由と、「任せてください」の一言の力を、トーク例とともに解説します。</p>
-              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 4分　2026.11.09　#マインド #自信 #任せてください</p>
+              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 4分　#マインド #自信 #任せてください</p>
             </div>
           </a>
         </li>
@@ -868,7 +872,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
               </div>
               <h3 style="margin-top: 9px; font-size: 20px; line-height: 1.6;">決定権者だけを見る営業は、契約を逃す：家は「家族全員」で決まる</h3>
               <p style="margin-top: 7px; font-size: 13px; line-height: 1.85; color: #5C5C5C;">住宅の契約は、ご主人様一人では決まりません。奥様、お子様、ご両親まで見据えた商談の進め方を、よくある失注パターンとトーク例で解説します。</p>
-              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 4分　2026.11.09　#家族 #親ハードル #失注</p>
+              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 4分　#家族 #親ハードル #失注</p>
             </div>
           </a>
         </li>
@@ -882,7 +886,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
               </div>
               <h3 style="margin-top: 9px; font-size: 20px; line-height: 1.6;">好きな髪型・服装と「住宅営業のプロの見た目」、どちらを優先すべきか</h3>
               <p style="margin-top: 7px; font-size: 13px; line-height: 1.85; color: #5C5C5C;">好きなファッションや髪型と、住宅営業としての見た目が相容れないとき、どちらを優先すべきか。研修で頻繁に受ける質問に、結論からお答えします。</p>
-              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 3分　2026.10.21　#アピアランス #身だしなみ #髪型</p>
+              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 3分　#アピアランス #身だしなみ #髪型</p>
             </div>
           </a>
         </li>
@@ -896,7 +900,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
               </div>
               <h3 style="margin-top: 9px; font-size: 20px; line-height: 1.6;">「検討します」と言われたときの対応：断り文句ではなく「まだ不安がある」という合図</h3>
               <p style="margin-top: 7px; font-size: 13px; line-height: 1.85; color: #5C5C5C;">住宅営業で「検討します」と言われたとき、断られたと判断するのは早すぎます。この言葉の意味と、聞くべきこと、その後の追客の考え方を、トーク例とともに解説します。</p>
-              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 5分　2026.10.26　#検討します #追客 #顧客管理</p>
+              <p class="en" style="margin-top: 9px; font-size: 12px; color: #8A8A8A;">対象 住宅営業の新人〜中堅　読了 5分　#検討します #追客 #顧客管理</p>
             </div>
           </a>
         </li>
