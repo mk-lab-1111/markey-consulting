@@ -379,6 +379,7 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
   /* セールス診断の入口 */
   .gn a.gn-sd { color: #B8862A; font-weight: 900; }
   .hero-btn .btn-sd { display: inline-flex; align-items: center; padding: 14px 22px; font-weight: 700; font-size: 15px; color: #0B1B45; background: linear-gradient(90deg,#C9962E,#F0CB6A,#C9962E); }
+  .hero-btn .btn-sd:hover { color: #0B1B45; filter: brightness(1.06); }
   .sdb { background: radial-gradient(120% 150% at 82% 0%, #1D469A 0%, #12306E 34%, #0B1B45 66%, #070F28 100%); border-top: 4px solid #C9962E; border-bottom: 4px solid #C9962E; }
   .sdb-in { max-width: 1100px; margin: 0 auto; padding: 0 28px; display: flex; align-items: flex-end; gap: 20px; color: #FFFFFF; text-decoration: none; }
   .sdb-tx { flex: 1 1 auto; padding: 36px 0; min-width: 0; }
@@ -392,6 +393,12 @@ body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Zen Kaku Go
   .sdb-p { margin-top: 10px; font-size: 14px; line-height: 1.9; color: #DCE3F2; max-width: 640px; }
   .sdb-btn { display: inline-block; margin-top: 18px; padding: 16px 34px; font-size: 17px; font-weight: 900; color: #0B1B45; background: linear-gradient(90deg,#C9962E,#F0CB6A,#C9962E); letter-spacing: .06em; }
   .sdb-in:hover .sdb-btn { filter: brightness(1.08); }
+  .sdb a.sdb-in, .sdb a.sdb-in:hover, .sdb a.sdb-in:hover * { color: #FFFFFF !important; }
+  .sdb a.sdb-in:hover .sdb-k, .sdb a.sdb-in:hover .sdb-btn { color: #0B1B45 !important; }
+  .sdb a.sdb-in:hover .sdb-b, .sdb a.sdb-in:hover .sdb-h b { color: #F0CB6A !important; }
+  .sdb a.sdb-in:hover .sdb-b span { color: transparent !important; }
+  .sdb a.sdb-in:hover .sdb-c em { color: #FF4F5E !important; }
+  .sdb a.sdb-in:hover .sdb-p { color: #DCE3F2 !important; }
   .sdb-man { flex: 0 0 auto; width: 210px; align-self: flex-end; }
   .sdb-man img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) {
