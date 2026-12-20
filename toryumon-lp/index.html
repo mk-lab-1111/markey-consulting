@@ -347,7 +347,7 @@ nav.main-nav a.nav-cta{flex-direction:column;gap:0;line-height:1.35;padding:9px 
 
 /* ===== CRED BAR ===== */
 .credbar{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);padding:44px 0;}
-.credbar-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;}
+.credbar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;}
 .credbar-item{text-align:center;padding:6px 10px;border-right:1px solid rgba(255,255,255,.14);}
 .credbar-item:last-child{border-right:none;}
 .credbar-num{
@@ -357,20 +357,25 @@ nav.main-nav a.nav-cta{flex-direction:column;gap:0;line-height:1.35;padding:9px 
 .credbar-num .u{font-size:.48em;font-weight:700;margin-left:2px;color:var(--gold-light);}
 .credbar-lb{font-size:12px;color:#D6DBEA;font-weight:600;letter-spacing:.04em;display:block;margin-top:6px;line-height:1.5;}
 @media (max-width:880px){
-  .credbar-grid{grid-template-columns:repeat(3,1fr);gap:18px 0;}
-  .credbar-item:nth-child(3n){border-right:none;}
+  .credbar-grid{grid-template-columns:repeat(6,1fr);gap:18px 0;}
+  .credbar-item{grid-column:span 2;}
+  .credbar-item:nth-child(4){grid-column:2 / span 2;}
+  .credbar-item:nth-child(3n),.credbar-item:nth-child(5){border-right:none;}
 }
 @media (max-width:420px){
   .credbar-grid{grid-template-columns:repeat(2,1fr);}
+  .credbar-item,.credbar-item:nth-child(4){grid-column:auto;}
+  .credbar-item:nth-child(5){border-right:1px solid rgba(255,255,255,.14);}
   .credbar-item:nth-child(3n){border-right:1px solid rgba(255,255,255,.14);}
   .credbar-item:nth-child(2n){border-right:none;}
+  .credbar-item:last-child:nth-child(odd){grid-column:1/-1;border-right:none;}
 }
 
 /* ===== 動画枠（完成後に is-live を付ける） ===== */
 .video-hero{display:none;margin-top:26px;max-width:520px;}
 .video-hero.is-live{display:block;}
 
-/* ===== CAMPAIGN BAR（金のバー） ===== */
+/* ===== 金のバー（料金の要点） ===== */
 .campaign-bar{
   background:linear-gradient(110deg,var(--gold-light) 0%,var(--gold) 60%,var(--gold-deep) 100%);
   padding:26px 0;position:relative;overflow:hidden;
@@ -934,14 +939,6 @@ nav.main-nav a.nav-cta{flex-direction:column;gap:0;line-height:1.35;padding:9px 
   background:var(--paper);border:3px solid var(--crimson);border-radius:var(--radius);
   padding:52px 56px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:32px;
 }
-.price-main::after{
-  content:'限定100名';
-  position:absolute;top:24px;right:-28px;
-  width:120px;background:var(--crimson);color:#fff;
-  font-size:11px;font-weight:700;letter-spacing:.12em;
-  padding:6px 0;text-align:center;
-  transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.2);
-}
 .pm-badge{
   display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
   padding:6px 16px;border-radius:100px;margin-bottom:16px;
@@ -950,23 +947,9 @@ nav.main-nav a.nav-cta{flex-direction:column;gap:0;line-height:1.35;padding:9px 
 .price-main h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:8px;line-height:1.5;}
 .pm-sub{font-size:13.5px;color:var(--body);margin-bottom:26px;letter-spacing:.06em;}
 .pm-body{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
-.price-original{
-  font-size:22px;color:#555;text-decoration:line-through;
-  text-decoration-thickness:2px;display:block;margin-bottom:6px;font-weight:600;
-}
-.pm-off{
-  display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;
-  padding:5px 16px;border-radius:100px;letter-spacing:.08em;margin-bottom:12px;
-}
 .price-amount{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
 .price-amount .num{font-family:'Shippori Mincho',serif;font-size:clamp(48px,7vw,66px);font-weight:800;color:var(--crimson);line-height:1;}
 .price-amount .unit{font-size:14.5px;color:var(--body);}
-.price-forever-note{
-  background:var(--crimson-soft);border:1px solid rgba(194,39,63,.2);
-  border-radius:10px;padding:16px 20px;margin-bottom:16px;text-align:center;
-}
-.pfn-label{font-size:13px;color:var(--body);display:block;margin-bottom:5px;letter-spacing:.03em;}
-.pfn-main{font-family:'Shippori Mincho',serif;font-size:19px;font-weight:800;display:block;line-height:1.4;color:var(--crimson);}
 .pm-daily{font-size:14px;color:var(--body);text-align:center;font-weight:600;}
 .price-features{list-style:none;}
 .price-features li{
@@ -1055,8 +1038,6 @@ nav.main-nav a.nav-cta{flex-direction:column;gap:0;line-height:1.35;padding:9px 
   font-family:'Shippori Mincho',serif;font-size:clamp(18px,2.4vw,23px);font-weight:800;
   color:var(--gold-deep);line-height:1.5;margin-bottom:16px;
 }
-.prem-price s{font-size:.62em;color:#6A7183;font-family:'Noto Sans JP',sans-serif;font-weight:500;margin-right:10px;}
-.prem-price .off{font-size:.55em;background:rgba(184,142,60,.14);padding:4px 12px;border-radius:100px;margin-left:10px;}
 .prem-box ul{list-style:none;margin-bottom:16px;}
 .prem-box li{font-size:14.5px;color:var(--ink);padding:7px 0 7px 22px;position:relative;line-height:1.75;}
 .prem-box li::before{content:'＋';position:absolute;left:0;top:7px;color:var(--gold-deep);font-weight:700;font-size:12px;}
@@ -1254,80 +1235,6 @@ footer{background:var(--navy-deep);padding:64px 0 32px;color:rgba(255,255,255,.6
   .btn{white-space:normal;text-align:center;}
 }
 
-
-/* ============================================================
-   残席・締切バッジ（点滅）
-   ============================================================ */
-.scarcity{
-  max-width:620px;margin:0 auto 30px;
-  background:rgba(194,39,63,.14);
-  border:2px solid var(--crimson);
-  border-radius:16px;padding:22px 26px;text-align:center;
-}
-.sc-blink{
-  display:inline-block;
-  background:var(--crimson);color:#fff;
-  font-family:'Noto Sans JP',sans-serif;
-  font-size:12px;font-weight:900;letter-spacing:.14em;
-  padding:6px 18px;border-radius:100px;margin-bottom:14px;
-  animation:sc-flash 1.4s ease-in-out infinite;
-}
-@keyframes sc-flash{
-  0%,100%{opacity:1;transform:scale(1);}
-  50%{opacity:.45;transform:scale(.97);}
-}
-@media (prefers-reduced-motion:reduce){
-  .sc-blink{animation:none;}
-}
-.sc-seats{
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(22px,4vw,32px);font-weight:800;color:#fff;
-  line-height:1.4;margin-bottom:6px;
-}
-.sc-seats .num{
-  color:var(--gold-light);font-size:1.6em;
-  animation:sc-pulse 1.4s ease-in-out infinite;
-  display:inline-block;
-}
-@keyframes sc-pulse{
-  0%,100%{opacity:1;}
-  50%{opacity:.55;}
-}
-@media (prefers-reduced-motion:reduce){
-  .sc-seats .num{animation:none;}
-}
-.sc-total{font-size:.6em;color:#D6DBEA;font-weight:700;}
-.sc-when{font-size:13px;color:#D6DBEA;font-weight:600;margin-bottom:16px;}
-.sc-bar{
-  height:10px;background:rgba(255,255,255,.14);
-  border-radius:100px;overflow:hidden;margin:0 auto 10px;max-width:420px;
-}
-.sc-bar-fill{
-  height:100%;width:36%;
-  background:linear-gradient(90deg,var(--gold-light),var(--crimson));
-  border-radius:100px;
-}
-.sc-bar-note{font-size:12.5px;color:#D6DBEA;font-weight:700;margin-bottom:18px;}
-.sc-deadline{
-  border-top:1px solid rgba(255,255,255,.22);padding-top:16px;
-}
-.sc-dl-lb{font-size:12.5px;color:#D6DBEA;font-weight:700;letter-spacing:.08em;margin-bottom:8px;}
-.sc-dl-date{
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(17px,3vw,22px);font-weight:800;color:#fff;line-height:1.5;
-}
-.sc-dl-date .em{color:var(--gold-light);}
-#countdown{
-  margin-top:12px;font-family:'Shippori Mincho',serif;
-  font-size:clamp(16px,2.8vw,21px);font-weight:800;color:var(--gold-light);
-  letter-spacing:.02em;
-}
-#countdown .cd-u{font-size:.62em;color:#D6DBEA;font-weight:700;margin:0 2px 0 1px;}
-@media (max-width:760px){
-  .scarcity{padding:20px 18px;margin-bottom:24px;}
-  .sc-when{font-size:12px;}
-  .sc-bar-note{font-size:11.5px;}
-}
 
 /* ============================================================
    比較表
@@ -1559,7 +1466,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         <a href="#faq">よくある質問</a>
         <a href="https://x.com/makixx999" target="_blank" rel="noopener noreferrer" aria-label="公式X（住宅営業登竜門）" class="nav-x-link"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-primary btn-sm nav-cta">今すぐ申し込む<span class="nc-sub">オープンキャンペーン開催中！</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-primary btn-sm nav-cta">今すぐ申し込む<span class="nc-sub">入会金なし</span></a>
     </nav>
   </div>
 </header>
@@ -1597,10 +1504,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       </div>
 
       <div class="hero-cta">
-        <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-primary">今すぐ申し込む（月5,480円）<span class="b-sub">オープンキャンペーン開催中！</span></a>
+        <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-primary">今すぐ申し込む（月5,480円）<span class="b-sub">16プログラム・100本以上が見放題</span></a>
         <a href="#weakness" class="btn btn-light">5つの弱点を診断する</a>
       </div>
-      <p class="hero-price-note">通常8,480円 → 35%OFF・永年固定／いつでも解約できます</p>
+      <p class="hero-price-note">月額5,480円・入会金なし・いつでも解約OK（日割りでの返金はありません）</p>
     </div>
   </div>
   <div class="wave" aria-hidden="true">
@@ -1620,17 +1527,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       <div class="credbar-item"><span class="credbar-num">26<span class="u">ヶ月</span></span><span class="credbar-lb">連続受注</span></div>
       <div class="credbar-item"><span class="credbar-num">50<span class="u">社</span></span><span class="credbar-lb">受注向上支援</span></div>
       <div class="credbar-item"><span class="credbar-num">1,000<span class="u">名</span></span><span class="credbar-lb">研修実績</span></div>
-      <div class="credbar-item"><span class="credbar-num">96<span class="u">%</span></span><span class="credbar-lb">引渡し大変満足</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 金のバー：キャンペーン告知 ===== -->
+<!-- ===== 金のバー：料金の要点 ===== -->
 <section class="campaign-bar">
   <div class="container campaign-inner">
     <div class="campaign-text">
-      <strong>オープン記念キャンペーン開催中<br class="sp-br">― 永年 35%OFF</strong>
-      <span>通常8,480円 → 月5,480円。<br class="sp-br">今お申し込みの方は、この価格がずっと続きます</span>
+      <strong>月額5,480円で、<br class="sp-br">16プログラム・100本以上が見放題</strong>
+      <span>入会金なし。スマホ・PC・タブレットで、<br class="sp-br">好きな時に何度でも</span>
     </div>
     <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む →</a>
   </div>
@@ -1830,10 +1736,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
+        <span class="mc-label">月額5,480円</span>
         <p>5つすべてを、体系的に学べます<span>16プログラム・100本以上の動画が見放題</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定（35%OFF）</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -1972,10 +1878,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
-        <p>16プログラム・100本以上が、<br class="sp-br">今日から見放題<span>いつでも解約できます。<br class="sp-br">解約手数料もかかりません</span></p>
+        <span class="mc-label">16プログラム見放題</span>
+        <p>16プログラム・100本以上が、<br class="sp-br">今日から見放題<span>いつでも解約できます</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">オープンキャンペーン開催中！</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2039,10 +1945,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
+        <span class="mc-label">スマホで視聴OK</span>
         <p>同じ成果を、あなたも<span>最初は全員、売れない営業でした</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定（35%OFF）</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2062,13 +1968,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           大手ハウスメーカーで<strong class="em-red">1,500人中10位、6年間102棟、26ヶ月連続受注</strong>を記録。
         </p>
         <p>
-          店長配属後は、<strong class="em-red">年13棟受注の店舗を1年後には45棟へ</strong>。<span class="marker">成長率年350%以上</span>という躍進を遂げる。その後、<strong class="em-red">弱冠28歳で50名の部下を率いる関東の支店長</strong>として黒字化を達成。
+          店長配属後は、<strong class="em-red">年13棟受注の店舗を1年後には45棟へ</strong>。<span class="marker">約3.5倍</span>という躍進を遂げる。その後、<strong class="em-red">弱冠28歳で50名の部下を率いる関東の支店長</strong>として黒字化を達成。
         </p>
         <p>
           その後、転身した経営コンサルティング会社では<strong class="em-red">約50社・1,000名以上</strong>の受注向上支援に携わり、<strong>受注二倍やエリアナンバーワンビルダーを複数創出</strong>。住宅業界の受注強化におけるトップコンサルタントに。その中で、自身の営業ノウハウを体系化しました。
         </p>
         <p>
-          そして——引渡し時の「大変満足」は<strong class="em-red">96%</strong>。<span class="marker">王道のやり方で、お客様に喜ばれながら売ってきました。</span>
+          <span class="marker">現場では、王道のやり方で、お客様に喜ばれながら売ってきました。</span>
         </p>
         <p class="anon-note">
           ※ 現在も住宅業界の企業様をご支援している立場のため、氏名・所属企業名・顔写真はWEBサイト上は非公開とさせていただいております。本システム内では一部公開しております。
@@ -2116,7 +2022,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       <p>かつての同期と、同じでした。</p>
 
       <h3>だから、独立しました</h3>
-      <p>私は売ってきました。6年間で102棟、26ヶ月連続受注。そして<strong>クレームはほとんどなく、引渡し時の「大変満足」は96%。</strong>無理に押して売ったわけではありません。王道のやり方で、お客様に喜ばれながら売ってきた。そしてそれは、体系化できている。</p>
+      <p>私は売ってきました。6年間で102棟、26ヶ月連続受注。<strong>クレームもほとんどありませんでした。</strong>無理に押して売ったわけではありません。王道のやり方で、お客様に喜ばれながら売ってきた。そしてそれは、体系化できている。</p>
       <p><span class="marker">今まさに営業で悩んでいる方が、本気で学べば自分の力で成長できる。</span>そういう研修サービスを作りたかった。</p>
       <p>価格にもこだわりがあります。<strong>数万円もする高額なものにはしたくなかった。</strong>スポーツジムの会費より安ければ、気軽に、長く学び続けられる。<strong>ただし、内容には一切の妥協をしていません。</strong></p>
       <p style="font-family:'Shippori Mincho',serif;font-size:clamp(16px,2.2vw,20px);font-weight:700;color:#fff;line-height:1.9;">これを、一人でも多くの方に届けたい。心から、そう願っています。</p>
@@ -2128,10 +2034,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
+        <span class="mc-label">1日183円</span>
         <p>この想いに共感いただけたら<span>まずは1ヶ月、試してみてください</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定（35%OFF）</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2159,19 +2065,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     </div>
 
     <div class="common-benefit reveal">
-      <p class="common-benefit-heading">オープン記念キャンペーン</p>
+      <p class="common-benefit-heading">料金について</p>
       <div class="common-benefit-items">
         <div class="common-benefit-item">
-          <p class="cb-item-label">月額割引</p>
-          <p class="cb-item-value">今お申し込みで <strong>永年 35%OFF</strong></p>
+          <p class="cb-item-label">月額</p>
+          <p class="cb-item-value"><strong>5,480円</strong>（税込）</p>
         </div>
         <div class="common-benefit-item">
           <p class="cb-item-label">入会金</p>
-          <p class="cb-item-value"><s>10,000円</s> → <strong>0円</strong></p>
+          <p class="cb-item-value"><strong>なし</strong></p>
         </div>
         <div class="common-benefit-item">
-          <p class="cb-item-label">解約手数料</p>
-          <p class="cb-item-value"><strong>0円</strong>（いつでも解約可）</p>
+          <p class="cb-item-label">解約</p>
+          <p class="cb-item-value"><strong>いつでもOK</strong>（日割り返金なし）</p>
         </div>
       </div>
     </div>
@@ -2180,20 +2086,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     <div class="price-main reveal">
       <span class="pm-badge">PERSONAL / STANDARD</span>
       <h3>スタンダードコース</h3>
-      <p class="pm-sub">オープン記念・永年特別価格</p>
+      <p class="pm-sub">住宅営業の「5つの成約フレームワーク」を体系的に</p>
 
       <div class="pm-body">
         <div>
-          <span class="price-original">通常 8,480円 / 月</span>
-          <span class="pm-off">35% OFF</span>
           <div class="price-amount"><span class="num">5,480</span><span class="unit">円 / 月(税込)</span></div>
-          <div class="price-forever-note">
-            <span class="pfn-label">今お申し込みの方は</span>
-            <span class="pfn-main">この価格が<strong>永年</strong>続きます</span>
-          </div>
           <p class="pm-daily">1日あたり183円。缶コーヒー1本分です。</p>
           <div class="pm-fix">
-            来月も、来年も、3年後も<strong>5,480円のまま。</strong>後からお申し込みの方は8,480円になります。<strong>この価格で入れるのは、今だけです。</strong>
+            <strong>まずは1ヶ月、試してみてください。</strong>
           </div>
         </div>
         <div>
@@ -2203,9 +2103,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
             <li>ロープレ動画多数</li>
             <li>スマホ・PC・タブレットで視聴可</li>
             <li>内容は定期的にアップデート</li>
-            <li><strong>いつでも解約可能</strong>（解約手数料0円）</li>
+            <li><strong>いつでも解約可能</strong></li>
           </ul>
-          <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-primary btn-lg" style="width:100%;margin-top:24px;">このプランで申し込む<span class="b-sub">オープンキャンペーン開催中！</span></a>
+          <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-primary btn-lg" style="width:100%;margin-top:24px;">このプランで申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
+          <p class="pm-next" style="margin-top:14px;font-size:13px;line-height:1.8;color:#555;">次の画面（動画システムMOSH）で「申し込みへ進む」を押し、クレジットカードでお支払いください。お申し込みの当日に初回の決済があり、以後は毎月同じ日の決済です。解約はマイページからいつでもできます。</p>
         </div>
       </div>
     </div>
@@ -2253,23 +2154,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         <h3>もっと手厚く学びたい方へ</h3>
         <span class="prem-badge">PREMIUM</span>
       </div>
-      <p class="prem-price"><s>16,000円</s>12,800円<span class="off">20%OFF</span></p>
+      <p class="prem-price">月額12,800円</p>
       <ul>
         <li>スタンダードの全内容</li>
         <li>時事対策営業ウェビナー参加権・アーカイブ視聴</li>
         <li>営業コミュニティ参加</li>
       </ul>
       <p class="prem-note">
-        <strong>まずはスタンダードで問題ありません。</strong>入会後いつでも変更・追加できます。今スタンダードにお申し込みの方は、<strong>将来プレミアムへ変更する際も12,800円が適用されます。</strong>
+        <strong>まずはスタンダードで問題ありません。</strong>入会後いつでも変更・追加できます。
       </p>
     </div>
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
-        <p>まずはスタンダードから、始めてみませんか<span>いつでも解約できます。解約手数料もかかりません</span></p>
+        <span class="mc-label">月額5,480円</span>
+        <p>まずはスタンダードから、始めてみませんか<span>いつでも解約できます</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定（35%OFF）</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2309,11 +2210,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       </details>
       <details class="faq-item">
         <summary><span><span class="q-label">Q.</span>途中でプレミアムに変更できますか?</span></summary>
-        <p class="faq-a">はい。いつでも変更・追加が可能です。今スタンダードにお申し込みの方は、<strong class="em-red">変更時も12,800円が適用</strong>されます。</p>
+        <p class="faq-a">はい。いつでも変更・追加が可能です。</p>
       </details>
       <details class="faq-item">
         <summary><span><span class="q-label">Q.</span>いつでも解約できますか?</span></summary>
-        <p class="faq-a">はい。月単位のご利用で<strong class="em-red">いつでも解約可能</strong>、解約手数料もかかりません。</p>
+        <p class="faq-a">はい。月単位のご利用で<strong class="em-red">いつでも解約可能</strong>です。なお、日割りでの返金はありません。</p>
       </details>
       <details class="faq-item">
         <summary><span><span class="q-label">Q.</span>会社に知られませんか?</span></summary>
@@ -2323,10 +2224,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
+        <span class="mc-label">入会金なし</span>
         <p>疑問が解消したら、あとは一歩だけ<span>合わなければ、1ヶ月でやめられます</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定（35%OFF）</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2370,22 +2271,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       <p class="cb-last">来月も同じことで悩んでいたくない。<br>もしそうお思いならば。</p>
     </div>
 
-    <div class="scarcity reveal">
-      <span class="sc-blink">CAMPAIGN 開催中</span>
-      <div class="sc-seats">
-        限定 <span class="num">100</span>名<span class="sc-total">／永年35%OFF</span>
-      </div>
-      <div class="sc-bar-note">定員に達し次第、受付を終了いたします。</div>
-    </div>
-
     <div class="final-cta-box reveal">
       <h2>今月から、<br class="sp-br">売れる営業になる。</h2>
       <p>
-        月5,480円・永年固定。<br class="sp-br">限定100名のお試し価格です。<br>
-        定員に達し次第、<br class="sp-br">通常金額に戻ります。
+        月5,480円・入会金なし。<br>
+        いつでも解約できます<br class="sp-br">（日割りでの返金はありません）。
       </p>
       <div class="final-cta-buttons">
-        <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-gold btn-lg">今すぐ申し込む（月5,480円）<span class="b-sub">オープンキャンペーン開催中！</span></a>
+        <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-gold btn-lg">今すぐ申し込む（月5,480円）<span class="b-sub">入会金なし・いつでも解約OK</span></a>
       </div>
     </div>
 
@@ -2404,7 +2297,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       <span class="eyebrow">COMPARISON</span>
       <h2 class="section-title">他の学び方と、<br class="sp-br"><span class="accent">何が違うのか。</span></h2>
       <p class="section-lead">
-        住宅営業を学ぶ方法は、他にもあります。ですが「価格」「頻度」「内容の専門性」を並べてみると、違いは明確です。
+        住宅営業を学ぶ方法は、他にもあります。ですが「受けやすさ」「頻度」「内容の専門性」を並べてみると、違いは明確です。
       </p>
     </div>
 
@@ -2425,19 +2318,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
             <th>価格</th>
             <td class="us">
               <span class="price">月5,480円</span>
-              <strong>1日あたり183円。</strong>缶コーヒー1本分で、永年この価格。
+              <strong>1日あたり183円。</strong>缶コーヒー1本分です。
             </td>
             <td>
-              <span class="price">月30万円以上〜</span>
-              個人で負担できる金額ではありません。
+              <span class="price">法人契約が中心</span>
+              個人で受けるのは難しいのが一般的です。
             </td>
             <td>
-              <span class="price">月15,000円〜</span>
-              登竜門の約3倍の月額。
+              <span class="price">サービスにより異なる</span>
+              月額制・買い切りなど、形式もさまざまです。
             </td>
             <td>
-              <span class="price">1回50,000円〜</span>
-              1回ごとに費用が発生します。
+              <span class="price">1回ごとに費用</span>
+              参加のたびに費用が発生します。
             </td>
           </tr>
           <tr>
@@ -2475,7 +2368,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           </tr>
           <tr>
             <th>解約</th>
-            <td class="us"><strong>いつでも解約可能</strong><br>解約手数料0円。合わなければ1ヶ月でやめられます。</td>
+            <td class="us"><strong>いつでも解約可能</strong><br>合わなければ、いつでもやめられます。</td>
             <td>年間契約が一般的</td>
             <td>プランにより異なる</td>
             <td>―</td>
@@ -2485,15 +2378,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     </div>
 
     <p class="cmp-note reveal">
-      ※ 各サービスの価格・内容は一般的な相場をもとにした比較であり、個別の事業者を指すものではありません。
+      ※ 各サービスの内容は一般的な傾向をもとにした比較であり、個別の事業者を指すものではありません。
     </p>
 
     <div class="mini-cta reveal">
       <div>
-        <span class="mc-label">CAMPAIGN 実施中</span>
-        <p>1日183円で、住宅営業に特化した学びを<span>いつでも解約できます。解約手数料もかかりません</span></p>
+        <span class="mc-label">住宅営業に特化</span>
+        <p>1日183円で、住宅営業に特化した学びを<span>いつでも解約できます</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定（35%OFF）</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2531,17 +2424,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           <li>トークスクリプト・ロープレ実演まで<strong>すべて収録</strong></li>
           <li>1本10〜15分。<strong>倍速再生対応</strong>で通勤中にも学べる</li>
           <li><strong>4大特典</strong>（企業向けに提供している帳票・育成ツールのエクセル版）</li>
-          <li>月<strong>5,480円</strong>（通常8,480円／<strong>永年35%OFF</strong>）</li>
-          <li><strong>いつでも解約可能・解約手数料0円</strong></li>
+          <li>月<strong>5,480円</strong>（入会金なし）</li>
+          <li><strong>いつでも解約可能</strong>（日割りでの返金はありません）</li>
         </ul>
       </div>
 
       <p>
         <strong>この5つの弱点を埋めれば、受注は変わります。</strong>年3棟だった方が18棟に、土地なし契約率が8割に、12ヶ月連続受注に。全員、最初は売れなかった人たちです。特別な才能があったわけではありません。<strong>埋めるべき場所を知って、動いただけです。</strong>
-      </p>
-
-      <p>
-        そして——<strong>永年35%OFFは、限定100名です。</strong>この価格で入られた方は、来年も3年後も5,480円のまま。定員に達した後にお申し込みの方は8,480円になります。
       </p>
 
       <p class="ps-strong">
@@ -2562,10 +2451,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
     <div class="mini-cta reveal" style="max-width:760px;margin-left:auto;margin-right:auto;">
       <div>
-        <span class="mc-label">先着100名限定</span>
-        <p>永年35%OFF・月5,480円<span>定員に達し次第、受付を終了します</span></p>
+        <span class="mc-label">月額5,480円</span>
+        <p>今日から、100本以上が見放題<span>いつでも解約できます</span></p>
       </div>
-      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">月5,480円・永年固定</span></a>
+      <a href="https://mosh.jp/services/383423?openExternalBrowser=1" class="btn btn-sm">今すぐ申し込む<span class="b-sub">入会金なし・いつでも解約OK</span></a>
     </div>
   </div>
 </section>
@@ -2646,6 +2535,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 </footer>
 
 <script>
+// 申込ボタン（MOSH）のクリックをGAに記録する
+document.querySelectorAll('a[href*="mosh.jp"]').forEach(function(a,i){
+  a.addEventListener('click',function(){
+    if(typeof gtag==='function'){
+      var sec=a.closest('section,header,.mini-cta,.final-cta-box');
+      gtag('event','mosh_click',{link_text:(a.textContent||'').trim().slice(0,40),button_index:i+1,section_id:sec&&sec.id?sec.id:'',transport_type:'beacon'});
+    }
+  });
+});
+
 // スクロールリビール
 if('IntersectionObserver' in window){
   const obs = new IntersectionObserver((entries)=>{
