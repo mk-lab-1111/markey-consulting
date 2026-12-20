@@ -7,6 +7,7 @@ published: 2026-12-04
 tags: 住宅営業, テストクロージング, 質問例, 小さなYES, クロージング
 related: closing-tips, closing-not-final-push, spin-housing
 draft: false
+answer: テストクロージングは、営業が言い切るのではなく、**お客様に答えていただく質問**です。小さなYESを重ね、YESが出ないときはイメージを補います。最後のYESは、それまでのYESの積み重ねで決まります。
 ---
 
 テストクロージングは、**営業が言い切るのではなく、お客様に答えていただく質問**です。

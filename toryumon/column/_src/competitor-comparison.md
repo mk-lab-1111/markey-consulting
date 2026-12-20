@@ -7,6 +7,7 @@ published: 2026-12-04
 tags: 住宅営業, 他社比較, 競合対策, 相見積もり
 related: competitor-response, win-against-competitors, anchoring
 draft: false
+answer: 他社と比較されたら、自社の良さを並べる前に、**比較の基準と他社の提案を聞きます**。他社を褒められても受け止めて聞き返す。基準と相手の手の内が分かれば、戦う場所が決まります。
 ---
 
 「他社さんも検討しています」と言われたとき、**慌てて自社の良さを並べないでください**。
