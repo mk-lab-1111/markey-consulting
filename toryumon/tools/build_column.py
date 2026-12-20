@@ -461,6 +461,16 @@ def article_page(a, arts, css, head_html, foot_html):
 """ % (html.escape(a["hero"]), html.escape(a.get("heroAlt", "")),
             html.escape(a.get("heroCredit", "")))
 
+    # 冒頭の「この記事の答え」（原稿の先頭設定 answer: に1〜3文。AI検索・検索結果向けに、質問へ先に答える）
+    answer_html = ""
+    if a.get("answer"):
+        ans = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(a["answer"]))
+        answer_html = """          <section class="answer" aria-label="この記事の答え" style="margin: 28px 0 0; border-left: 5px solid #C2273F; background: #FBF4F5; padding: 16px 20px;">
+            <p style="font-size: 13px; font-weight: 900; color: #C2273F; letter-spacing: .06em;">この記事の答え</p>
+            <p style="margin-top: 6px; font-size: 16px; line-height: 1.95; color: #111111;">%s</p>
+          </section>
+""" % ans
+
     toc_html = ""
     if len(toc) >= 2:
         items = "".join('            <li style="border-bottom: 1px solid #E2E2E2;">'
@@ -591,7 +601,7 @@ def article_page(a, arts, css, head_html, foot_html):
        html.escape(a["title"]), html.escape(a["description"]),
        html.escape(a["audience"]), a["min"], a["published"].replace("-", "."),
        ("　更新 " + a["updated"].replace("-", ".")) if a["updated"] != a["published"] else "",
-       hero, toc_html, body, faq_html + toryumon_cta(a) + after_html, rel_html,
+       hero + answer_html, toc_html, body, faq_html + toryumon_cta(a) + after_html, rel_html,
        '<div class="sidebx" style="flex: 0 0 290px; min-width: 0; background: #FFFFFF; padding: 16px 14px; border-top: 6px solid #E8A33D;">' + rail(arts, a["slug"]) + '</div>')
 
     return page(a["title"] + "｜住宅営業登竜門", a["description"], url,
