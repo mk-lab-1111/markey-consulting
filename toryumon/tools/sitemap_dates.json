@@ -48,8 +48,8 @@
   "hash": "feeb31f05bf4c088b796047e081d04abce37581e"
  },
  "toryumon-lp/": {
-  "date": "2026-11-21",
-  "hash": "f36943322a6063fc13b2f9c0252a966e28a66a1d"
+  "date": "2026-12-20",
+  "hash": "956e2ea0e7ad475ffa6a7f2b3ee63195713658b6"
  },
  "toryumon/": {
   "date": "2026-12-15",
@@ -58,6 +58,10 @@
  "toryumon/corporate.html": {
   "date": "2026-11-21",
   "hash": "8ac6d296aa9769a45c4e391ae334d36c3815132a"
+ },
+ "toryumon/loan/": {
+  "date": "2026-12-20",
+  "hash": "555e6e7bb6e815594b9dd369d4720073f21f47a7"
  },
  "toryumon/shindan/": {
   "date": "2026-12-12",
