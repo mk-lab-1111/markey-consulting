@@ -20,7 +20,7 @@ FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeXdA2M9X1K752HWGvotF7mZeCLgl6G
 URL = "https://markey-consulting.com/toryumon/loan/"
 TITLE = "住宅ローン電卓｜返済額・借入の目安・家賃から予算を計算｜住宅営業登竜門"
 DESC = ("登録不要・無料の住宅ローン電卓。毎月の返済額、年収から借入できる目安、今の家賃から考える予算、"
-        "金利が上がったときの返済額、100万円あたりの早見表をその場で計算。住宅営業の資金計画の説明にも。")
+        "ボーナス払い、金利が上がったときの返済額、100万円あたりの早見表、変動金利と固定金利の違いもわかります。")
 
 FAQ = [
     ("この住宅ローン電卓の結果は、そのまま借りられる金額ですか？",
@@ -31,8 +31,8 @@ FAQ = [
      "返済比率は、年収に対する年間の返済額の割合です。上限は金融機関や年収によって違います。また、上限いっぱいまで借りることが、無理のない返済とは限りません。家計に合わせて、低めの比率でも計算してみてください。"),
     ("入力した数字は保存・送信されますか？",
      "されません。計算は、お使いのブラウザの中だけで行っています。ページを閉じると入力は消えます。"),
-    ("住宅営業として、商談でどう使えばよいですか？",
-     "お客様と一緒に画面を見ながら、「今の家賃と同じくらいの月々なら、借入はこのくらいが目安です」のように、数字を暮らしの言葉に置きかえて話すのに使えます。金利や審査の細かい点は、断定せず、金融機関に確認してからお伝えしましょう。"),
+    ("ボーナス払いは、どう入力すればよいですか？",
+     "「毎月の返済額」で、借りる金額のうちボーナス払いで返す分を入力してください。その分は年2回の返済として計算し、毎月の返済額とは別に「ボーナス月に足される額」を出します。ボーナス払いにできる割合の上限は、金融機関によって違います。"),
 ]
 
 CSS = """
@@ -93,6 +93,8 @@ CSS = """
   .ln-sec p { margin-top: 12px; font-size: 15px; line-height: 1.95; }
   .ln-links a { display: block; margin-top: 10px; background: #FFFFFF; border-left: 4px solid #C2273F; padding: 13px 16px;
                 font-size: 15px; font-weight: 700; line-height: 1.6; }
+  .ln-rt { text-align: left !important; font-family: 'Zen Kaku Gothic New', sans-serif !important; }
+  .ln-rt td, .ln-rt tbody th { line-height: 1.7; vertical-align: top; }
   .ln-faq dt { margin-top: 18px; font-size: 16px; font-weight: 700; color: #0B1B45; }
   .ln-faq dt::before { content: "Q. "; color: #C2273F; }
   .ln-faq dd { margin: 6px 0 0; font-size: 15px; line-height: 1.9; }
@@ -110,6 +112,12 @@ CSS = """
     .ln-grid { grid-template-columns: 1fr; gap: 10px; }
     .ln-tabs button { flex: 1 1 45%; font-size: 13px; padding: 10px 6px; }
     .ln-res .big { font-size: 34px; }
+    .ln-rt { min-width: 0 !important; }
+    .ln-rt thead { display: none; }
+    .ln-rt tr { display: block; margin-bottom: 12px; border: 1px solid #DDD6C4; background: #FFFFFF; }
+    .ln-rt tbody th { display: block; border: 0; text-align: left; font-size: 16px; color: #0B1B45; }
+    .ln-rt td { display: block; border: 0; border-top: 1px solid #EFEADC; }
+    .ln-rt td::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 700; color: #C2273F; }
   }
 """
 
@@ -131,23 +139,23 @@ def main():
       <h2>毎月の返済額を計算する</h2>
       <p class="sub">借りる金額・金利・返済期間から、毎月の返済額と、返し終わるまでの合計を出します。金利が上がったときの返済額も一緒に見られます。</p>
       <div class="ln-grid"><div>
-        %s%s%s
+        %s%s%s%s
         <div class="ln-f"><label>返済方法</label><div class="ln-seg" id="a_type"><button type="button" class="on" data-v="1">元利均等（毎月同じ額）</button><button type="button" data-v="2">元金均等</button></div>
         <p class="hint">迷ったら「元利均等」。多くの住宅ローンで使われている、毎月の返済額が同じになる返し方です。</p></div>
       </div>
       <div class="ln-res" aria-live="polite">
         <p class="lb" id="a_lb">毎月の返済額</p>
         <p class="big"><span id="a_m">-</span><small>円</small></p>
-        <table><tr><td>返し終わるまでの合計</td><td id="a_t">-</td></tr><tr><td>そのうち利息</td><td id="a_i">-</td></tr></table>
+        <table><tr id="a_brow" hidden><td>ボーナス月に足される額（年2回）</td><td id="a_bm">-</td></tr><tr><td>返し終わるまでの合計</td><td id="a_t">-</td></tr><tr><td>そのうち利息</td><td id="a_i">-</td></tr></table>
         <p class="up" id="a_uph">金利が上がったら、毎月いくら？</p>
         <table id="a_up"></table>
         <p class="note">※金利が上がったときの額は、借りた最初から、その金利だったとした場合の目安です。変動金利で途中から上がる場合とは、計算が異なります。</p>
       </div></div>
-      <div class="ln-talk"><b>商談では、こう伝える：</b>「この金額は、今の条件で計算した目安です。金利が少し上がった場合も一緒に見ておくと、安心して決められますよ」。返済額が<b>変わる可能性があるか</b>を軸に話すと、金利タイプの違いも伝わりやすくなります。→ <a href="../column/loan-basics.html" style="color:#C2273F;font-weight:700;">金利タイプの説明のしかた</a></div>
     </section>""" % (
         field("a_p", "借りる金額", 3500, "万円", 100, 10000, 10),
         field("a_r", "金利（年）", 1.0, "％", 0, 5, 0.05, "入力例です。実際の金利は、金融機関や商品、時期によって変わります。"),
-        field("a_n", "返済期間", 35, "年", 1, 50, 1))
+        field("a_n", "返済期間", 35, "年", 1, 50, 1),
+        field("a_b", "そのうちボーナス払いで返す金額", 0, "万円", 0, 10000, 10, "0のままなら、ボーナス払いなしで計算します。ボーナス払いにできる割合の上限は、金融機関によって違います。"))
 
     pane2 = """<section class="ln-pane" id="p2" hidden>
       <h2>年収から、借入できる目安を計算する</h2>
@@ -163,7 +171,6 @@ def main():
         <table id="b_alt"></table>
         <p class="note">※審査の基準は金融機関によって違います。この計算は目安で、借入をお約束するものではありません。上限いっぱいまで借りることが、無理のない返済とは限りません。</p>
       </div></div>
-      <div class="ln-talk"><b>商談では、こう伝える：</b>「借りられる額と、無理なく返せる額は別です。まず、毎月いくらなら安心かを一緒に決めましょう」。予算の話を後回しにすると、プランが決まった後に「予算オーバー」で止まります。→ <a href="../column/money-plan-first.html" style="color:#C2273F;font-weight:700;">資金計画は先に話す</a>／<a href="../column/income-question.html" style="color:#C2273F;font-weight:700;">年収・予算の聞き方</a></div>
     </section>""" % (
         field("b_inc", "税込の年収（世帯で合算する場合は合計）", 600, "万円", 100, 3000, 10),
         field("b_ratio", "返済比率", 30, "％", 10, 40, 1, "年収に対する年間の返済額の割合です。上限は金融機関や年収によって違います。"),
@@ -173,7 +180,7 @@ def main():
 
     pane3 = """<section class="ln-pane" id="p3" hidden>
       <h2>今の家賃から、予算を考える</h2>
-      <p class="sub">「今の家賃と同じくらいの月々なら、いくらまでの借入を返していけるか」を出します。お客様が一番イメージしやすい入り口です。</p>
+      <p class="sub">「今の家賃と同じくらいの月々なら、いくらまでの借入を返していけるか」を出します。</p>
       <div class="ln-grid"><div>
         %s%s%s%s%s%s
       </div>
@@ -183,7 +190,6 @@ def main():
         <table><tr><td>今の住まいにかかっている毎月の額</td><td id="c_now">-</td></tr><tr><td>住宅ローンに回せる毎月の額</td><td id="c_m">-</td></tr><tr><td>頭金を足した予算の目安</td><td id="c_tot">-</td></tr></table>
         <p class="note">※持ち家になると、固定資産税や、将来の修繕のための積み立てなど、賃貸ではかからなかった費用が出てきます。「持ち家でかかる毎月の費用」の欄で、その分を差し引いて計算しています。金額は入力例です。実際に借りられるかどうかは、年収や審査で決まります。「借入できる目安」もあわせて確認してください。</p>
       </div></div>
-      <div class="ln-talk"><b>商談では、こう伝える：</b>「今のお家賃と駐車場代で、毎月○万円お支払いですよね。同じくらいの月々で考えると、このくらいが目安になります」。数字を<b>お客様の今の暮らし</b>に置きかえると、予算の話が自然に始められます。</div>
     </section>""" % (
         field("c_rent", "今の家賃（管理費・共益費を含む）", 8, "万円／月", 0, 40, 0.1),
         field("c_park", "駐車場代など（持ち家ではかからなくなる分）", 1, "万円／月", 0, 10, 0.1),
@@ -194,7 +200,7 @@ def main():
 
     pane4 = """<section class="ln-pane" id="p4" hidden>
       <h2>100万円あたりの返済額 早見表</h2>
-      <p class="sub">100万円を借りたときの、毎月の返済額（元利均等）です。借りる金額が3,000万円なら、表の金額を30倍すると、毎月の返済額の目安になります。商談の前に手元に置いておくと、その場で計算できます。</p>
+      <p class="sub">100万円を借りたときの、毎月の返済額（元利均等）です。借りる金額が3,000万円なら、表の金額を30倍すると、毎月の返済額の目安になります。</p>
       <div class="ln-f" style="max-width:360px;margin-top:16px;"><label for="d_p">借りる金額で掛け算して表示する</label><div class="box"><input type="number" id="d_p" value="100" min="100" max="10000" step="10" inputmode="decimal"><span class="u">万円</span></div></div>
       <p id="d_h" style="margin-top:14px;font-size:14px;font-weight:700;color:#0B1B45;"></p><div class="ln-hy"><table id="d_tb"></table></div>
       <p class="note" style="margin-top:10px;font-size:12px;line-height:1.8;color:#6B6B6B;">※元利均等返済・ボーナス払いなしで計算した目安です。単位は円（1円未満は四捨五入）。</p>
@@ -206,7 +212,7 @@ def main():
   <section class="ln-hero"><div class="in">
     <p class="brand">住宅営業登竜門 ／ 住宅ローン電卓</p>
     <h1><span class="nb">住宅ローンの<b>「月々いくら」</b>を、</span><span class="nb">その場で計算する。</span></h1>
-    <p class="ld">毎月の返済額、年収から借入できる目安、今の家賃から考える予算、100万円あたりの早見表。お客様と一緒に画面を見ながら使えます。</p>
+    <p class="ld">毎月の返済額、年収から借入できる目安、今の家賃から考える予算、100万円あたりの早見表を、登録なしでその場で計算できます。</p>
     <div class="pts"><span>登録不要</span><span>入力は保存されません</span><span>スマホでも使える</span></div>
   </div></section>
   <div class="ln-band"></div>
@@ -223,14 +229,16 @@ def main():
     %s
 
     <section class="ln-sec">
-      <h2>住宅営業が、ローンの話でつまずかないために</h2>
-      <p>住宅ローンの話は、お客様にとって<b>一番不安が大きい話</b>です。営業が数字をその場で出せると、お客様は安心して先の話ができます。反対に、資金の話を後回しにすると、プランが決まったあとで「予算が合わない」と止まってしまいます。</p>
-      <p>この電卓は、商談で「月々いくら」を一緒に確かめるための道具です。金利や審査の細かい点は、<b>断定せず、金融機関に確認してからお伝えする</b>のが基本です。</p>
-      <div class="ln-links">
-        <a href="../column/money-plan-first.html">資金計画は先に話す：予算の話を後回しにしない理由 ›</a>
-        <a href="../column/loan-basics.html">住宅ローンの基本を、お客様の言葉で説明する：金利タイプの違い ›</a>
-        <a href="../column/income-question.html">住宅営業での年収・予算の聞き方：取り調べにならず、事実を押さえる ›</a>
-      </div>
+      <h2>変動金利と固定金利の違い</h2>
+      <p>住宅ローンの金利には、大きく分けて3つのタイプがあります。いちばんの違いは、<b>返し終わるまでに、返済額が変わる可能性があるかどうか</b>です。</p>
+      <div class="ln-hy"><table class="ln-rt">
+        <thead><tr><th>金利タイプ</th><th>しくみ</th><th>よいところ</th><th>気をつけたいところ</th></tr></thead>
+        <tbody>
+          <tr><th>変動金利</th><td data-l="しくみ">市場の金利の動きに合わせて、借りている途中でも金利が見直される</td><td data-l="よいところ">固定金利より、金利が低めに設定されていることが多い</td><td data-l="気をつけたいところ">金利が上がると、返済額や利息が増える可能性がある</td></tr>
+          <tr><th>固定期間選択型</th><td data-l="しくみ">最初の一定期間（例：3年・10年）だけ金利が固定され、終わったらその時の金利で選び直す</td><td data-l="よいところ">固定の期間中は、返済額が変わらない</td><td data-l="気をつけたいところ">固定の期間が終わったとき、金利が上がっていると返済額が増える</td></tr>
+          <tr><th>全期間固定金利</th><td data-l="しくみ">借りたときの金利が、返し終わるまで変わらない</td><td data-l="よいところ">返済額がずっと同じなので、家計の計画を立てやすい</td><td data-l="気をつけたいところ">変動金利より、金利が高めに設定されていることが多い</td></tr>
+        </tbody></table></div>
+      <p>どれがよいかは、家計のゆとりや、これからの教育費などの予定によって変わります。「毎月の返済額」で、金利が0.5％・1％上がったときの額も見ておくと、変動金利を選んだときの備えが考えやすくなります。金利の見直しの時期やルールは商品によって違うため、くわしくは金融機関に確認してください。</p>
     </section>
 
     <section class="ln-sec">
@@ -238,14 +246,6 @@ def main():
       <dl class="ln-faq">%s</dl>
     </section>
 
-    <div class="ln-cta">
-      <p class="h">数字を出せる営業は、信頼される。</p>
-      <p>資金計画の話し方、ヒアリング、クロージングまで。住宅営業登竜門の動画講座では、トップセールスの「型」を体系立てて学べます。</p>
-      <p>メルマガにご登録の方には、<b style="color:#FFF;">営業ツール6点セット（Excel 5点＋住宅営業のヒアリングシート）</b>をプレゼントしています。</p>
-      <a class="b1" href="../../toryumon-lp/?utm_source=loan&amp;utm_medium=tool&amp;utm_campaign=loan-calc">住宅営業登竜門 動画講座を見る ›</a>
-      <a class="b2" href="%s" target="_blank" rel="noopener">メルマガに登録して、営業ツール6点セットを受け取る ›</a>
-      <a class="b2" href="../shindan/">1分でできる セールス診断 ›</a>
-    </div>
     <p class="ln-disc">※この電卓の結果は、入力した条件で計算した目安です。実際の返済額・借入できる額・金利は、金融機関の審査や商品、時期によって変わります。保証料・手数料・団体信用生命保険の上乗せ金利・税金などは含みません。入力した数字はサーバーに送られず、お使いのブラウザの中だけで計算しています。</p>
   </div>
 </main>
@@ -261,12 +261,18 @@ function pmt(P,ry,y){var n=Math.round(y*12),r=ry/100/12;if(n<=0)return 0;if(r===
 function pv(M,ry,y){var n=Math.round(y*12),r=ry/100/12;if(n<=0||M<=0)return 0;if(r===0)return M*n;return M*(1-Math.pow(1+r,-n))/r;}
 var aType=1;
 function calcA(){
-  if(!ok("a_p","a_r","a_n")||v("a_p")<=0||v("a_n")<1){$("a_m").textContent="-";$("a_t").textContent="";$("a_i").textContent="";$("a_up").innerHTML="<tr><td colspan='2'>借りる金額・金利・返済期間を入力してください。</td></tr>";return;}
-  var P=v("a_p")*10000,r=v("a_r"),y=v("a_n"),n=Math.round(y*12),m,t;
-  if(aType===1){m=pmt(P,r,y);t=m*n;$("a_lb").textContent="毎月の返済額";$("a_uph").textContent="金利が上がったら、毎月いくら？";}
-  else{var R=r/100/12;m=P/n+P*R;t=P+P*R*(n+1)/2;$("a_lb").textContent="最初の月の返済額（だんだん減ります）";$("a_uph").textContent="金利が上がったら、最初の月はいくら？";}
-  $("a_m").textContent=Math.round(m).toLocaleString("ja-JP");$("a_t").textContent=yen(t);$("a_i").textContent=yen(t-P);
-  var h="";[0.5,1.0].forEach(function(d){var mm=aType===1?pmt(P,r+d,y):P/n+P*(r+d)/100/12;h+="<tr><td>金利 "+(r+d).toFixed(2)+"％（+"+d.toFixed(1)+"）</td><td>"+yen(mm)+"（+"+Math.round(mm-m).toLocaleString("ja-JP")+"円）</td></tr>";});
+  if(!ok("a_p","a_r","a_n")||v("a_p")<=0||v("a_n")<1){$("a_m").textContent="-";$("a_t").textContent="";$("a_i").textContent="";$("a_brow").hidden=true;$("a_up").innerHTML="<tr><td colspan='2'>借りる金額・金利・返済期間を入力してください。</td></tr>";return;}
+  var P=v("a_p")*10000,r=v("a_r"),y=v("a_n"),n=Math.round(y*12),n2=Math.round(y*2),B=Math.min(z("a_b")*10000,P),M=P-B;
+  function one(rr){var m,b,t,R=rr/100/12,R2=rr/100/2;
+    if(aType===1){m=pmt(M,rr,y);b=B>0?(R2===0?B/n2:B*R2/(1-Math.pow(1+R2,-n2))):0;t=m*n+b*n2;}
+    else{m=M/n+M*R;b=B>0?B/n2+B*R2:0;t=M+M*R*(n+1)/2+B+B*R2*(n2+1)/2;}
+    return {m:m,b:b,t:t};}
+  var o=one(r);
+  if(aType===1){$("a_lb").textContent="毎月の返済額";$("a_uph").textContent="金利が上がったら、毎月いくら？";}
+  else{$("a_lb").textContent="最初の月の返済額（だんだん減ります）";$("a_uph").textContent="金利が上がったら、最初の月はいくら？";}
+  $("a_m").textContent=Math.round(o.m).toLocaleString("ja-JP");$("a_t").textContent=yen(o.t);$("a_i").textContent=yen(o.t-P);
+  $("a_brow").hidden=!(B>0);$("a_bm").textContent=yen(o.b)+(aType===2?"（初回）":"");
+  var h="";[0.5,1.0].forEach(function(d){var q=one(r+d);h+="<tr><td>金利 "+(r+d).toFixed(2)+"％（+"+d.toFixed(1)+"）</td><td>"+yen(q.m)+"（+"+Math.round(q.m-o.m).toLocaleString("ja-JP")+"円）"+(B>0?"<br><small>ボーナス月 +"+yen(q.b)+"</small>":"")+"</td></tr>";});
   $("a_up").innerHTML=h;
 }
 function maxB(ratio){var y=v("b_inc")*10000*ratio/100-z("b_other")*12;return {y:y,P:pv(y/12,v("b_r"),v("b_n"))};}
@@ -311,7 +317,7 @@ document.querySelectorAll(".ln-tabs button").forEach(function(b){b.addEventListe
 all();
 })();
 </script>
-""" % (pane1, pane2, pane3, pane4, faq_html, FORM)
+""" % (pane1, pane2, pane3, pane4, faq_html)
 
     ld = ('<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>\n' % (
         json.dumps({
