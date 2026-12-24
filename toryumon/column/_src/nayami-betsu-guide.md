@@ -35,14 +35,14 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 - [ヒアリングのコツは「横・縦・ななめ」](hearing-yoko-tate-naname.html)
 - [住宅営業のヒアリングシート：押さえる事実と、雑談から拾う感情【無料ダウンロード】](hearing-sheet.html)
 
-ほかに：[年収・予算の聞き方](income-question.html)／[相づちは「はい」だけにしない](aizuchi-variation.html)／[営業は「聞く仕事」](listen-more-than-talk.html)／[SPIN話法](spin-housing.html)
+ほかに：[年収・予算の聞き方](income-question.html)／[住宅営業の相づち](aizuchi-variation.html)／[営業は「聞く仕事」](listen-more-than-talk.html)／[SPIN話法](spin-housing.html)
 
 ## 次回のアポが取れない
 
 話は盛り上がったのに、次の約束がないまま帰してしまう。こんな様子なら、この場面です。アポは、接客の最後ではなく、途中から準備するものです。
 
 - **まず読む1本**：[住宅営業で次回アポが取れない原因：接客中の「布石」](next-appointment.html)
-- [アポは「選択法」で取る](appointment-sentakuhou.html)
+- [次回アポの取り方：「選択法」の言い方](appointment-sentakuhou.html)
 - [住宅営業がアポを取らずに帰す損失](appointment-loss.html)
 
 ほかに：[商談ごとに「今日のゴール」を決めてから会う](meeting-goal.html)
@@ -103,7 +103,7 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 
 - **まず読む1本**：[ペーシングとは？住宅営業の「話す速さ」をお客様に合わせる](pacing-speed.html)
 - [営業の言葉づかい：「〜になります」「〜のほう」](kotobazukai.html)
-- [声は「少し明るく」：第一印象を変える声のトーン](voice-tone-bright.html)
+- [住宅営業の声のトーン](voice-tone-bright.html)
 
 ほかに：[大事なことほど、ゆっくり話す](slow-for-important.html)／[清潔感は「足元と手元」で決まる](cleanliness-hands-feet.html)／[笑顔は練習で身につく](smile-practice.html)／[好きな髪型・服装と「プロの見た目」](appearance-style-or-pro.html)／[電話・オンライン商談の印象](phone-online-impression.html)
 
@@ -115,7 +115,7 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 - [目標は月の契約数から逆算する](goal-backward.html)
 - [受注は「再来場の回数」に比例する](kpi-return-visits.html)
 
-ほかに：[成長は1日5分の振り返りから](daily-reflection.html)／[失注を当日3行で残す](lost-deal-analysis.html)／[契約も分析する](contract-analysis.html)／[契約の勝ちパターン](win-pattern.html)／[来場がない日の使い方](no-visitor-day.html)／[伸びる人は、まず素直に試す](sunao-try-advice.html)／[景気・商品・エリアのせいにしない](no-excuses.html)／[家づくりは、お客様の人生に関わる仕事](pride-in-housing.html)
+ほかに：[住宅営業の日報の書き方](daily-reflection.html)／[失注を当日3行で残す](lost-deal-analysis.html)／[契約も分析する](contract-analysis.html)／[契約の勝ちパターン](win-pattern.html)／[来場がない日の使い方](no-visitor-day.html)／[伸びる人は、まず素直に試す](sunao-try-advice.html)／[景気・商品・エリアのせいにしない](no-excuses.html)／[家づくりは、お客様の人生に関わる仕事](pride-in-housing.html)
 
 ## 店長として、チームの数字を上げたい
 
@@ -125,7 +125,7 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 - [失注分析を組織で回す](lost-analysis-team.html)
 - [契約分析を組織で共有する](contract-analysis-team.html)
 
-ほかに：[住宅営業のロープレ：やればやるほど売れなくなる練習とは](roleplay.html)／[商談記録は「別の人が読んで分かるか」で書く](record-for-others.html)／[紹介が出る営業は、契約日から動いている](referral-ask.html)／[『影響力の武器』を住宅営業で生かす](influence-book.html)
+ほかに：[住宅営業のロープレ：やればやるほど売れなくなる練習とは](roleplay.html)／[商談記録は「別の人が読んで分かるか」で書く](record-for-others.html)／[紹介が出る人の一言](referral-ask.html)／[『影響力の武器』を住宅営業で生かす](influence-book.html)
 
 ## まとめ
 

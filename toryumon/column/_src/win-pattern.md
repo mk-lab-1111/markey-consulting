@@ -6,6 +6,7 @@ audience: 住宅営業の新人〜中堅
 published: 2026-12-04
 tags: 住宅営業, 契約分析, 勝ちパターン, 決め手, 再現性
 related: contract-analysis, contract-analysis-team, lost-reason-price
+answer: 契約の勝ちパターンは、契約のたびに**お客様が価値を感じた点・自分の言動・条件**の3つを書き残すことで作れます。決め手は、お客様に直接聞いてください。言葉にできた成功は、次の商談で再現できます。
 draft: false
 ---
 

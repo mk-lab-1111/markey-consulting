@@ -6,6 +6,7 @@ audience: 住宅営業の新人〜中堅
 published: 2026-12-04
 tags: 住宅営業, SPIN, 質問例, ヒアリング, 示唆質問
 related: hearing-tips, test-closing, hearing-yoko-tate-naname
+answer: 住宅営業のSPIN話法は、状況・問題・示唆・解決の順に質問し、**問題が見えてもすぐに自社の家を提案しない**ことが要点です。「このまま続くとどうなりますか」という示唆の質問で、お客様自身に気づいていただきます。
 draft: false
 ---
 

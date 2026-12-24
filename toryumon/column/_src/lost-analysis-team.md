@@ -6,6 +6,7 @@ audience: 店長・営業責任者
 published: 2026-12-04
 tags: 住宅営業, 失注分析, 営業会議, 組織, マネジメント
 related: lost-reason-price, contract-analysis-team, lost-deal-analysis
+answer: 失注分析を組織で回すには、**担当者・失注したプロセス・競合・断り文句と要因・話の順番とミス**の5項目で記録し、段階別に並べて一番多い離脱ポイントを1つ特定します。そこから「どう勝つか」を決め、トークとロープレまで落とし込みます。
 draft: false
 ---
 

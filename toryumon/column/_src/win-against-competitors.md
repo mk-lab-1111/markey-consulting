@@ -6,6 +6,7 @@ audience: 住宅営業の中堅、店長
 published: 2026-12-04
 tags: 住宅営業, 競合対策, 競合に勝つ, 提案の順番, USP
 related: competitor-comparison, anchoring, competitor-response
+answer: 住宅営業で競合に勝つには、**相手の土俵で戦わず、自社の強みで比べてもらう流れを作ります**。お客様に他社の提案を聞き、双方の強みと弱みを書き出してから、商談の順番を組み立ててください。
 draft: false
 ---
 

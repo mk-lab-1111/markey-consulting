@@ -69,7 +69,8 @@ def chrome():
         t = t.replace('href="./"', 'href="../"')
         t = re.sub(r'href="column/', 'href="../column/', t)
         t = t.replace('href="corporate.html"', 'href="../corporate.html"')
-        t = t.replace('href="../toryumon-lp/"', 'href="../../toryumon-lp/"')
+        t = t.replace('href="shindan/"', 'href="../shindan/"')
+        t = t.replace('href="../toryumon-lp/?from=top"', 'href="../../toryumon-lp/?from=nav"').replace('href="../toryumon-lp/"', 'href="../../toryumon-lp/"')
         t = t.replace('href="../reports.html"', 'href="./"')
         t = t.replace('href="../events.html"', 'href="../../events.html"')
         t = t.replace('src="assets/', 'src="../assets/')
@@ -311,7 +312,7 @@ def hero(crumb, eyebrow, title_html, lead="", badges=()):
 
 def course_banner(campaign):
     """住宅営業登竜門（動画講座）のバナー。レポートの本文の終わりと一覧に置く"""
-    href = "../../toryumon-lp/?utm_source=report&utm_medium=banner&utm_campaign=" + campaign
+    href = "../../toryumon-lp/?from=report-" + campaign
     return """      <aside class="rp-cta" aria-label="住宅営業登竜門 動画講座のご案内">
         <p class="hd">住宅営業登竜門 動画講座のご案内</p>
         <a class="bd" href="%s">
@@ -374,7 +375,7 @@ def side(reps, current=None):
       <span style="display: block; margin-top: 6px; font-size: 15px; font-weight: 900; line-height: 1.6;">住宅営業の「型」を学ぶコラム</span>
       <span style="display: block; margin-top: 6px; font-size: 12px; color: #5C5C5C;">初回接客からクロージングまで ›</span>
     </a>
-    <a class="rp-card" href="../../toryumon-lp/" style="display: block; border: 3px solid #C2273F;">
+    <a class="rp-card" href="../../toryumon-lp/?from=report-rail" style="display: block; border: 3px solid #C2273F;">
       <img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座" style="display: block; width: 100%%; height: auto; border-radius: 8px;">
       <span style="display: block; margin-top: 12px; font-size: 14px; font-weight: 700; line-height: 1.7;">トップセールス直伝の動画講座（月額制）</span>
     </a>

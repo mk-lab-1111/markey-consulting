@@ -6,6 +6,7 @@ audience: 住宅営業の新人〜中堅
 published: 2026-12-04
 tags: 住宅営業, 顧客心理, 返報性, 体感, 意思決定
 related: influence-book, floor-plan-proposal, listen-more-than-talk
+answer: 住宅のお客様は、**論理で納得し、感情で決断します**。成り立ちやエビデンス、資金計画で納得していただき、最後は「ここに住みたい」「この人に任せたい」という気持ちで決めていただく。両方がそろって契約になります。
 draft: false
 ---
 

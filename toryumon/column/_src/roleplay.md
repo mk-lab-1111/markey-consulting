@@ -6,6 +6,7 @@ audience: 住宅営業の新人〜中堅、店長
 published: 2026-12-04
 tags: 住宅営業, ロープレ, 練習, 研修, 標準化
 related: standardize-top-sales, contract-analysis-team, first-contact-talk
+answer: 住宅営業のロープレは、**練習する「1行」を決め、ゆっくり、お客様の受け取り方を想像しながら、できれば二人で**行います。言いたいことを一人で早口に繰り返す練習は、押し付けの話し方が身につき、逆効果になります。
 draft: false
 ---
 

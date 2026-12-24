@@ -95,7 +95,7 @@ def chrome():
         # トップから column/xxx.html へのリンクは、同じフォルダ内のリンクに直す
         t = re.sub(r'href="column/([^"#?/]+\.html)"', r'href="\1"', t)
         t = re.sub(r'href="column/\?', 'href="./?', t)
-        t = t.replace('href="../toryumon-lp/"', 'href="../../toryumon-lp/"')
+        t = t.replace('href="../toryumon-lp/?from=top"', 'href="../../toryumon-lp/?from=nav"').replace('href="../toryumon-lp/"', 'href="../../toryumon-lp/"')
         t = t.replace('href="../reports.html"', 'href="../../reports.html"')
         t = t.replace('href="../events.html"', 'href="../../events.html"')
         t = t.replace('src="assets/', 'src="../assets/')
@@ -225,9 +225,9 @@ def rail(arts, current=None):
 %s          </ul>
           <a href="./" style="display: block; margin-top: 12px; text-align: right; font-size: 13px; font-weight: 700;">コラム一覧 ›</a>
 
-          <a href="../../toryumon-lp/" style="display: block; margin-top: 26px; border: 4px solid #C2273F; padding: 14px;">
+          <a href="../../toryumon-lp/?from=column-rail" style="display: block; margin-top: 26px; border: 4px solid #C2273F; padding: 14px;">
             <img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座" style="display: block; width: 100%%; height: auto;">
-            <span style="display: block; margin-top: 12px; font-size: 14px; font-weight: 700; line-height: 1.7;">トップセールス直伝の動画が見放題。<span style="color: #C2273F;">（キャンペーン実施中／月額制 住宅営業動画講座）</span></span>
+            <span style="display: block; margin-top: 12px; font-size: 14px; font-weight: 700; line-height: 1.7;">法人研修でしか明かしてこなかったノウハウを、実践型動画研修で。<span style="display: block; margin-top: 4px; color: #C2273F;">月5,480円（税込）・入会金なし ›</span></span>
           </a>
 
           <div style="margin-top: 26px; border-top: 2px solid #111111; padding-top: 16px;">
@@ -428,19 +428,44 @@ def cta_block():
 
 
 
+# 記事の悩み（フレームワーク）ごとに、講座のどの研修で身につくかを案内する。
+# キーの英字は、LP（toryumon-lp/index.html）の「?fw=」と、セールス診断の英字と同じにしておく
+FW_COURSE = {
+    "営業マインド": ("mind", "頑張りを、受注に変える考え方を身につける。",
+                 ["営業マインド研修", "若手ビジネスマインド研修", "成長マインドセット研修"]),
+    "営業知識・営業スキル": ("skill", "聞く力と伝える力を、ロープレで自分のものにする。",
+                    ["商談スキル／商談マインド研修", "クロージング実践研修"]),
+    "商談戦略": ("plan", "価格で比べられる前に、商談の設計で勝つ。",
+             ["商談の全体像研修", "障壁解除と熱上げ研修", "予算コントロール研修", "土地研修", "家を買うなら今研修"]),
+    "アピアランス・トナリティ": ("look", "この人に任せたいと、最初の数分で思われる。",
+                      ["アピアランス研修", "トナリティ研修"]),
+    "顧客管理": ("crm", "集客の波に左右されず、受注が続く仕組みをつくる。",
+             ["中長期管理研修", "再来顧客管理研修"]),
+}
+
+
 def toryumon_cta(a):
-    """全記事共通: 記事の終わりに置く、住宅営業登竜門（動画講座）への案内"""
-    href = "../../toryumon-lp/?utm_source=column&utm_medium=article&utm_campaign=" + a["slug"]
+    """記事の終わりに置く、住宅営業登竜門（動画講座）への案内。記事のフレームワークに合わせて中身を変える。
+    サイト内のリンクに utm_ は付けない（GA4で検索などの本当の流入元が上書きされるため）。どの記事から来たかは from= で分かる"""
+    fw, head, progs = FW_COURSE.get(a.get("framework", ""), ("", "住宅営業の受注力を、5つの要素で体系的に鍛える。", []))
+    href = "../../toryumon-lp/?from=column-" + a["slug"] + ("&fw=" + fw if fw else "")
+    plist = ""
+    if progs:
+        plist = ('<span style="display: block; margin-top: 14px; font-size: 13px; font-weight: 700; color: #C2273F;">このテーマを学べる研修</span>'
+                 '<span style="display: block; margin-top: 4px; font-size: 15px; font-weight: 700; line-height: 1.9;">%s</span>'
+                 % "<br>".join("・" + html.escape(x) for x in progs))
     return """          <aside class="endcta" aria-label="住宅営業登竜門のご案内">
-            <p class="hd">住宅営業登竜門のご案内</p>
-            <a class="bd" href="%s" style="display: block;">
+            <p class="hd">住宅営業登竜門｜実践型動画研修のご案内</p>
+            <a class="bd" href="%s" data-cta="article-end" style="display: block;">
               <img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座">
-              <span style="display: block; font-size: 19px; font-weight: 900; line-height: 1.6;">トップセールスのフレームワークを、動画で体系的に学べます。</span>
-              <span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.85; color: #333333;">全16プログラム・100本以上。1本10〜15分で、要約と目次が付いています。スマホ・PC・タブレットで、倍速でも視聴できます。</span>
-              <span class="bt">住宅営業登竜門の詳細を見る ›</span>
+              <span style="display: block; font-size: 19px; font-weight: 900; line-height: 1.6;">%s</span>
+              %s
+              <span style="display: block; margin-top: 10px; font-size: 14px; line-height: 1.85; color: #333333;">テーマごとに短く区切った研修を、ロープレまで実践形式で収録しています。月5,480円（税込）・入会金なし・いつでも解約できます。</span>
+              <span class="bt">研修の内容を見る ›</span>
             </a>
+            <a href="../shindan/?from=column-%s" data-cta="article-end-shindan" style="display: block; border-top: 1px solid #D4D4D4; padding: 14px 20px; font-size: 14px; font-weight: 700; text-align: center;">自分に足りないものを先に知る：セールス診断（無料・約1分） ›</a>
           </aside>
-""" % html.escape(href)
+""" % (html.escape(href), html.escape(head), plist, a["slug"])
 
 
 def article_page(a, arts, css, head_html, foot_html):
@@ -790,7 +815,7 @@ def main():
 
 
 def update_top_latest(arts, n=3):
-    """登竜門トップの「最新コラム」を、更新日・公開日が新しい順に自動で入れ替える（日付は出さない）"""
+    """登竜門トップの「最新コラム」を、公開日が新しい順に自動で入れ替える（日付は出さない）"""
     top = os.path.join(ROOT, "index.html")
     if not os.path.exists(top):
         return
@@ -798,7 +823,7 @@ def update_top_latest(arts, n=3):
     m = re.search(r"<!-- LATEST-COLUMN:START -->.*?<!-- LATEST-COLUMN:END -->", t, re.S)
     if not m:
         return
-    pub = sorted((a for a in arts if not a["draft"]), key=lambda a: (a["updated"], a["published"]), reverse=True)[:n]
+    pub = sorted((a for a in arts if not a["draft"]), key=lambda a: (a["published"], a["updated"]), reverse=True)[:n]
     rows = "".join("""
             <li style="border-bottom: 1px solid #D4D4D4;">
               <a href="column/%s.html" class="row" style="display: flex; gap: 16px; padding: 14px 6px;">

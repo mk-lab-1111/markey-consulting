@@ -6,6 +6,7 @@ audience: 住宅営業の中堅
 published: 2026-12-04
 tags: 住宅営業, アンカリング, 基準, 差別化, 強み
 related: translate-to-benefit, no-discount, competitor-comparison
+answer: 自社の強みを説明しても響かないときは、**強みを語る前に、判断の基準を置いてください**。お客様が大事だと思っていない点は、説明しても「必要ない」で止まります。相場を示し、受け止め、長期の目線で考えていただく順に進めます。
 draft: false
 ---
 

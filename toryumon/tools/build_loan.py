@@ -132,8 +132,8 @@ def field(fid, label, val, unit, mn, mx, step, hint=""):
 
 def main():
     css, head_html, foot_html = bc.chrome()
-    head_html = head_html.replace('href="./"', 'href="../column/"')
-    foot_html = foot_html.replace('href="./"', 'href="../column/"')
+    head_html = head_html.replace('href="./"', 'href="../column/"').replace('href="./#', 'href="../column/#').replace('href="framework-intro.html"', 'href="../column/framework-intro.html"')
+    foot_html = foot_html.replace('href="./"', 'href="../column/"').replace('href="./#', 'href="../column/#').replace('href="framework-intro.html"', 'href="../column/framework-intro.html"')
 
     pane1 = """<section class="ln-pane" id="p1">
       <h2>毎月の返済額を計算する</h2>

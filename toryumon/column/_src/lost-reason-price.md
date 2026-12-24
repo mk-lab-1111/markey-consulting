@@ -6,6 +6,7 @@ audience: 住宅営業の新人〜中堅
 published: 2026-12-04
 tags: 住宅営業, 失注理由, 失注分析, 価格, 断り文句
 related: lost-deal-analysis, lost-analysis-team, no-discount
+answer: 「価格が高かった」という失注理由は、**断りやすい建前**であることが多いものです。本当は、その金額を払う価値が伝わっていなかった可能性があります。お客様の最後の言葉をそのまま記録し、3つの質問で本音を見つけてください。
 draft: false
 ---
 

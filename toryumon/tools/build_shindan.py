@@ -152,7 +152,7 @@ FW = {
         ],
         "todo": ["紹介は契約日から動く。契約のお客様に、紹介のお願いの準備をしておく", "連絡が途絶えたお客様を書き出し、ランク分けする", "追客は「その後いかがですか」ではなく、情報提供で送る",
                  "受注は再来場の回数に比例する。来月の商談数を先に決める"],
-        "arts": [("follow-up", "住宅営業の追客"), ("referral-ask", "紹介が出る営業は、契約日から動いている"),
+        "arts": [("follow-up", "住宅営業の追客"), ("referral-ask", "住宅営業で紹介が出る人の一言"),
                  ("kpi-return-visits", "受注は「再来場の回数」に比例する")],
     },
 }
@@ -229,9 +229,10 @@ CSS = """
 .sd-card h3{font-size:14px;margin-top:20px;color:#0B1B45}
 .sd-course{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px;background:#0B1B45;color:#FFF;text-decoration:none}
 .sd-course img{flex:0 0 120px;width:120px;height:auto;display:block}
+.sd-card a.sd-course,.sd-card a.sd-course:hover{color:#FFF}
 .sd-course .c1{font-size:12px;color:#F0CB6A;font-weight:700}
-.sd-course .c2{font-size:15px;font-weight:900;line-height:1.6;margin-top:3px}
-.sd-course .c3{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:#C2273F;padding:6px 12px}
+.sd-course .c2{color:#FFF;font-size:15px;font-weight:900;line-height:1.6;margin-top:3px}
+.sd-course .c3{color:#FFF;display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:#C2273F;padding:6px 12px}
 .sd-card a.ar{display:block;margin-top:9px;font-size:15px;font-weight:700;color:#C2273F}
 .sd-cta{margin-top:32px;background:#070F28;color:#FFF;border-top:5px solid #C9962E}
 .sd-cta .in{padding:24px 22px}
@@ -242,8 +243,8 @@ CSS = """
 def main():
     css, head_html, foot_html = bc.chrome()
     # chrome() はコラム用（column/ 内）に作られている。「コラム」へのリンクだけ直す
-    head_html = head_html.replace('href="./"', 'href="../column/"')
-    foot_html = foot_html.replace('href="./"', 'href="../column/"')
+    head_html = head_html.replace('href="./"', 'href="../column/"').replace('href="./#', 'href="../column/#').replace('href="framework-intro.html"', 'href="../column/framework-intro.html"')
+    foot_html = foot_html.replace('href="./"', 'href="../column/"').replace('href="./#', 'href="../column/#').replace('href="framework-intro.html"', 'href="../column/framework-intro.html"')
 
     qs_html = ""
     for i, q in enumerate(QUESTIONS):
@@ -288,6 +289,7 @@ def main():
 <script>
 var D = %s;
 var FORM = %s, URL = %s, NQ = %d;
+var PROG = {mind: ["営業マインド研修", "若手ビジネスマインド研修", "成長マインドセット研修"], skill: ["商談スキル／商談マインド研修", "クロージング実践研修"], plan: ["商談の全体像研修", "障壁解除と熱上げ研修", "予算コントロール研修", "土地研修", "家を買うなら今研修"], look: ["アピアランス研修", "トナリティ研修"], crm: ["中長期管理研修", "再来顧客管理研修"]};
 var ans = {};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function md(s){return esc(s).replace(/\\*\\*(.+?)\\*\\*/g,"<b>$1</b>").replace(/==(.+?)==/g,"<mark>$1</mark>");}
@@ -348,12 +350,13 @@ document.getElementById("go").addEventListener("click", function(){
     h += '<p class="lead">' + esc(f.lead) + '</p><h3>こんなこと、ありませんか？</h3><ul>' + f.signs.map(function(s){return '<li>✓ ' + esc(s) + '</li>';}).join("") + '</ul>';
     h += f.body.map(function(p){return '<p>' + md(p) + '</p>';}).join("");
     h += '<h3>明日から試すこと</h3><ul>' + f.todo.map(function(s){return '<li>▶ ' + esc(s) + '</li>';}).join("") + '</ul>';
-    h += '<a class="sd-course" href="../../toryumon-lp/"><img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座" width="900" height="670" loading="lazy"><span><span class="c1">「' + esc(f.name) + '」の型を、体系立てて学ぶ</span><span class="c2" style="display:block;">住宅営業登竜門 動画講座</span><span class="c3">詳しく見る ›</span></span></a>';
+    h += '<h3>この「' + esc(f.name) + '」を身につける研修</h3><ul>' + PROG[k].map(function(s){return '<li>▶ ' + esc(s) + '</li>';}).join("") + '</ul>';
+    h += '<a class="sd-course" data-lp="card" href="../../toryumon-lp/?from=shindan&fw=' + k + '"><img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座" width="900" height="670" loading="lazy"><span><span class="c1">「' + esc(f.name) + '」の型を、体系立てて学ぶ</span><span class="c2" style="display:block;">住宅営業登竜門 実践型動画研修</span><span class="c3">詳しく見る ›</span></span></a>';
     h += '<h3>あわせて読みたい記事</h3>' + f.arts.map(function(a){return '<a class="ar" href="../column/' + a[0] + '.html">' + esc(a[1]) + ' ›</a>';}).join("");
     h += '</div></div>';
   });
   if (!weak.length && !warn.length) {
-    h += '<div class="sd-card"><div class="bd"><a class="sd-course" href="../../toryumon-lp/"><img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座" width="900" height="670" loading="lazy"><span><span class="c1">勝ちパターンを、さらに磨く</span><span class="c2" style="display:block;">住宅営業登竜門 動画講座</span><span class="c3">詳しく見る ›</span></span></a><h3>あわせて読みたい記事</h3><a class="ar" href="../column/win-pattern.html">住宅営業の契約の勝ちパターン ›</a><a class="ar" href="../column/standardize-top-sales.html">売れる住宅営業（トップセールス）は真似できる ›</a><a class="ar" href="../column/contract-analysis-team.html">契約分析を組織で共有する ›</a></div></div>';
+    h += '<div class="sd-card"><div class="bd"><a class="sd-course" data-lp="top" href="../../toryumon-lp/?from=shindan"><img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座" width="900" height="670" loading="lazy"><span><span class="c1">勝ちパターンを、さらに磨く</span><span class="c2" style="display:block;">住宅営業登竜門 実践型動画研修</span><span class="c3">詳しく見る ›</span></span></a><h3>あわせて読みたい記事</h3><a class="ar" href="../column/win-pattern.html">住宅営業の契約の勝ちパターン ›</a><a class="ar" href="../column/standardize-top-sales.html">売れる住宅営業（トップセールス）は真似できる ›</a><a class="ar" href="../column/contract-analysis-team.html">契約分析を組織で共有する ›</a></div></div>';
   }
   var names = weak.length ? weak.map(function(k){return D.fw[k].name;}).join("・") : "大きな穴なし";
   var tw = "住宅営業登竜門のセールス診断をやってみた。足りないのは「" + names + "」でした。 #住宅営業登竜門";
@@ -361,12 +364,17 @@ document.getElementById("go").addEventListener("click", function(){
   h += '<p style="font-family:Shippori Mincho,serif;font-size:22px;font-weight:800;line-height:1.6;color:#F0CB6A;">伸びしろを、1つずつ埋めていきましょう</p><p style="margin-top:8px;font-size:15px;font-weight:700;line-height:1.8;color:#FFF;">足りないものが分かった今が、きっかけです。このきっかけをつかめれば、すべてが変わるはずです。住宅営業登竜門が、その一歩を支えます。</p>';
   h += '<p style="margin-top:12px;font-size:14px;line-height:1.95;color:#DCE3F2;">メルマガでは、営業が強くなる特別コラムと住宅市場レポートをお届けしています。ご登録の方には、<b style="color:#FFF;">営業ツール6点セット（Excel 5点＋住宅営業のヒアリングシート）</b>をプレゼントしています。</p>';
   h += '<a href="' + FORM + '" target="_blank" rel="noopener" style="display:block;margin-top:18px;background:#C2273F;color:#FFF;text-align:center;font-size:16px;font-weight:700;padding:16px;">メルマガに登録して受け取る ›</a>';
-  h += '<a href="../../toryumon-lp/" style="display:block;margin-top:12px;text-align:center;font-size:14px;font-weight:700;color:#F0CB6A;">もっと深く学ぶなら 住宅営業登竜門 動画講座 ›</a></div></div>';
+  h += '<a data-lp="end" href="../../toryumon-lp/?from=shindan' + ((weak[0] || warn[0]) ? '&fw=' + (weak[0] || warn[0]) : '') + '" style="display:block;margin-top:12px;border:1.5px solid #F0CB6A;padding:14px;text-align:center;font-size:15px;font-weight:700;color:#F0CB6A;">足りないものを埋める研修を見る（月5,480円・税込） ›</a></div></div>';
   h += '<p style="margin-top:20px;text-align:center;"><a href="https://x.com/intent/post?text=' + encodeURIComponent(tw) + '&url=' + encodeURIComponent(URL) + '" target="_blank" rel="noopener" style="display:inline-block;border:1.5px solid #0B1B45;padding:10px 20px;font-size:14px;font-weight:700;color:#0B1B45;">結果をXでシェアする</a>　<a href="./" style="font-size:14px;color:#0B1B45;">もう一度診断する</a></p>';
   var r = document.getElementById("res"); r.innerHTML = h; r.hidden = false;
   document.getElementById("sd").hidden = true; document.getElementById("prog").hidden = true;
   window.scrollTo(0, r.getBoundingClientRect().top + window.scrollY - 20);
   if (window.gtag) { gtag("event", "shindan_complete", {stage: st.title, weak: names}); }
+  r.addEventListener("click", function(e){
+    var a = e.target.closest("a"); if (!a || !window.gtag) return;
+    if (a.hasAttribute("data-lp")) gtag("event", "shindan_to_lp", {position: a.getAttribute("data-lp"), weak: names, transport_type: "beacon"});
+    else if (a.href.indexOf("docs.google.com/forms") > -1) gtag("event", "mailmag_click", {position: "shindan", transport_type: "beacon"});
+  });
 });
 </script>
 """ % (nq, nq, qs_html, data, json.dumps(FORM), json.dumps(URL), nq)

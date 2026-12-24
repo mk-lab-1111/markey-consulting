@@ -6,6 +6,7 @@ audience: 住宅営業の新人〜中堅、店長
 published: 2026-12-04
 tags: 住宅営業, 見切り, 初回接客, 熱感, 追客
 related: customer-rank, follow-up, first-contact-tips
+answer: 初回接客で熱が低く見えるお客様も、**見切らずに接触を続けてください**。警戒が解けていないか、接触の回数が足りていないだけのことが多いからです。売り込まず、次に会う理由と情報を届け続けます。
 draft: false
 ---
 

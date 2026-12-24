@@ -6,6 +6,7 @@ audience: 住宅営業全般
 published: 2026-12-04
 tags: 住宅営業, 影響力の武器, 返報性, 希少性, 営業の本
 related: customer-psychology, closing-tips, first-contact-tips
+answer: 『影響力の武器』の考え方は、住宅営業では**返報性・希少性・社会的証明**の3つを生かせます。役立つ情報を先に届け、希少性は事実で伝え、同じ選択をした方の存在で安心していただきます。お客様をだますためには使いません。
 draft: false
 ---
 
