@@ -318,7 +318,7 @@ def course_banner(campaign):
         <a class="bd" href="%s">
           <img src="../assets/video-course.jpg" alt="住宅営業登竜門 動画講座">
           <span class="ttl">市場が変わっても売れる営業へ。トップセールスの「型」を動画で学べます。</span>
-          <span class="txt">全16プログラム・100本以上。1本10〜15分で、要約と目次付き。スマホ・PC・タブレットで、倍速でも視聴できます。</span>
+          <span class="txt">現在14プログラム・70本以上。1本10〜15分で、要約と目次付き。スマホ・PC・タブレットで、倍速でも視聴できます。</span>
           <span class="btn">動画講座の詳細を見る ›</span>
         </a>
       </aside>
