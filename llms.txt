@@ -8,6 +8,11 @@
 - [住宅営業の悩み別ガイド](https://markey-consulting.com/toryumon/column/nayami-betsu-guide.html): つまずいている場面から読む記事を選ぶ案内
 - [住宅営業の成約フレームワーク](https://markey-consulting.com/toryumon/column/framework-intro.html): 成果を生み出す5つの力（営業マインド、営業知識・スキル、商談戦略、アピアランス・トナリティ、顧客管理）
 
+- [営業の切り返しトーク集](https://markey-consulting.com/toryumon/column/kirikaeshi-talk.html): 断り文句10の本音と返し方の一覧
+- [住宅営業に向いている人・向いていない人](https://markey-consulting.com/toryumon/column/muiteinai.html): きつい理由と、悩んだときに確かめる5つのこと
+- [住宅資金の贈与税非課税 2027年の変更点](https://markey-consulting.com/toryumon/column/zoyozei-2027.html): 対象者と限度額の表、営業の伝え方
+- [日銀1.5%利上げと住宅ローンの変動金利](https://markey-consulting.com/toryumon/column/kinri-2027.html): 反映時期と返済額の計算表
+
 ## 毎月・毎週更新するデータ
 - [ハウスメーカー受注速報一覧](https://markey-consulting.com/toryumon/juchu/): 大手ハウスメーカー各社の受注（前年同月比）を公式発表から一覧化。毎月更新
 - [住宅市場レポート](https://markey-consulting.com/toryumon/reports/): 金利・着工・建材・補助金・業界再編の動き。毎週更新

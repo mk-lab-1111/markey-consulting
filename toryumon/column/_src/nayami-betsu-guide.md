@@ -3,6 +3,7 @@ title: 住宅営業の悩み別ガイド：売れない・アポが取れない�
 description: 住宅営業の悩みを、つまずいている場面ごとに整理しました。初回接客・ヒアリング・次回アポ・追客・提案・資金計画・競合・クロージング・店長の育成まで、場面ごとに「まず読む1本」と関連の記事を案内します。
 framework: 商談戦略
 audience: 住宅営業の新人〜中堅、店長
+updated: 2026-12-25
 published: 2026-12-20
 tags: 住宅営業, 悩み, 売れない, アポ, クロージング
 related: contract-5-causes, framework-intro, standardize-top-sales
@@ -128,6 +129,8 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 - [契約分析を組織で共有する](contract-analysis-team.html)
 
 ほかに：[住宅営業のロープレ：やればやるほど売れなくなる練習とは](roleplay.html)／[商談記録は「別の人が読んで分かるか」で書く](record-for-others.html)／[紹介が出る人の一言](referral-ask.html)／[『影響力の武器』を住宅営業で生かす](influence-book.html)
+
+「続けられるか不安」という方は、「[住宅営業はきつい？向いている人・向いていない人](muiteinai.html)」を、断り文句に困っている方は「[営業の切り返しトーク集](kirikaeshi-talk.html)」を先にどうぞ。
 
 ## まとめ
 
