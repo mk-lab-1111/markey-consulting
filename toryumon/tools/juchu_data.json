@@ -1,0 +1,17 @@
+{
+ "updated": "2026-12-25",
+ "months": ["2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],
+ "note": "値は各社公式の前年同月比（金額ベース・増減率％）。100％表記の会社は100を引いて増減率にそろえる。prev は1年前の同じ月の増減率（2年前比の計算用）。確認できない月は null。推測で埋めない。",
+ "companies": [
+  {"id":"sekisui-house","name":"積水ハウス","seg":"戸建住宅","v":[0,13,2,-4,1,-3],"cum":1,"cumfrom":"2月","prev":-6,"url":"https://www.sekisuihouse.co.jp/company/financial/order/orders_2026/","extra":"2026年11月は、賃貸・事業用建物が8％減、リフォームが2％増、マンションが9％減で、全体では5％減でした。"},
+  {"id":"daiwa-house","name":"大和ハウス工業","seg":"戸建住宅","v":[50,9,-13,-17,-15,-40],"cum":-2,"cumfrom":"4月","prev":47,"url":"https://www.daiwahouse.co.jp/ir/juchu/","extra":"2026年11月は、分譲住宅が27％増、集合住宅が23％減でした。戸建住宅（注文）が減る一方で、分譲住宅は増えています。"},
+  {"id":"sumitomo-forestry","name":"住友林業","seg":"戸建注文住宅","v":[7,4,0,-15,-5,-13],"cum":2,"cumfrom":"1月","prev":8,"url":"https://sfc.jp/information/ir/order/","extra":""},
+  {"id":"asahi-kasei","name":"旭化成ホームズ（ヘーベルハウス）","short":"旭化成ホームズ","seg":"請負住宅（集合住宅を含む）","v":[19,-7,14,-9,31,-20],"cum":8,"cumfrom":"4月","prev":49,"url":"https://www.asahi-kasei.com/jp/ir/finance/order","extra":"集合住宅を含む数字なので、戸建だけの会社とは単純に比べられません。"},
+  {"id":"sekisui-heim","name":"積水化学工業（セキスイハイム）","short":"積水化学工業","seg":"住宅（集合住宅を含む）","v":[5,4,-4,2,-6,5],"cum":1,"cumfrom":"4月","prev":2,"url":"https://www.sekisuichemical.com/ir/results/housing_order/","extra":"棟数では、2026年11月は3％増、4〜11月の累計は1％減です。金額が棟数を上回っているので、1棟あたりの金額が上がっていることになります。"},
+  {"id":"misawa","name":"ミサワホーム","seg":"注文住宅","v":[8,16,-13,-11,0,3],"cum":-1,"cumfrom":"4月","prev":-12,"url":"https://www.misawa.co.jp/corporate/irinfo/","extra":"2026年11月は、建売分譲が3％増、賃貸住宅が15％増、リフォームが3％増で、合計は6％増でした。"},
+  {"id":"mitsui-home","name":"三井ホーム","seg":"専用住宅（注文）","v":[-10,-18,-22,4,-31,4],"cum":-7,"cumfrom":"4月","prev":-11,"url":"https://www.mitsuihome.co.jp/company/ir/juchu.html","extra":"賃貸住宅などを含む「注文建築」全体では、2026年11月は3％増、4月からの累計は7％減です。"},
+  {"id":"panasonic-homes","name":"パナソニック ホームズ","seg":"戸建","v":[-17,-13,-27,2,-27,-15],"cum":-11,"cumfrom":"4月","prev":-30,"url":"https://homes.panasonic.com/company/ir/order/","extra":"2026年11月は、集合が12％増、分譲が16％減で、住宅計は1％減でした。戸建の減少を、集合住宅が補っている形です。"},
+  {"id":"tamahome","name":"タマホーム","seg":"注文住宅","v":[-3,0,-4,-9,-7,-20],"cum":-8,"cumfrom":"6月","prev":-14,"url":"https://www.tamahome.jp/","link":"https://japanir.jp/wp-content/uploads/2026/12/1419-20261210-02.pdf","extra":"戸建分譲は、2026年11月が30％増、6月からの累計が39％増です。注文住宅が減り、分譲が伸びる動きがはっきりしています。"},
+  {"id":"nihon-house","name":"日本ハウスホールディングス","short":"日本ハウスHD","seg":"住宅（単体・分譲土地を除く）","v":[-35,1,6,-23,-7,-4],"cum":-13,"cumfrom":"5月","prev":20,"url":"https://www.nihonhouse-hd.co.jp/company/","extra":""}
+ ]
+}

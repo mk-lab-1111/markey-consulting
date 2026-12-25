@@ -92,6 +92,7 @@ def chrome():
         t = t.replace('href="column/#', 'href="./#').replace('href="column/"', 'href="./"')
         t = t.replace('href="corporate.html"', 'href="../corporate.html"')
         t = t.replace('href="shindan/"', 'href="../shindan/"')
+        t = t.replace('href="loan/"', 'href="../loan/"').replace('href="juchu/"', 'href="../juchu/"')
         # トップから column/xxx.html へのリンクは、同じフォルダ内のリンクに直す
         t = re.sub(r'href="column/([^"#?/]+\.html)"', r'href="\1"', t)
         t = re.sub(r'href="column/\?', 'href="./?', t)

@@ -70,6 +70,7 @@ def chrome():
         t = re.sub(r'href="column/', 'href="../column/', t)
         t = t.replace('href="corporate.html"', 'href="../corporate.html"')
         t = t.replace('href="shindan/"', 'href="../shindan/"')
+        t = t.replace('href="loan/"', 'href="../loan/"').replace('href="juchu/"', 'href="../juchu/"')
         t = t.replace('href="../toryumon-lp/?from=top"', 'href="../../toryumon-lp/?from=nav"').replace('href="../toryumon-lp/"', 'href="../../toryumon-lp/"')
         t = t.replace('href="../reports.html"', 'href="./"')
         t = t.replace('href="../events.html"', 'href="../../events.html"')
@@ -370,6 +371,11 @@ def side(reps, current=None):
 %s      </ul>
       <a href="./" style="display: block; margin-top: 10px; text-align: right; font-size: 13px; font-weight: 700; color: #C2273F;">レポート一覧 ›</a>
     </div>
+    <a class="rp-card" href="../juchu/" style="display: block; border-left: 5px solid #C2273F;">
+      <span style="display: block; font-size: 11px; font-weight: 700; color: #C2273F;">毎月更新</span>
+      <span style="display: block; margin-top: 6px; font-size: 15px; font-weight: 900; line-height: 1.6;">ハウスメーカー受注速報一覧</span>
+      <span style="display: block; margin-top: 6px; font-size: 12px; color: #5C5C5C;">大手10社の前年同月比 ›</span>
+    </a>
     <a class="rp-card" href="../column/" style="display: block;">
       <span class="en" style="display: block; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: #83899B;">COLUMN</span>
       <span style="display: block; margin-top: 6px; font-size: 15px; font-weight: 900; line-height: 1.6;">住宅営業の「型」を学ぶコラム</span>

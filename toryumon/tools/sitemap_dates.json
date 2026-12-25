@@ -53,19 +53,23 @@
  },
  "toryumon/": {
   "date": "2026-12-25",
-  "hash": "1045ddda7cb4bc33285448cb92ff280e9d77cad6"
+  "hash": "9b65b49569d937a75e6dea6fb53d5b617203d0d7"
  },
  "toryumon/corporate.html": {
-  "date": "2026-12-24",
-  "hash": "ea5d3f2758f3cf84fe8a00e692512fbd6e9969ed"
+  "date": "2026-12-25",
+  "hash": "e33e87d4f84e7a484fa63c940a883885b3af24dd"
+ },
+ "toryumon/juchu/": {
+  "date": "2026-12-25",
+  "hash": "17e962d8a8350a95779b6d78a922d998e48b7c90"
  },
  "toryumon/loan/": {
-  "date": "2026-12-24",
-  "hash": "d86b7f9900cc28dbc475592c6a13b672b1ddef3e"
+  "date": "2026-12-25",
+  "hash": "d640909cd2474e1731b610085ce46b6218ba79fd"
  },
  "toryumon/shindan/": {
-  "date": "2026-12-24",
-  "hash": "15beea6d88d97604975fd73a59aeff5f4cbcf3ae"
+  "date": "2026-12-25",
+  "hash": "831750b7d1a93cda5cadd0980cfb8f9d78a5b4bd"
  },
  "training.html": {
   "date": "2026-12-11",
