@@ -209,6 +209,10 @@ def main():
     <h2 id="faq">受注速報のよくある質問</h2>
     <dl>%(faq)s</dl>
 
+    <section id="terms" aria-label="著作権について">
+      <p class="jc-n"><b>著作権について</b><br>受注の数字は、各社の公式発表によるものです。当サイトに掲載している記事・文章・画像などの著作権は、MARKEY CONSULTINGに帰属します。許可なく転載・複製・改変すること（生成AIなどを使って書き換え、再利用することを含みます）を禁止します。</p>
+    </section>
+
     <section class="jc-cta">
       <p class="h">市場が厳しいときほど、営業の「型」で差がつきます。</p>
       <p>初回接客から、ヒアリング、クロージング、長期のお客様の追客まで。法人研修でしか明かしてこなかったノウハウを、実践型動画研修で学べます。</p>
@@ -222,12 +226,15 @@ def main():
            two=("2年前の水準を上回っているのは、%sです。前年同月比だけを見ると大きく減った会社でも、1年前が大きく伸びていた反動という面があるため、1か月の数字だけで「好調」「不調」と決めつけないほうが安全です。"
                 % "・".join(sn(c) for c in t2up)) if t2up else "2年前の水準を上回った会社はありませんでした。")
 
-    ref = {"@id": "https://markey-consulting.com/toryumon/#org"}
+    # 型と名前を必ず入れる（@id だけだと Search Console で「オブジェクト タイプが無効」になる）
+    ref = {"@type": "Organization", "@id": "https://markey-consulting.com/toryumon/#org", "name": "住宅営業登竜門",
+           "url": "https://markey-consulting.com/toryumon/",
+           "logo": {"@type": "ImageObject", "url": "https://markey-consulting.com/toryumon/assets/toryumon-logo.png"}}
     blocks = [
         {"@context": "https://schema.org", "@type": "Dataset", "@id": URL + "#data", "url": URL,
          "name": "ハウスメーカー受注速報一覧（前年同月比）", "description": DESC, "inLanguage": "ja", "isAccessibleForFree": True,
          "temporalCoverage": "%s/%s" % (D["months"][0], D["months"][-1]), "dateModified": D["updated"], "datePublished": "2026-12-25",
-         "variableMeasured": "受注金額の前年同月比（％）", "spatialCoverage": "日本", "creator": ref, "publisher": ref,
+         "variableMeasured": "受注金額の前年同月比（％）", "spatialCoverage": "日本", "creator": ref, "publisher": ref, "license": URL + "#terms",
          "isBasedOn": [c.get("link", c["url"]) for c in CO]},
         {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": DESC, "mainEntityOfPage": URL,
          "datePublished": "2026-12-25", "dateModified": D["updated"], "inLanguage": "ja",
