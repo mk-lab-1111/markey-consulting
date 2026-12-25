@@ -16,6 +16,8 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 このページは、==つまずいている場面から、読む記事を選ぶための案内==です。全部を読む必要はありません。いちばん心当たりのある場面の、**「まず読む1本」**から試してください。
 
 > 原因をまず切り分けたい方は、[住宅営業が売れない5つの原因](contract-5-causes.html)から。自分のどこが足りないかを確かめたい方は、[セールス診断](../shindan/)（11問・登録不要）もお使いいただけます。
+>
+> 入社して間もない方は、[住宅営業の新人・1年目がまずやること](first-year.html)から読んでください。
 
 ## 初回接客で、候補から外される
 
@@ -33,9 +35,9 @@ answer: 住宅営業の悩みは、つまずいている**場面**で分ける�
 
 - **まず読む1本**：[住宅営業のヒアリングのコツ：尋問にならない聞き方](hearing-tips.html)
 - [ヒアリングのコツは「横・縦・ななめ」](hearing-yoko-tate-naname.html)
-- [住宅営業のヒアリングシート：押さえる事実と、雑談から拾う感情【無料ダウンロード】](hearing-sheet.html)
+- [住宅営業のヒアリングシートのテンプレート：項目一覧と使い方](hearing-sheet.html)
 
-ほかに：[年収・予算の聞き方](income-question.html)／[住宅営業の相づち](aizuchi-variation.html)／[営業は「聞く仕事」](listen-more-than-talk.html)／[SPIN話法](spin-housing.html)
+ほかに：[年収・予算の聞き方](income-question.html)／[相づちのバリエーション一覧](aizuchi-variation.html)／[営業は「聞く仕事」](listen-more-than-talk.html)／[SPIN話法](spin-housing.html)
 
 ## 次回のアポが取れない
 

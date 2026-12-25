@@ -1,0 +1,25 @@
+# MARKEY CONSULTING／住宅営業登竜門
+
+> 住宅業界（ハウスメーカー・工務店）に特化した営業コンサルティング・研修会社 MARKEY CONSULTING（代表：鶴田 槙人）の公式サイトです。住宅営業の情報サイト「住宅営業登竜門」では、住宅営業の現場で使える考え方・トーク例・ツールと、住宅市場の情報を無料で公開しています。
+
+## 住宅営業登竜門（住宅営業のための情報サイト）
+- [住宅営業登竜門トップ](https://markey-consulting.com/toryumon/): コラム・レポート・ツールの入口
+- [コラム一覧](https://markey-consulting.com/toryumon/column/): 初回接客、ヒアリング、次回アポ、クロージング、追客、営業マインドなどの記事
+- [住宅営業の悩み別ガイド](https://markey-consulting.com/toryumon/column/nayami-betsu-guide.html): つまずいている場面から読む記事を選ぶ案内
+- [住宅営業の成約フレームワーク](https://markey-consulting.com/toryumon/column/framework-intro.html): 成果を生み出す5つの力（営業マインド、営業知識・スキル、商談戦略、アピアランス・トナリティ、顧客管理）
+
+## 毎月・毎週更新するデータ
+- [ハウスメーカー受注速報一覧](https://markey-consulting.com/toryumon/juchu/): 大手ハウスメーカー各社の受注（前年同月比）を公式発表から一覧化。毎月更新
+- [住宅市場レポート](https://markey-consulting.com/toryumon/reports/): 金利・着工・建材・補助金・業界再編の動き。毎週更新
+
+## 無料で使えるツール
+- [住宅ローン電卓](https://markey-consulting.com/toryumon/loan/): 毎月の返済額、借入の目安、家賃からの予算、金利が上がった場合
+- [資金計画書テンプレート（エクセル）](https://markey-consulting.com/toryumon/column/shikin-keikakusho-setsumei.html): 書き方・説明のしかた・記入例つき
+- [住宅営業のヒアリングシート](https://markey-consulting.com/toryumon/column/hearing-sheet.html): 項目一覧と使い方
+- [セールス診断](https://markey-consulting.com/toryumon/shindan/): 11問で、足りない営業の力を確かめる
+
+## 研修・サービス
+- [住宅営業登竜門 動画研修（個人向け）](https://markey-consulting.com/toryumon-lp/): 月額5,480円（税込）の実践型動画研修
+- [住宅営業登竜門（法人向け）](https://markey-consulting.com/toryumon/corporate.html): 住宅会社の営業育成
+- [MARKEY CONSULTING](https://markey-consulting.com/): 住宅会社向けの営業コンサルティング・研修
+- [代表プロフィール](https://markey-consulting.com/profile.html): 鶴田 槙人
