@@ -6,8 +6,9 @@ audience: 住宅営業の新人〜中堅
 published: 2026-12-04
 tags: 住宅営業, 次回アポ, アポイント, 布石, 再来場
 related: appointment-sentakuhou, appointment-loss, kpi-return-visits
-updated: 2026-12-12
 draft: false
+updated: 2026-12-26
+answer: 次回アポが取れない原因の多くは、**アポを商談の最後に取ろうとすること**です。接客中に「次回までに調べておきますね」と布石を打ち、ヒアリングで出た言葉を次に会う理由にします。
 ---
 
 次回アポが取れない原因の多くは、**アポを「商談の最後に取るもの」だと思っていること**です。
