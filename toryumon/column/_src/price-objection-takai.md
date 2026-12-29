@@ -86,6 +86,13 @@ answer: 「高い」と言われたとき、まず疑うべきは価格ではな
 
 ここで使っているのは、お客様ご自身が口にした言葉（「冬の朝がつらい」）です。お客様の言葉に紐づいた価値は、営業が一方的に語る価値よりも、はるかに重く受け止められます。
 
+<div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.6;">「検討します」への返し方を、声の調子まで見て覚える</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.85;">正面から言い返さない切り返し方を、実際の研修（9分52秒）で最後まで見られます。文章では分からない、間の取り方も確かめてください。</p>
+<p style="margin: 12px 0 0;"><a href="../../toryumon-lp/?from=column-price-objection-takai-video#trial" style="display: inline-block; background: #C2273F; color: #FFFFFF; font-weight: 700; padding: 12px 20px; text-decoration: none;">無料で研修を見る ›</a></p>
+</div>
+
 ## 「高い」と言われた瞬間に、やるべきこと
 
 それでも、「高い」と言われる場面はあります。そのときに最もやってはいけないのが、**反射的に値引きを提案すること**です。

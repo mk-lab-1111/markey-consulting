@@ -36,6 +36,13 @@ draft: false
 
 記録を読み返すと、%%連絡が途絶えたきっかけ%%が、見えてくることもあります。たとえば、資金計画を出したあとから連絡が減っていたなら、**金額への不安**が原因かもしれません。
 
+<div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.6;">追いかけても返事がないお客様から、連絡が来るようになる追い方</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.85;">中長期のお客様の管理のしかたを、実際の研修（19分41秒）で最後まで見られます。</p>
+<p style="margin: 12px 0 0;"><a href="../../toryumon-lp/?from=column-dormant-customer-video#trial" style="display: inline-block; background: #C2273F; color: #FFFFFF; font-weight: 700; padding: 12px 20px; text-decoration: none;">無料で研修を見る ›</a></p>
+</div>
+
 ## 最初の連絡は、軽く、短く
 
 久しぶりの連絡で、いきなり、契約や商談の話をすると、お客様は、身構えてしまいます。

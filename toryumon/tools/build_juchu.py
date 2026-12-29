@@ -124,6 +124,12 @@ CSS = """
   .jc dt { margin-top: 18px; font-size: 16px; font-weight: 700; color: #0B1B45; line-height: 1.6; }
   .jc dt::before { content: "Q. "; color: #C2273F; }
   .jc dd { margin: 6px 0 0; font-size: 15px; line-height: 1.9; }
+  .jc-mid { margin-top: 30px; border-left: 5px solid #C9A24B; background: #F6F3EA; padding: 20px 20px 18px; }
+  .jc-mid.sub { margin-top: 12px; border-left-color: #C2273F; background: #F4F6FB; }
+  .jc-mid .h { font-size: 16px; font-weight: 800; line-height: 1.6; color: #0B1B45; margin: 0; }
+  .jc-mid p { margin: 6px 0 0; font-size: 14px; line-height: 1.85; }
+  .jc-mid .l { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; }
+  .jc-mid a { font-weight: 700; color: #C2273F; text-decoration: underline; padding: 6px 0; }
   .jc-cta { margin-top: 44px; background: #0B1B45; color: #FFFFFF; padding: 30px 26px; }
   .jc-cta .h { font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 800; line-height: 1.6; color: #F0CB6A; }
   .jc-cta p { margin-top: 10px; font-size: 14px; line-height: 1.95; color: #DCE3F2; }
@@ -186,6 +192,17 @@ def main():
     <p class="t">%(m)d月の前年同月比が高い順に並べています。会社名を押すと、その会社の説明に移ります。</p>
     <div class="jc-tb"><table><thead><tr><th scope="col">会社</th>%(heads)s<th scope="col">期初からの<br>累計</th></tr></thead><tbody>%(rows)s</tbody></table></div>
     <p class="jc-n">※金額ベースの速報値です。確定した数字とは異なる場合があります。並び順は前年同月比の順で、受注額の大きさの順ではありません。<br>※旭化成ホームズと積水化学工業は、集合住宅を含みます。累計は、各社の会計年度の始まりからの数字です。</p>
+
+    <div class="jc-mid">
+      <p class="h">経営者・店長の方へ：住宅市場の動きを、メールで受け取れます</p>
+      <p>住宅市場の最新の動きをまとめたレポートを、住宅会社の方に無料でお届けしています。</p>
+      <p class="l"><a href="../../index.html#newsletter">法人向けメルマガに登録する（無料） ›</a><a href="../corporate.html?from=juchu-mid">営業チームの育て方を見る ›</a></p>
+    </div>
+    <div class="jc-mid sub">
+      <p class="h">営業の方へ：市場が厳しい月に、売れる人がやっていること</p>
+      <p>「検討します」と言われたときの返し方など、実際の研修を4本、最後まで無料で見られます。登録はいりません。</p>
+      <p class="l"><a href="../../toryumon-lp/?from=juchu-mid#trial">無料の研修動画を見る ›</a></p>
+    </div>
 
     <h2 id="two">2年前と比べると、どう見えるか</h2>
     <p class="t">前年同月比は、1年前の数字が高かったか低かったかで、見え方が変わります。そこで、1年前の増減と今年の増減をかけ合わせて、<b>2年前の同じ月と比べた目安</b>を計算しました。</p>
