@@ -1,39 +1,39 @@
 {
  "": {
   "date": "2026-12-29",
-  "hash": "49e0306ba8cb04f0ea631058b3cc80c61dc31138"
+  "hash": "a393203622d7efe574afe07e2ec17683c073130d"
  },
  "about.html": {
   "date": "2026-12-29",
-  "hash": "e3fb0d4137f0769f4a68259abf9b1a6b2282ff2b"
+  "hash": "bc3aa57f6c05ce5d3cfc5a43a7fe9c2205fe5e26"
  },
  "cases.html": {
   "date": "2026-12-29",
-  "hash": "3d20f6d25c0f37458c5ccd55538305e8ad775efd"
+  "hash": "affc809860df1ba8dc8a3f24b64f3aad08709576"
  },
  "event_01.html": {
   "date": "2026-12-29",
-  "hash": "82e0b755e2f60ca25dbd7fdb119be2d99d144f7a"
+  "hash": "401db9e54339e14c82c38235a911b94a72b05f08"
  },
  "event_02.html": {
   "date": "2026-12-29",
-  "hash": "58eb09b1dbb19ae5b0f59acb52ba827b13b2f051"
+  "hash": "e1254e123b08d71b50077355402c3f22a3c0143d"
  },
  "events.html": {
   "date": "2026-12-29",
-  "hash": "a95a86f48848d72f5594fe0491fd22db692e4093"
+  "hash": "eba15eb783714c7b280f2b40c1f9fabf5bcdc83a"
  },
  "legal.html": {
   "date": "2026-12-29",
-  "hash": "bb9b05fe08006991feb30b64f51b8ff4efdc4d26"
+  "hash": "a93c3edaf178158f88028b82830b9ccf6013b6cb"
  },
  "privacy.html": {
   "date": "2026-12-29",
-  "hash": "601f6baabe8998ccab4d570b285d6f4245be92a5"
+  "hash": "c9c8140d69f1899008e4090b8817885e9911ac29"
  },
  "profile.html": {
   "date": "2026-12-29",
-  "hash": "943091204bff42ec0941c5b6efcdbaac773c5318"
+  "hash": "f6eac16ed382eecd48e4e37ef4aa1c60b318ce3f"
  },
  "reports.html": {
   "date": "2026-12-24",
@@ -45,7 +45,7 @@
  },
  "service.html": {
   "date": "2026-12-29",
-  "hash": "e83f01e96cf09ebe43fb3eff564fa88ebe375256"
+  "hash": "a22723523b5eaff932843381d5afbe3da1c5769a"
  },
  "toryumon-lp/": {
   "date": "2026-12-29",
@@ -71,8 +71,24 @@
   "date": "2026-12-25",
   "hash": "831750b7d1a93cda5cadd0980cfb8f9d78a5b4bd"
  },
+ "training-closing.html": {
+  "date": "2026-12-29",
+  "hash": "fa4db484364f6197de6790af8b59ee043bba27fa"
+ },
+ "training-competitor.html": {
+  "date": "2026-12-29",
+  "hash": "accb063425b03e7c59a419625cace49ede0d604c"
+ },
+ "training-land.html": {
+  "date": "2026-12-29",
+  "hash": "7439d5d1cb93a3582646f0c1b7c255ed50657fff"
+ },
+ "training-results.html": {
+  "date": "2026-12-29",
+  "hash": "ccff29d258bb080d97b7887bb5dfb068a31f53b0"
+ },
  "training.html": {
   "date": "2026-12-29",
-  "hash": "482321476ab4147592ae0a787e35096bdc585c88"
+  "hash": "09dcb8be52d412f5d37e37c5cac5d7ccf2f60143"
  }
 }

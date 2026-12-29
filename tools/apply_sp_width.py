@@ -10,6 +10,7 @@ for p in PAGES:
         m = re.search(r'(?:^|; ?)(padding: [^;"]+)', st)
         if not m or tag in ("a", "button", "nav"): continue
         v = m[1]; n = [int(x) for x in re.findall(r'(\d+)(?:px)?(?= |$)', v[9:])]
+        if tag == "section" or v.endswith(" 0"): continue
         if "clamp" in v:
             card.add(v); continue
         if not n: continue
