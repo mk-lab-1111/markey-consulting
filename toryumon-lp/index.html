@@ -69,6 +69,12 @@ a{color:#E9C46A}a:hover{opacity:.9}
 .lp{width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;background:#0B1530;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .lp *{box-sizing:border-box}
 .yt-full{margin-top:10px;min-height:48px;border:1.5px solid #E9C46A;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
+.yt-next{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.yt-next .t{margin:0;font-size:14px;font-weight:700;color:#E9C46A}
+.yt-next a{display:block;border-radius:12px;padding:14px 16px;text-align:center;text-decoration:none;color:#fff;font-size:15px;font-weight:800;line-height:1.5}
+.yt-next a small{display:block;margin-top:2px;font-size:12px;font-weight:500}
+.yt-next .m{background:#C8102E}
+.yt-next .g{border:1.5px solid #E9C46A}
 .yt-box{position:relative;aspect-ratio:16/9;background:#000}.yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* PC・タブレット：ファーストビューの写真を大きくし、左端を背景になじませる */
 @media (min-width:520px){.fv-man{right:0!important;top:0!important;width:350px!important;height:690px!important;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}.fv-shade{background:linear-gradient(90deg,#0B1530 36%,rgba(11,21,48,.15) 56%,rgba(11,21,48,0) 100%)!important}}
@@ -797,7 +803,7 @@ a{color:#E9C46A}a:hover{opacity:.9}
 
 <script>
 (function(){
-  var P=new URLSearchParams(location.search), from=(P.get('from')||'').slice(0,80), fw=P.get('fw')||'';
+  var P=new URLSearchParams(location.search), from=(P.get('from')||(P.get('utm_source')?P.get('utm_source')+'-'+(P.get('utm_medium')||''):'')).slice(0,80), fw=P.get('fw')||'';
   function ev(n,o){if(typeof gtag==='function'){o.transport_type='beacon';gtag('event',n,o);}}
   // 診断・記事から来た人に、足りない要素の研修を先に見せる
   var F={
@@ -823,6 +829,15 @@ a{color:#E9C46A}a:hover{opacity:.9}
   vs.forEach(function(v){var st=false,k=v.getAttribute('data-trial');
     v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause();});if(!st){st=true;ev('trial_play',{video:k,from_page:from});}});
     v.addEventListener('ended',function(){ev('trial_complete',{video:k,from_page:from});});});
+  // 通し版を開いた人にだけ、次の一歩（申込と、メルマガの無料プレゼント）を動画の下に出す
+  function next(b,k){
+    var n=document.createElement('div');n.className='yt-next';
+    n.innerHTML='<p class="t">見終わったら、次はこちら</p>'
+      +'<a class="m" href="https://mosh.jp/services/383423?openExternalBrowser=1">続きの研修を見る（70本以上）<small>月5,480円（税込）・いつでも解約OK</small></a>'
+      +'<a class="g" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeXdA2M9X1K752HWGvotF7mZeCLgl6GpLEEfQO9IqVgEXFgvA/viewform">まだ迷う方は、営業ツール6点セットを無料で受け取る<small>メルマガ登録（無料）でお届けします</small></a>';
+    n.querySelector('.m').addEventListener('click',function(){ev('mosh_click',{link_text:'続きの研修を見る',section_id:'trial-next',video:k,from_page:from,framework:fw});});
+    n.querySelector('.g').addEventListener('click',function(){ev('mailmag_click',{position:'lp-trial-next',video:k,from_page:from});});
+    b.parentNode.insertBefore(n,b);}
   // 通し版：押されたときだけYouTubeを読み込み、短い動画と入れ替える
   document.querySelectorAll('.yt-full').forEach(function(b){b.addEventListener('click',function(){
     var k=b.getAttribute('data-key'),v=document.querySelector('video[data-trial="'+k+'"]'); if(!v)return;
@@ -830,7 +845,7 @@ a{color:#E9C46A}a:hover{opacity:.9}
     var d=document.createElement('div');d.className='yt-box';var f=document.createElement('iframe');
     f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1';
     f.title=b.getAttribute('data-name')+'（通し版）';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-    d.appendChild(f);v.replaceWith(d);b.remove();d.scrollIntoView({block:'center'});ev('full_play',{video:k,from_page:from});});});
+    d.appendChild(f);v.replaceWith(d);next(b,k);b.remove();d.scrollIntoView({block:'center'});ev('full_play',{video:k,from_page:from});});});
   // 固定ボタン：最初のボタンを過ぎたら出し、ほかの申込ボタンが見えている間は隠す
   var st=document.getElementById('stick'), sa=st.querySelector('a'), seen=new Set();
   if('IntersectionObserver' in window){
