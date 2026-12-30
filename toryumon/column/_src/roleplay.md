@@ -35,6 +35,13 @@ draft: false
 
 このように、ロープレは**商談の中の1行**に絞ると、効果が出やすくなります。
 
+<div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.6;">同じ言葉でも、声と間で伝わり方が変わる。講師の手本を聞く</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.85;">話しているのに信頼されない、と感じる方に向けたロープレの研修（7分9秒）を、最後まで見られます。音を出してお聞きください。</p>
+<p style="margin: 12px 0 0;"><a href="../../toryumon-lp/?from=column-roleplay-video#trial" style="display: inline-block; background: #C2273F; color: #FFFFFF; font-weight: 700; padding: 12px 20px; text-decoration: none;">無料で研修を見る ›</a></p>
+</div>
+
 ## トップセールスの売り方を、ロープレにする
 
 直近のトップセールスに、ほかの営業の前で売り方講習をしてもらう方法があります。お金の不安の解消、ファン化の工夫など、現場の工夫が共有されます。

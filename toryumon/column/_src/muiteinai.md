@@ -77,6 +77,13 @@ answer: 住宅営業がきついのは、**結果が出るまでが長く、断�
 
 住宅は検討が長いので、契約の数だけで判断すると、早くあきらめすぎてしまいます。先に変わるのは、契約の数ではなく、**お客様の反応**です。
 
+<div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.6;">努力しているのに成果が出ない時期を、やめずに抜けるための考え方</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.85;">伸びない時期がなぜ来るのかを、実際の研修（19分26秒）で最後まで見られます。</p>
+<p style="margin: 12px 0 0;"><a href="../../toryumon-lp/?from=column-muiteinai-video#trial" style="display: inline-block; background: #C2273F; color: #FFFFFF; font-weight: 700; padding: 12px 20px; text-decoration: none;">無料で研修を見る ›</a></p>
+</div>
+
 ## 続けるか、転職するかの考え方
 
 5つを試しても、つらさが変わらないことはあります。そのときは、**仕事が合わないのか、会社が合わないのか**を分けて考えてください。

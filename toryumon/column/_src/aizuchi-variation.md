@@ -108,6 +108,13 @@ answer: 相づちは、**受け止める・共感する・驚く・促す・繰�
 
 言葉が合っていても、%%声や表情が合っていないと、気持ちは伝わりません。%%
 
+<div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.6;">同じ言葉でも、声と間で伝わり方が変わる。講師の手本を聞く</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.85;">話しているのに信頼されない、と感じる方に向けたロープレの研修（7分9秒）を、最後まで見られます。音を出してお聞きください。</p>
+<p style="margin: 12px 0 0;"><a href="../../toryumon-lp/?from=column-aizuchi-variation-video#trial" style="display: inline-block; background: #C2273F; color: #FFFFFF; font-weight: 700; padding: 12px 20px; text-decoration: none;">無料で研修を見る ›</a></p>
+</div>
+
 ## 相づちの注意点
 
 相づちは、多ければいいというものではありません。気をつけたい点があります。

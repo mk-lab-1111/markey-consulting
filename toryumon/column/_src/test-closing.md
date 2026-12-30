@@ -48,6 +48,13 @@ answer: テストクロージングは、営業が言い切るのではなく、
 
 テストクロージングで「はい」が出ないとき、お客様が悪いわけではありません。人は、イメージできないものは判断できません。土地、建物、支払い、暮らし。どこがイメージできていないかを確かめ、そこを補ってから、もう一度聞きます。
 
+<div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
+<p style="margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.6;">「検討します」への返し方を、声の調子まで見て覚える</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.85;">正面から言い返さない切り返し方を、実際の研修（9分52秒）で最後まで見られます。文章では分からない、間の取り方も確かめてください。</p>
+<p style="margin: 12px 0 0;"><a href="../../toryumon-lp/?from=column-test-closing-video#trial" style="display: inline-block; background: #C2273F; color: #FFFFFF; font-weight: 700; padding: 12px 20px; text-decoration: none;">無料で研修を見る ›</a></p>
+</div>
+
 ## 使うタイミング
 
 1. 商談の流れを設計するときに、**どこでYESをもらうか**を決めておく
