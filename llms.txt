@@ -24,6 +24,7 @@
 - [住宅ローン電卓](https://markey-consulting.com/toryumon/loan/): 毎月の返済額、借入の目安、家賃からの予算、金利が上がった場合
 - [資金計画書テンプレート（エクセル）](https://markey-consulting.com/toryumon/column/shikin-keikakusho-setsumei.html): 書き方・説明のしかた・記入例つき
 - [住宅営業のヒアリングシート](https://markey-consulting.com/toryumon/column/hearing-sheet.html): 項目一覧と使い方
+- [営業ロープレのチェックシート（エクセル）](https://markey-consulting.com/toryumon/column/roleplay-checksheet.html): 住宅営業の評価項目12、点のつけ方、1行ロープレのお題10。登録不要
 - [セールス診断](https://markey-consulting.com/toryumon/shindan/): 11問で、足りない営業の力を確かめる
 
 ## 研修・サービス

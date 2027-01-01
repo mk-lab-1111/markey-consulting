@@ -33,7 +33,7 @@ draft: false
 
 アポが取れない原因で一番多いのは、「次回〇〇しませんか？」という言葉の間とリズムです。内容よりも、この1行を軽やかに言えるように練習します。
 
-このように、ロープレは**商談の中の1行**に絞ると、効果が出やすくなります。
+このように、ロープレは**商談の中の1行**に絞ると、効果が出やすくなります。練習するお題と評価の項目は「[営業ロープレのチェックシート（無料・エクセル）](roleplay-checksheet.html)」にまとめています。
 
 <div style="margin: 28px 0; padding: 20px 22px; border-left: 5px solid #C2273F; background: #F4F6FB;">
 <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #C2273F;">無料の研修動画（登録不要）</p>
